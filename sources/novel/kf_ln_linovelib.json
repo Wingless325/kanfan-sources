@@ -1,0 +1,19 @@
+{
+  "schema": "kanfan.novel.v1",
+  "id": "kf_ln_linovelib",
+  "name": "哔哩轻小说 Linovelib",
+  "kind": "novel",
+  "enabled": true,
+  "description": "开源项目 Novvera（GPL-3.0）内置的哔哩轻小说（linovelib）书源，经其公开中继协议读取；收录日系轻小说与文库作品。中继为第三方公共服（novrelay.gal.icu），需要网络可达；部分章节可能因来源站审核或权限不可读。",
+  "baseUrl": "https://novrelay.gal.icu/",
+  "api": {
+    "baseUrl": "https://novrelay.gal.icu/api",
+    "source": "linovelib",
+    "searchType": "articlename"
+  },
+  "upstream": {
+    "project": "novvera-app",
+    "license": "GPL-3.0",
+    "note": "仅协议兼容，未复制源代码；中继为第三方服务。"
+  }
+}

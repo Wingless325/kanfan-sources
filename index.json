@@ -3,9 +3,9 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.26.3",
-  "updatedAt": "2026-12-25T18:28:53Z",
-  "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源为公版/自由许可文本；短片源来自开源项目公开 feed。",
+  "version": "2026.12.26.4",
+  "updatedAt": "2026-12-25T18:55:31Z",
+  "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源含公版/自由许可文本与 Novvera 中继协议的轻小说书源；短片源含开源项目公开 feed 与红果短剧官网公开页。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
   "official": [
@@ -456,6 +456,62 @@
       "kind": "feed",
       "description": "来自开源项目 clown6613/ComposeReels（Apache-2.0）的示例 feed，看番精选 4 条可直连条目并剔除 404/DASH；视频为第三方公开测试素材，不自动适用 Apache-2.0，署名见每条简介。",
       "path": "sources/feed/compose_reels.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_ln_wenku8",
+      "name": "轻小说文库 Wenku8",
+      "kind": "novel",
+      "description": "开源项目 Novvera（GPL-3.0）内置的轻小说文库（wenku8）书源，经其公开中继协议读取；适合日系轻小说，搜索、目录与正文均来自来源站。中继为第三方公共服（novrelay.gal.icu），需要网络可达。",
+      "path": "sources/novel/kf_ln_wenku8.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_ln_linovelib",
+      "name": "哔哩轻小说 Linovelib",
+      "kind": "novel",
+      "description": "开源项目 Novvera（GPL-3.0）内置的哔哩轻小说（linovelib）书源，经其公开中继协议读取；收录日系轻小说与文库作品。中继为第三方公共服（novrelay.gal.icu），需要网络可达；部分章节可能因来源站审核或权限不可读。",
+      "path": "sources/novel/kf_ln_linovelib.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_ln_huanmeng",
+      "name": "幻梦轻小说 Huanmeng",
+      "kind": "novel",
+      "description": "开源项目 Novvera（GPL-3.0）内置的幻梦轻小说（huanmeng）书源，经其公开中继协议读取；主要收录日系轻小说与轻文学。中继为第三方公共服（novrelay.gal.icu），需要网络可达。",
+      "path": "sources/novel/kf_ln_huanmeng.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_hongguo_home",
+      "name": "红果短剧 · 推荐",
+      "kind": "feed",
+      "description": "红果短剧官网（hongguoduanju.com）公开 SSR 页面源：首页 → 剧集卡片 → 剧集页 → 官网公开的 MP4 播放地址；只展示官网公开可播的剧集，不调用需签名的 App 接口，不处理加密内容，官网未公开的集数不会出现。",
+      "path": "sources/feed/kf_hongguo_home.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_hongguo_real",
+      "name": "红果短剧 · 真人剧",
+      "kind": "feed",
+      "description": "红果短剧官网（hongguoduanju.com）公开分类页源：真人剧 / 漫剧 / AI剧分类翻页 → 剧集卡片 → 剧集页 → 官网公开的 MP4 播放地址；只展示官网公开可播的剧集，不调用需签名的 App 接口，不处理加密内容，官网未公开的集数不会出现。",
+      "path": "sources/feed/kf_hongguo_real.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_hongguo_comic",
+      "name": "红果短剧 · 漫剧",
+      "kind": "feed",
+      "description": "红果短剧官网（hongguoduanju.com）公开分类页源：真人剧 / 漫剧 / AI剧分类翻页 → 剧集卡片 → 剧集页 → 官网公开的 MP4 播放地址；只展示官网公开可播的剧集，不调用需签名的 App 接口，不处理加密内容，官网未公开的集数不会出现。",
+      "path": "sources/feed/kf_hongguo_comic.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_hongguo_ai",
+      "name": "红果短剧 · AI剧",
+      "kind": "feed",
+      "description": "红果短剧官网（hongguoduanju.com）公开分类页源：真人剧 / 漫剧 / AI剧分类翻页 → 剧集卡片 → 剧集页 → 官网公开的 MP4 播放地址；只展示官网公开可播的剧集，不调用需签名的 App 接口，不处理加密内容，官网未公开的集数不会出现。",
+      "path": "sources/feed/kf_hongguo_ai.json",
       "enabled": true
     }
   ]

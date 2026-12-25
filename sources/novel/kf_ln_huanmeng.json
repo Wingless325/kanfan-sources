@@ -1,0 +1,19 @@
+{
+  "schema": "kanfan.novel.v1",
+  "id": "kf_ln_huanmeng",
+  "name": "幻梦轻小说 Huanmeng",
+  "kind": "novel",
+  "enabled": true,
+  "description": "开源项目 Novvera（GPL-3.0）内置的幻梦轻小说（huanmeng）书源，经其公开中继协议读取；主要收录日系轻小说与轻文学。中继为第三方公共服（novrelay.gal.icu），需要网络可达。",
+  "baseUrl": "https://novrelay.gal.icu/",
+  "api": {
+    "baseUrl": "https://novrelay.gal.icu/api",
+    "source": "huanmeng",
+    "searchType": "articlename"
+  },
+  "upstream": {
+    "project": "novvera-app",
+    "license": "GPL-3.0",
+    "note": "仅协议兼容，未复制源代码；中继为第三方服务。"
+  }
+}

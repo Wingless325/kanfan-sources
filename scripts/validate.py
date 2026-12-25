@@ -124,6 +124,12 @@ def check_source(rel: str, entry: dict, index: dict) -> None:
     https_url(src.get("baseUrl"), f"{rel}.baseUrl")
     kind = src.get("kind")
     if kind == "novel":
+        if src.get("schema") == "kanfan.novel.v1":
+            api = src.get("api") or {}
+            https_url(api.get("baseUrl"), f"{rel}.api.baseUrl")
+            if not isinstance(api.get("source"), str) or not api.get("source"):
+                fail(f"{rel}: 轻小说接口源缺少 api.source")
+            return
         search, detail, chapter = src.get("search") or {}, src.get("detail") or {}, src.get("chapter") or {}
         if not all(isinstance(search.get(k), str) and search.get(k) for k in ("url", "list", "title")):
             fail(f"{rel}: novel search 需要 url/list/title")
@@ -145,6 +151,12 @@ def check_source(rel: str, entry: dict, index: dict) -> None:
             if not (play.get("selector") or play.get("regex")):
                 fail(f"{rel}: video play 需要 selector 或 regex")
     elif kind == "feed":
+        if src.get("schema") == "kanfan.feed.hongguo.v1":
+            feed = src.get("feed") or {}
+            https_url(feed.get("url"), f"{rel}.feed.url")
+            if src.get("baseUrl") != "https://hongguoduanju.com/":
+                fail(f"{rel}: 红果官网源 baseUrl 必须是 https://hongguoduanju.com/")
+            return
         feed = src.get("feed") or {}
         for key in ("url", "play"):
             if not isinstance(feed.get(key), str) or not feed.get(key):

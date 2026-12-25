@@ -1,0 +1,15 @@
+{
+  "schema": "kanfan.feed.hongguo.v1",
+  "id": "kf_hongguo_comic",
+  "name": "红果短剧 · 漫剧",
+  "kind": "feed",
+  "enabled": true,
+  "description": "红果短剧官网（hongguoduanju.com）公开分类页源：真人剧 / 漫剧 / AI剧分类翻页 → 剧集卡片 → 剧集页 → 官网公开的 MP4 播放地址；只展示官网公开可播的剧集，不调用需签名的 App 接口，不处理加密内容，官网未公开的集数不会出现。 实现思路参考开源项目 zhenyong97/hongguo-downloader 的官网网页兜底链路（GPL-3.0，仅借鉴协议未复制代码）。",
+  "baseUrl": "https://hongguoduanju.com/",
+  "feed": {
+    "url": "https://hongguoduanju.com/category/comic-drama",
+    "format": "hongguo"
+  },
+  "singlePage": false,
+  "pageSize": 10
+}

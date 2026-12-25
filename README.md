@@ -1,18 +1,18 @@
 # 看番源仓库 · kanfan-sources
 
-> 看番（KanFan）的远程源索引。应用启动后在「源管理 → 从 GitHub 更新源」读取本仓库的 [`index.json`](index.json)，拉取正版平台入口与声明式规则源。
+> 看番（KanFan）的远程源索引。应用启动后在「源管理 → 从 GitHub 选择源...」读取本仓库的 [`index.json`](index.json)，按需勾选并同步正版平台入口与声明式规则源。
 
 仓库地址：<https://github.com/Wingless325/kanfan-sources>
 
 ## 一键接入
 
-在看番 Windows 版的 **源管理** 页点击 **「从 GitHub 更新源」** 即可。应用按以下顺序尝试三个镜像，任意一个成功即可：
+在看番 Windows 版的 **源管理** 页点击 **「从 GitHub 选择源...」** 打开源选择器。应用先按以下顺序尝试三个镜像读取 `index.json`，任意一个成功即可：
 
 1. `https://raw.githubusercontent.com/Wingless325/kanfan-sources/main/...`
 2. `https://cdn.jsdelivr.net/gh/Wingless325/kanfan-sources@main/...`（国内网络通常更稳）
 3. GitHub Contents API（`https://api.github.com/repos/.../contents/...`，Base64 解码）
 
-同步时会记录版本号、更新时间与镜像来源；如果你之前手动停用了某个源，再次更新不会擅自把它重新启用。旧版 AnimeFlow 兼容源包（`af_*`）在更新时会被自动清理，不会与自研源并存。
+选择器按「全部 / 视频源 / 小说源 / 短片源」展示每个源的分类、名称和说明；只下载你勾选的规则 JSON，未勾选的本地源不会被改动，新的源需要手动勾选（或点「全选本类」）才会加入。同步时会记录版本号、更新时间与镜像来源；如果你之前手动停用了某个源，再次更新不会擅自把它重新启用。已内置的示例/模板源可以在选择器里取消并删除，也可随时重新勾选。旧版 AnimeFlow 兼容源包（`af_*`）不会出现在选择器中。
 
 ## 里面有什么
 
@@ -22,8 +22,10 @@ sources/
   novel/gutenberg.json        # Project Gutenberg（公版/授权作品，以单书为准）
   novel/standardebooks.json   # Standard Ebooks（精校公版英文书）
   novel/wikisource_zh.json    # 中文维基文库（公版/自由许可文本）
+  novel/kf_ln_*.json          # 3 个轻小说接口源（Novvera 中继协议，kanfan.novel.v1）
   feed/blender_open_movies.json # Blender 官方 PeerTube 开放短片频道 RSS
   feed/compose_reels.json     # ComposeReels 示例 feed（看番精选 4 条可播）
+  feed/kf_hongguo_*.json      # 红果短剧官网公开页（推荐 / 真人剧 / 漫剧 / AI剧）
   video/kf_*.json             # 16 个自研视频规则源（kanfan.video.v1）
 feeds/compose_reels.json      # 精选在线短片播放清单（保留逐条署名）
 schema/                       # JSON Schema
@@ -38,7 +40,7 @@ scripts/validate.py           # 本地/CI 校验脚本
 
 这些条目只保存官网地址和搜索 URL 模板；看番在系统浏览器里打开对应站内搜索（没有稳定搜索模板时回退到官网首页），不抓取付费/登录内容。Disney+、Max 等站点对未登录地区/网络会 404 或跳登录页，需要可访问对应站点的网络与账号；Peacock 等有地区限制。搜索模板和备注以 `index.json` 的 `official` 为准。
 
-### 公版 / 自由许可小说源（3 个）与开源短片源（2 个）
+### 小说源（6 个）与短片源（6 个）
 
 | id | 名称 | 类型 | 许可 / 来源说明 |
 | --- | --- | --- | --- |
@@ -48,7 +50,15 @@ scripts/validate.py           # 本地/CI 校验脚本
 | `blender_open_movies` | Blender 开放短片 | 短片 | Blender 官方 PeerTube 频道 RSS（PeerTube 为 AGPL-3.0）；影片各自许可/署名以官方项目页为准，例如 Wing It!、Singularity 为 CC BY 4.0；频道有 20 条短片/花絮，横屏为主，部分体积较大。 |
 | `compose_reels` | ComposeReels 示例短片 | 短片 | 来自开源项目 clown6613/ComposeReels（Apache-2.0）的示例 feed；看番从 6 条中精选 4 条可直连条目（2 MP4 + 2 HLS），剔除 404 和 DASH 条；视频为第三方公开测试素材，Apache-2.0 不自动覆盖，署名写入每条简介。 |
 
-未收录：Mixkit（非开源且条款限制竞争性产品/批量抓取）、`F:\短视频` 中的红果相关二进制与 GPL 下载器（商业平台内容/无清晰许可）。现代中文网文如《三体》《雪中悍刀行》不在合法免费公版范围，因此不提供对应源。
+| `kf_ln_wenku8` | 轻小说文库 Wenku8 | 轻小说 | 通过开源项目 Novvera（GPL-3.0）的公开中继协议（`https://novrelay.gal.icu/api`）搜索、读取目录与正文；只做协议兼容、未复制 Novvera 源代码。日系轻小说与文库为主，第三方中继需要网络可达。 |
+| `kf_ln_linovelib` | 哔哩轻小说 Linovelib | 轻小说 | 同上，Novvera 中继的 linovelib 书源；收录日系轻小说与文库作品，部分章节可能因来源站审核或权限不可读。 |
+| `kf_ln_huanmeng` | 幻梦轻小说 Huanmeng | 轻小说 | 同上，Novvera 中继的 huanmeng 书源；主要收录日系轻小说与轻文学。 |
+| `kf_hongguo_home` | 红果短剧 · 推荐 | 短片 | 红果短剧官网（hongguoduanju.com）公开 SSR 首页：剧集卡片 → 剧集页 → 官网公开的 MP4；不调用需签名的 App 接口，不处理加密内容，只展示官网公开可播的剧集。 |
+| `kf_hongguo_real` | 红果短剧 · 真人剧 | 短片 | 红果官网公开分类页 `real-drama`（支持翻页），其余同上。 |
+| `kf_hongguo_comic` | 红果短剧 · 漫剧 | 短片 | 红果官网公开分类页 `comic-drama`（支持翻页），其余同上。 |
+| `kf_hongguo_ai` | 红果短剧 · AI剧 | 短片 | 红果官网公开分类页 `ai-drama`（支持翻页），其余同上。 |
+
+未收录：Mixkit（非开源且条款限制竞争性产品/批量抓取）、`F:\短视频` 中来源不明的预编译二进制文件；红果短剧改为看番自研的官网公开页直连源（`kf_hongguo_*`），实现思路参考 `zhenyong97/hongguo-downloader` 的网页兜底链路（GPL-3.0，仅借鉴协议，未复制代码，也不使用其 App 签名接口）。抖音（douyin.com）网页搜索与热榜需要登录 Cookie 与 `a_bogus` 签名，未包含在源仓库中；仅保留官方正版入口。现代中文网文如《三体》《雪中悍刀行》不在合法免费公版范围，因此不提供对应源。
 
 ### 自研视频源（16 个，`schema: kanfan.video.v1`）
 
@@ -103,9 +113,11 @@ scripts/validate.py           # 本地/CI 校验脚本
 `kind` 只能是 `novel`、`video`、`feed` 之一；顶层就是一份可独立导入看番的 JSON。
 
 - **novel**：`baseUrl` + `search{url,list,title,href,cover,author,intro}` + `detail{toc,chapterTitle,chapterHref}` + `chapter{content}`
+- **novel（自研 `kanfan.novel.v1`，轻小说接口源）**：`baseUrl` + `api{baseUrl,source,searchType}`；看番据此请求公开中继的 `action=search/detail/catalog/chapter`，正文为纯文本；中继为第三方服务，可用性以实际网络为准
 - **video（自研 `kanfan.video.v1`）**：`schema` + `baseUrl` +（`search{url,list,name,link}` + `episodes{lineNames,lines,items}` 或 `api{search,episodes}`）+ 可选 `play{sniff,headers,referer}`；`api.search` 字段为 `request{url,method,query,headers,body}`、`list`、`name`、`source`、可选 `sourceTemplate`；`api.episodes` 为 `request` + `format`（`delimited`: `roadNamesPath`,`roadEpisodesPath`,`roadSeparator`,`episodeSeparator`,`fieldSeparator`,`roadFilter`；`nested`: `roadsPath`,`episodesPath`,`episodeNamePath`,`episodeUrlPath`,`episodePage` 等）
 - **video（旧版规则，仅保留兼容模板）**：`baseUrl` + `search{...}` + `detail{episodes,episodeTitle,episodeHref}` + `play{selector,regex}`
 - **feed**：`baseUrl` + `feed{url,format,id,title,author,description,cover,play}`；JSON 模式再加 `list`（根数组可为空字符串），HTML/RSS 模式加 `item`（条目选择器，支持 `media\:title` 这类带冒号节点名）。
+- **feed（自研 `kanfan.feed.hongguo.v1`）**：`baseUrl` 固定 `https://hongguoduanju.com/`，`feed{url,format:"hongguo"}` + 可选 `singlePage`、`pageSize`；由看番 `HongguoEngine` 解析官网 SSR 剧集卡片、剧集页 `vid_list` 与官网公开 MP4 地址。
 
 网页选择器支持 XPath（自定义视频源）或 `CSS选择器` / `CSS选择器@属性`（小说、短片与旧版视频）；`{keyword}`、`{page}` 为占位符。
 
@@ -117,4 +129,4 @@ scripts/validate.py           # 本地/CI 校验脚本
 
 ## 许可
 
-规则文件、索引、文档与看番自选 `feeds/compose_reels.json` 编排以 MIT 许可发布，详见 [LICENSE](LICENSE)。各被指向站点的内容归其原权利人所有；规则仅为公开页面/公开接口的解析描述，不包含任何站点内容。三条小说源、Blender 频道与 ComposeReels 示例中的影片/文本按各自页面的许可与署名要求使用，不由本仓库的 MIT 许可覆盖。
+规则文件、索引、文档与看番自选 `feeds/compose_reels.json` 编排以 MIT 许可发布，详见 [LICENSE](LICENSE)。各被指向站点的内容归其原权利人所有；规则仅为公开页面/公开接口的解析描述，不包含任何站点内容。Novvera 中继书源只做协议兼容、未包含其 GPL-3.0 代码；红果官网源借鉴 `hongguo-downloader` 的网页兜底链路但未复制代码。公版/自由许可文本、Blender 频道、ComposeReels 示例、轻小说中继与红果官网内容分别按各自页面/权利人的许可与署名要求使用，不由本仓库的 MIT 许可覆盖。
