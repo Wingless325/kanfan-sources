@@ -1,0 +1,23 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_dmbus",
+  "name": "动漫巴士",
+  "kind": "video",
+  "enabled": true,
+  "description": "网页 XPath 规则 + 本机浏览器嗅探：播放页由 iframe 播放器输出带鉴权参数的 m3u8。",
+  "baseUrl": "https://dmbus.cc/",
+  "search": {
+    "url": "https://dmbus.cc/s----------.html?wd={keyword}",
+    "list": "//div/div[3]/ul/li",
+    "name": "//div/a[2]",
+    "link": "//div/a[2]"
+  },
+  "episodes": {
+    "lineNames": "//div[@class='container'] /div[4] /ul /li",
+    "lines": "//div/div[4]/div/ul",
+    "items": "//li/a"
+  },
+  "play": {
+    "sniff": true
+  }
+}

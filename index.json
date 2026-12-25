@@ -3,9 +3,9 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.25.2",
-  "updatedAt": "2026-12-25T15:13:03Z",
-  "description": "看番（KanFan）源索引：正版平台入口 + 声明式规则源（小说 / 视频 / 短片）+ AnimeFlow 兼容源包。",
+  "version": "2026.12.25.3",
+  "updatedAt": "2026-12-25T15:56:27Z",
+  "description": "看番（KanFan）自研源索引：正版平台入口 + 声明式规则源（小说 / 视频 / 短片）。视频源支持网页 XPath、JSON 接口与直链，必要时由本机浏览器嗅探公开播放流。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
   "official": [
@@ -149,12 +149,142 @@
       "description": "短片规则源编写模板：JSON 接口或网页列表。默认停用。",
       "path": "sources/feed/template_feed.json",
       "enabled": false
+    },
+    {
+      "id": "kf_bdzy",
+      "name": "暴风资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，自带 m3u8 线路；只解析公开返回的条目与直链。",
+      "path": "sources/video/kf_bdzy.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_wujin",
+      "name": "无尽资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，自带 m3u8 线路；搜索、选集、直链播放均由自研 JSON 规则完成。",
+      "path": "sources/video/kf_wujin.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_zui",
+      "name": "最大资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，提供 m3u8 直链；若站点变更线路，可尝试同名备用域名。",
+      "path": "sources/video/kf_zui.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_modu",
+      "name": "魔都资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，自带 m3u8 线路；按视频 ID 读取剧集，无需网页解析。",
+      "path": "sources/video/kf_modu.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_ruyi",
+      "name": "如意资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，默认只保留 m3u8 播放线路。",
+      "path": "sources/video/kf_ruyi.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_hongniu",
+      "name": "红牛资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口（hnm3u8 线路），搜索与选集通过同一 JSON 接口完成。",
+      "path": "sources/video/kf_hongniu.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_iqiyi",
+      "name": "爱奇艺资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，m3u8 线路；名称仅代表采集站线路命名，非官方接口。",
+      "path": "sources/video/kf_iqiyi.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_jinying",
+      "name": "金鹰资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，自动过滤到 m3u8 线路后播放。",
+      "path": "sources/video/kf_jinying.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_huya",
+      "name": "虎牙资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，m3u8 线路；名称仅代表采集站线路命名，非官方接口。",
+      "path": "sources/video/kf_huya.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_dz",
+      "name": "DZ资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，自带 m3u8 线路；只解析公开返回的剧集与直链。",
+      "path": "sources/video/kf_dz.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_akianime",
+      "name": "AK动漫",
+      "kind": "video",
+      "description": "网页 XPath 规则：搜索、选集后从公开播放页解析 m3u8 直链。",
+      "path": "sources/video/kf_akianime.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_fantuan",
+      "name": "Fantuan 饭团动漫",
+      "kind": "video",
+      "description": "网页 XPath 规则：饭团动漫公开页面，搜索 → 选集 → 公开播放页 m3u8 直链。",
+      "path": "sources/video/kf_fantuan.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_girigiri",
+      "name": "girigiri爱动漫",
+      "kind": "video",
+      "description": "JSON 接口规则：公开搜索接口与明细接口，返回的 mp4 直链直接交给播放器。",
+      "path": "sources/video/kf_girigiri.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_mxdm",
+      "name": "MX动漫",
+      "kind": "video",
+      "description": "网页 XPath 规则 + 本机浏览器嗅探：播放页跳转到第三方 HLS 播放器，由 Chromium 嗅探真实 m3u8。",
+      "path": "sources/video/kf_mxdm.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_dmbus",
+      "name": "动漫巴士",
+      "kind": "video",
+      "description": "网页 XPath 规则 + 本机浏览器嗅探：播放页由 iframe 播放器输出带鉴权参数的 m3u8。",
+      "path": "sources/video/kf_dmbus.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_moonci",
+      "name": "月之祠",
+      "kind": "video",
+      "description": "网页 XPath 规则 + 本机浏览器嗅探：播放页加载后才能拿到带签名参数的 mp4。",
+      "path": "sources/video/kf_moonci.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_neosek",
+      "name": "NeoSekai",
+      "kind": "video",
+      "description": "JSON 搜索接口 + 网页 XPath 选集 + 本机浏览器嗅探：详情页加载后捕获 HLS 流。",
+      "path": "sources/video/kf_neosek.json",
+      "enabled": true
     }
-  ],
-  "animeflow": {
-    "path": "animeflow/index.json",
-    "count": 21,
-    "upstream": "https://github.com/openAnimeFlow/animeFlow-assets",
-    "note": "AnimeFlow 源包：20 个远程源 + 内置 xfdmnext，共 21 个；应用同步后以 af_* 视频源并入源管理。"
-  }
+  ]
 }

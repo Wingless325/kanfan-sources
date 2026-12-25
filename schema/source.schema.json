@@ -10,11 +10,12 @@
     "kind": { "enum": ["novel", "video", "feed"] },
     "description": { "type": "string" },
     "enabled": { "type": "boolean" },
-    "baseUrl": { "type": "string", "pattern": "^https://" }
+    "baseUrl": { "type": "string", "pattern": "^https://" },
+    "schema": { "enum": ["kanfan.video.v1"] }
   },
   "allOf": [
     {
-      "if": { "properties": { "kind": { "const": "novel" } } },
+      "if": { "properties": { "kind": { "const": "novel" }, "schema": false } },
       "then": {
         "required": ["search", "detail", "chapter"],
         "properties": {
@@ -25,7 +26,17 @@
       }
     },
     {
-      "if": { "properties": { "kind": { "const": "video" } } },
+      "if": { "properties": { "kind": { "const": "video" }, "schema": { "const": "kanfan.video.v1" } } },
+      "then": {
+        "required": ["schema"],
+        "anyOf": [
+          { "required": ["api"] },
+          { "required": ["search", "episodes"], "properties": { "search": { "$ref": "#/$defs/search" } } }
+        ]
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "video" }, "schema": false } },
       "then": {
         "required": ["search", "detail", "play"],
         "properties": {
@@ -52,11 +63,11 @@
   "$defs": {
     "search": {
       "type": "object",
-      "required": ["url", "list", "title"],
+      "required": ["url", "list", "name"],
       "properties": {
         "url": { "type": "string", "minLength": 1 },
         "list": { "type": "string", "minLength": 1 },
-        "title": { "type": "string", "minLength": 1 }
+        "name": { "type": "string", "minLength": 1 }
       }
     }
   }

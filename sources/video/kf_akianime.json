@@ -1,0 +1,23 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_akianime",
+  "name": "AK动漫",
+  "kind": "video",
+  "enabled": true,
+  "description": "网页 XPath 规则：搜索、选集后从公开播放页解析 m3u8 直链。",
+  "baseUrl": "https://www.akianime.cc/",
+  "search": {
+    "url": "https://www.akianime.cc/bgmsearch/-------------.html?wd={keyword}",
+    "list": "//div[@class='row mask1'] /div",
+    "name": "/div /div[2] /a /h3",
+    "link": "/div /div[2] /a"
+  },
+  "episodes": {
+    "lineNames": "//div[contains(@class, 'anthology-tab')]/div/a",
+    "lines": "//ul[contains(@class, 'anthology-list-play')]",
+    "items": "/li/a"
+  },
+  "play": {
+    "sniff": false
+  }
+}

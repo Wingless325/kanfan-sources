@@ -1,0 +1,44 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_wujin",
+  "name": "无尽资源",
+  "kind": "video",
+  "enabled": true,
+  "description": "公开 MacCMS 采集接口，自带 m3u8 线路；搜索、选集、直链播放均由自研 JSON 规则完成。",
+  "baseUrl": "https://api.wujinapi.com/api.php/provide/vod/",
+  "api": {
+    "search": {
+      "request": {
+        "url": "https://api.wujinapi.com/api.php/provide/vod/",
+        "query": {
+          "ac": "videolist",
+          "wd": "{keyword}",
+          "pg": "1"
+        }
+      },
+      "list": "$.list[*]",
+      "name": "$.vod_name",
+      "source": "$.vod_id"
+    },
+    "episodes": {
+      "request": {
+        "url": "https://api.wujinapi.com/api.php/provide/vod/",
+        "query": {
+          "ac": "videolist",
+          "ids": "{source}",
+          "pg": "1"
+        }
+      },
+      "format": "delimited",
+      "roadNamesPath": "$.list[0].vod_play_from",
+      "roadEpisodesPath": "$.list[0].vod_play_url",
+      "roadFilter": "m3u8",
+      "roadSeparator": "$$$",
+      "episodeSeparator": "#",
+      "fieldSeparator": "$"
+    }
+  },
+  "play": {
+    "sniff": false
+  }
+}

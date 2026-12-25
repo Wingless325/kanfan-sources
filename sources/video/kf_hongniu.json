@@ -1,0 +1,44 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_hongniu",
+  "name": "红牛资源",
+  "kind": "video",
+  "enabled": true,
+  "description": "公开 MacCMS 采集接口（hnm3u8 线路），搜索与选集通过同一 JSON 接口完成。",
+  "baseUrl": "https://hongniuzy2.com/api.php/provide/vod/from/hnm3u8/",
+  "api": {
+    "search": {
+      "request": {
+        "url": "https://hongniuzy2.com/api.php/provide/vod/from/hnm3u8/",
+        "query": {
+          "ac": "videolist",
+          "wd": "{keyword}",
+          "pg": "1"
+        }
+      },
+      "list": "$.list[*]",
+      "name": "$.vod_name",
+      "source": "$.vod_id"
+    },
+    "episodes": {
+      "request": {
+        "url": "https://hongniuzy2.com/api.php/provide/vod/from/hnm3u8/",
+        "query": {
+          "ac": "videolist",
+          "ids": "{source}",
+          "pg": "1"
+        }
+      },
+      "format": "delimited",
+      "roadNamesPath": "$.list[0].vod_play_from",
+      "roadEpisodesPath": "$.list[0].vod_play_url",
+      "roadFilter": "m3u8",
+      "roadSeparator": "$$$",
+      "episodeSeparator": "#",
+      "fieldSeparator": "$"
+    }
+  },
+  "play": {
+    "sniff": false
+  }
+}

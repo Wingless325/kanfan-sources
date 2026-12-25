@@ -1,0 +1,23 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_moonci",
+  "name": "月之祠",
+  "kind": "video",
+  "enabled": true,
+  "description": "网页 XPath 规则 + 本机浏览器嗅探：播放页加载后才能拿到带签名参数的 mp4。",
+  "baseUrl": "https://www.moonci.com/",
+  "search": {
+    "url": "https://www.moonci.com/search/-------------.html?wd={keyword}",
+    "list": "//ul[contains(@class, 'hl-one-list')]/li[contains(@class, 'hl-list-item')]",
+    "name": "//div[@class='hl-item-content'] /div[1] /a",
+    "link": "//div[@class='hl-item-content'] /div[1] /a"
+  },
+  "episodes": {
+    "lineNames": "//div[@class='hl-play-source hl-hidden'] /div[1] //a",
+    "lines": "//div[@class='hl-play-source hl-hidden'] //div[@class='hl-tabs-box hl-fadeIn'] //ul",
+    "items": "//a"
+  },
+  "play": {
+    "sniff": true
+  }
+}

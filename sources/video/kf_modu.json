@@ -1,0 +1,44 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_modu",
+  "name": "魔都资源",
+  "kind": "video",
+  "enabled": true,
+  "description": "公开 MacCMS 采集接口，自带 m3u8 线路；按视频 ID 读取剧集，无需网页解析。",
+  "baseUrl": "https://caiji.moduapi.cc/api.php/provide/vod/",
+  "api": {
+    "search": {
+      "request": {
+        "url": "https://caiji.moduapi.cc/api.php/provide/vod/",
+        "query": {
+          "ac": "videolist",
+          "wd": "{keyword}",
+          "pg": "1"
+        }
+      },
+      "list": "$.list[*]",
+      "name": "$.vod_name",
+      "source": "$.vod_id"
+    },
+    "episodes": {
+      "request": {
+        "url": "https://caiji.moduapi.cc/api.php/provide/vod/",
+        "query": {
+          "ac": "videolist",
+          "ids": "{source}",
+          "pg": "1"
+        }
+      },
+      "format": "delimited",
+      "roadNamesPath": "$.list[0].vod_play_from",
+      "roadEpisodesPath": "$.list[0].vod_play_url",
+      "roadFilter": "m3u8",
+      "roadSeparator": "$$$",
+      "episodeSeparator": "#",
+      "fieldSeparator": "$"
+    }
+  },
+  "play": {
+    "sniff": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_neosek",
+  "name": "NeoSekai",
+  "kind": "video",
+  "enabled": true,
+  "description": "JSON 搜索接口 + 网页 XPath 选集 + 本机浏览器嗅探：详情页加载后捕获 HLS 流。",
+  "baseUrl": "https://neosek.ai/",
+  "api": {
+    "search": {
+      "request": {
+        "method": "GET",
+        "url": "https://neosek.ai/api/v1/search",
+        "headers": {
+          "Accept": "application/json",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        },
+        "query": {
+          "q": "{keyword}",
+          "content_type": "anime"
+        }
+      },
+      "list": "$.data.items[*]",
+      "name": "$.title",
+      "source": "$.id",
+      "sourceTemplate": "https://neosek.ai/anime/{source}"
+    }
+  },
+  "episodes": {
+    "lineNames": "//h2[@id='work-episodes']",
+    "lines": "//section[@aria-labelledby='work-episodes']//ol",
+    "items": "/li/a"
+  },
+  "play": {
+    "sniff": true
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_jinying",
+  "name": "金鹰资源",
+  "kind": "video",
+  "enabled": true,
+  "description": "公开 MacCMS 采集接口，自动过滤到 m3u8 线路后播放。",
+  "baseUrl": "https://jinyingzy.com/api.php/provide/vod/",
+  "api": {
+    "search": {
+      "request": {
+        "url": "https://jinyingzy.com/api.php/provide/vod/",
+        "query": {
+          "ac": "videolist",
+          "wd": "{keyword}",
+          "pg": "1"
+        }
+      },
+      "list": "$.list[*]",
+      "name": "$.vod_name",
+      "source": "$.vod_id"
+    },
+    "episodes": {
+      "request": {
+        "url": "https://jinyingzy.com/api.php/provide/vod/",
+        "query": {
+          "ac": "videolist",
+          "ids": "{source}",
+          "pg": "1"
+        }
+      },
+      "format": "delimited",
+      "roadNamesPath": "$.list[0].vod_play_from",
+      "roadEpisodesPath": "$.list[0].vod_play_url",
+      "roadFilter": "m3u8",
+      "roadSeparator": "$$$",
+      "episodeSeparator": "#",
+      "fieldSeparator": "$"
+    }
+  },
+  "play": {
+    "sniff": false
+  }
+}

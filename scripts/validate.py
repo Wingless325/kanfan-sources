@@ -46,6 +46,63 @@ def https_url(value, where: str, required: bool = True) -> None:
     fail(f"{where}: 必须使用 https（收到 {value[:40]}）")
 
 
+def check_native_video(rel: str, src: dict) -> None:
+    """校验看番自研视频规则 kanfan.video.v1（网页 XPath / JSON API / 嗅探）。"""
+    api = src.get("api")
+    search = src.get("search")
+    episodes = src.get("episodes")
+    has_api = isinstance(api, dict)
+    if not has_api:
+        if not isinstance(search, dict) or not all(isinstance(search.get(k), str) and search.get(k) for k in ("url", "list", "name")):
+            fail(f"{rel}: 自研视频源需要网页 search{{url,list,name,link}} 或 api.search")
+        if "{keyword}" not in str((search or {}).get("url", "")):
+            fail(f"{rel}: search.url 必须含 {{keyword}}")
+    else:
+        api_search = api.get("search")
+        if isinstance(api_search, dict):
+            req = api_search.get("request") or {}
+            if not isinstance(req, dict) or not str(req.get("url", "")).startswith("https://"):
+                fail(f"{rel}: api.search.request.url 需要 https URL")
+            for key in ("list", "name", "source"):
+                if not isinstance(api_search.get(key), str) or not api_search.get(key):
+                    fail(f"{rel}: api.search 缺少 {key}")
+        elif not isinstance(search, dict) or not all(isinstance(search.get(k), str) and search.get(k) for k in ("url", "list", "name")):
+            fail(f"{rel}: 自研视频源需要 search 或 api.search")
+        api_eps = api.get("episodes")
+        if api_eps is not None:
+            if not isinstance(api_eps, dict):
+                fail(f"{rel}: api.episodes 必须是对象")
+            else:
+                req = api_eps.get("request") or {}
+                if not isinstance(req, dict) or not str(req.get("url", "")).startswith("https://"):
+                    fail(f"{rel}: api.episodes.request.url 需要 https URL")
+                fmt = api_eps.get("format")
+                if fmt == "delimited":
+                    for key in ("roadNamesPath", "roadEpisodesPath"):
+                        if not isinstance(api_eps.get(key), str) or not api_eps.get(key):
+                            fail(f"{rel}: api.episodes({fmt}) 缺少 {key}")
+                elif fmt == "nested":
+                    for key in ("episodesPath", "episodeUrlPath"):
+                        if not isinstance(api_eps.get(key), str) or not api_eps.get(key):
+                            fail(f"{rel}: api.episodes(nested) 缺少 {key}")
+                else:
+                    fail(f"{rel}: api.episodes.format 只能是 delimited 或 nested")
+    if episodes is None and not (has_api and isinstance(api.get("episodes"), dict)):
+        fail(f"{rel}: 自研视频源需要 episodes 或 api.episodes")
+    if episodes is not None:
+        if not isinstance(episodes, dict):
+            fail(f"{rel}: episodes 必须是对象")
+        else:
+            for key in ("lines", "items"):
+                if not isinstance(episodes.get(key), str) or not episodes.get(key):
+                    fail(f"{rel}: episodes 缺少 {key}")
+    play = src.get("play")
+    if play is not None and not isinstance(play, dict):
+        fail(f"{rel}: play 必须是对象")
+    elif isinstance(play, dict) and "sniff" in play and not isinstance(play["sniff"], bool):
+        fail(f"{rel}: play.sniff 必须是布尔值")
+
+
 def check_source(rel: str, entry: dict, index: dict) -> None:
     src = load_json(rel)
     if not isinstance(src, dict):
@@ -77,13 +134,16 @@ def check_source(rel: str, entry: dict, index: dict) -> None:
         if not chapter.get("content"):
             fail(f"{rel}: novel chapter.content 不能为空")
     elif kind == "video":
-        search, detail, play = src.get("search") or {}, src.get("detail") or {}, src.get("play") or {}
-        if not all(isinstance(search.get(k), str) and search.get(k) for k in ("url", "list", "title")):
-            fail(f"{rel}: video search 需要 url/list/title")
-        if not detail.get("episodes"):
-            fail(f"{rel}: video detail.episodes 不能为空")
-        if not (play.get("selector") or play.get("regex")):
-            fail(f"{rel}: video play 需要 selector 或 regex")
+        if src.get("schema") == "kanfan.video.v1":
+            check_native_video(rel, src)
+        else:
+            search, detail, play = src.get("search") or {}, src.get("detail") or {}, src.get("play") or {}
+            if not all(isinstance(search.get(k), str) and search.get(k) for k in ("url", "list", "title")):
+                fail(f"{rel}: video search 需要 url/list/title")
+            if not detail.get("episodes"):
+                fail(f"{rel}: video detail.episodes 不能为空")
+            if not (play.get("selector") or play.get("regex")):
+                fail(f"{rel}: video play 需要 selector 或 regex")
     elif kind == "feed":
         feed = src.get("feed") or {}
         for key in ("url", "list", "play"):
@@ -174,38 +234,6 @@ def main() -> int:
             fail(f"{where}: kind 非法")
         check_source(rel, entry, index)
     feed = load_json("feeds/showcase.json")
-    # AnimeFlow 兼容源包（可选）：一份索引携带多份原始插件配置。
-    af_pointer = index.get("animeflow")
-    if isinstance(af_pointer, dict):
-        af_rel = af_pointer.get("path", "")
-        af = load_json(af_rel) if isinstance(af_rel, str) and af_rel else None
-        if isinstance(af, dict):
-            af_sources = af.get("sources") or []
-            if not af_sources:
-                fail(f"{af_rel}: sources 为空")
-            if af_pointer.get("count") not in (None, len(af_sources)):
-                fail(f"{af_rel}: count 与 sources 数量不一致")
-            for i, item in enumerate(af_sources):
-                where = f"{af_rel}.sources[{i}] ({item.get('id')})"
-                aid = item.get("id", "")
-                if not isinstance(aid, str) or not re.match(r"^af_[a-z0-9_]+$", aid):
-                    fail(f"{where}: 非法 id")
-                    continue
-                if aid in seen_sources:
-                    fail(f"{where}: id 与主索引重复")
-                cfg = item.get("config")
-                if not isinstance(cfg, dict) or not cfg.get("name") or cfg.get("api") is None:
-                    fail(f"{where}: config 缺少 name/api")
-                    continue
-                if str(cfg.get("api")) not in ("1", "2", "3"):
-                    fail(f"{where}: 仅支持 AnimeFlow api 1/2/3（收到 {cfg.get('api')}）")
-                rel = item.get("file", "")
-                if not isinstance(rel, str) or not rel.startswith("animeflow/plugins/") or not (ROOT / rel).is_file():
-                    fail(f"{where}: 原始插件文件不存在 {rel}")
-                else:
-                    raw_cfg = load_json(rel)
-                    if raw_cfg != cfg:
-                        fail(f"{where}: config 与 {rel} 原始文件不一致")
     if isinstance(feed, dict):
         items = feed.get("items") or []
         if not items:

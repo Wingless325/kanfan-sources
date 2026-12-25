@@ -1,0 +1,23 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_mxdm",
+  "name": "MX动漫",
+  "kind": "video",
+  "enabled": true,
+  "description": "网页 XPath 规则 + 本机浏览器嗅探：播放页跳转到第三方 HLS 播放器，由 Chromium 嗅探真实 m3u8。",
+  "baseUrl": "https://www.dcc3.com/",
+  "search": {
+    "url": "https://www.dcc3.com/search/?wd={keyword}",
+    "list": "//div[@class='search container'] /ul /li",
+    "name": "/h3 /a",
+    "link": "/h3 /a"
+  },
+  "episodes": {
+    "lineNames": "//div[@class='playlist'] /div[2] /a",
+    "lines": "//div[@class='playlist'] /div[@class='row'] /ul",
+    "items": "//a"
+  },
+  "play": {
+    "sniff": true
+  }
+}

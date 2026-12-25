@@ -1,0 +1,23 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_fantuan",
+  "name": "Fantuan 饭团动漫",
+  "kind": "video",
+  "enabled": true,
+  "description": "网页 XPath 规则：饭团动漫公开页面，搜索 → 选集 → 公开播放页 m3u8 直链。",
+  "baseUrl": "https://acgfta.com/",
+  "search": {
+    "url": "https://acgfta.com/anime/search?q={keyword}",
+    "list": "//div[contains(@class,'ft-poster')]",
+    "name": "//a",
+    "link": "//a"
+  },
+  "episodes": {
+    "lineNames": "//ul[contains(@class,'ft-line-tabs')]//button[contains(@class,'ft-line-tab')]",
+    "lines": "//div[contains(@class,'ft-ep-pane')]",
+    "items": "//a"
+  },
+  "play": {
+    "sniff": false
+  }
+}

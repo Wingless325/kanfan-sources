@@ -1,0 +1,43 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_girigiri",
+  "name": "girigiri爱动漫",
+  "kind": "video",
+  "enabled": true,
+  "description": "JSON 接口规则：公开搜索接口与明细接口，返回的 mp4 直链直接交给播放器。",
+  "baseUrl": "https://ani.girigirilove.com/",
+  "api": {
+    "search": {
+      "request": {
+        "method": "GET",
+        "url": "https://m3u8.girigirilove.com/api.php/Vod/get_list",
+        "query": {
+          "vod_name": "{keyword}",
+          "offset": "0",
+          "limit": "24"
+        }
+      },
+      "list": "$.info.rows[*]",
+      "name": "$.vod_name",
+      "source": "$.vod_id"
+    },
+    "episodes": {
+      "request": {
+        "method": "GET",
+        "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail",
+        "query": {
+          "vod_id": "{source}"
+        }
+      },
+      "format": "delimited",
+      "roadNamesPath": "$.info.vod_play_from",
+      "roadEpisodesPath": "$.info.vod_play_url",
+      "roadSeparator": "$$$",
+      "episodeSeparator": "#",
+      "fieldSeparator": "$"
+    }
+  },
+  "play": {
+    "sniff": false
+  }
+}
