@@ -4,7 +4,7 @@
   "name": "动漫巴士",
   "kind": "video",
   "enabled": true,
-  "description": "网页 XPath 规则 + 本机浏览器嗅探：播放页由 iframe 播放器输出带鉴权参数的 m3u8。",
+  "description": "网页 XPath 规则 + 本机浏览器嗅探：播放页由跨域 iframe 播放器发起 HLS 请求，只采纳成功且正文为 #EXTM3U 的播放列表。",
   "baseUrl": "https://dmbus.cc/",
   "search": {
     "url": "https://dmbus.cc/s----------.html?wd={keyword}",

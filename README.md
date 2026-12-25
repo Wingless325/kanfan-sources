@@ -21,7 +21,7 @@ index.json                    # 总索引：官方入口 + 规则源清单 + 版
 sources/
   novel/wikisource_zh.json    # 可直接使用：中文维基文库（公有领域/自由许可）
   feed/kanfan_showcase.json   # 可直接使用：看番原创短片在线源
-  video/kf_*.json             # 17 个自研视频规则源（kanfan.video.v1）
+  video/kf_*.json             # 16 个自研视频规则源（kanfan.video.v1）
   novel/template_novel.json   # 编写模板（默认停用）
   video/template_video.json   # 编写模板（默认停用）
   feed/template_feed.json     # 编写模板（默认停用）
@@ -38,19 +38,18 @@ scripts/validate.py           # 本地/CI 校验脚本
 
 这些条目只保存官网地址和搜索 URL 模板；看番在系统浏览器里打开对应站内搜索，不抓取付费/登录内容。
 
-### 自研视频源（17 个，`schema: kanfan.video.v1`）
+### 自研视频源（16 个，`schema: kanfan.video.v1`）
 
 所有视频源都由看番自己的 `VideoEngine` 执行，三种能力：
 
 - **网页 XPath**：`search{url,list,name,link}` → `episodes{lineNames,lines,items}` → 公开播放页解析；或由本机 Chromium 嗅探真实媒体请求。
 - **JSON 接口**：`api.search` / `api.episodes`，用 JSONPath 子集（`$`、`.a.b`、`[*]`、`[0]`）读取搜索与剧集列表；支持 `delimited` 与 `nested` 两种选集格式。
-- **直链播放与嗅探**：`play.sniff: false` 只用静态解析；`true` 优先嗅探；省略时先静态解析，拿不到再嗅探。
+- **直链播放与嗅探**：`play.sniff: false` 只用静态解析；`true` 优先嗅探；省略时先静态解析，拿不到再嗅探。2.2.0 起嗅探器按响应判定：只接受 HTTP 200/206 且响应体以 `#EXTM3U` 开头（或真实视频响应）的流，POST 返回的 m3u8 会落地为本地播放列表。
 
-#### 公共接口源（10 个，搜索与选集均走 JSON 接口，剧集 URL 为 m3u8 直链）
+#### 公共接口源（9 个，搜索与选集均走 JSON 接口，剧集 URL 为 m3u8 直链）
 
 | id | 名称 | 接口基址 |
 | --- | --- | --- |
-| `kf_bdzy` | 暴风资源 | `https://api.apibdzy.com/api.php/provide/vod/` |
 | `kf_wujin` | 无尽资源 | `https://api.wujinapi.com/api.php/provide/vod/` |
 | `kf_zui` | 最大资源 | `https://api.zuidapi.com/api.php/provide/vod/` |
 | `kf_modu` | 魔都资源 | `https://caiji.moduapi.cc/api.php/provide/vod/` |
@@ -61,29 +60,29 @@ scripts/validate.py           # 本地/CI 校验脚本
 | `kf_huya` | 虎牙资源 | `https://www.huyaapi.com/api.php/provide/vod/` |
 | `kf_dz` | DZ资源 | `https://cdn.dzzyapi.com/api.php/provide/vod/` |
 
-规则：`api.search.request` 使用 `ac=videolist&wd={keyword}&pg=1`，`list: $.list[*]`、`name: $.vod_name`、`source: $.vod_id`；`api.episodes.request` 使用 `ac=videolist&ids={source}`，`format: delimited`，`roadFilter: m3u8`。这些接口返回的条目里常有不同语言/地区的同名或相关版本，实际名称与线路以源站返回为准。
+规则：`api.search.request` 使用 `ac=videolist&wd={keyword}&pg=1`，`list: $.list[*]`、`name: $.vod_name`、`source: $.vod_id`；`api.episodes.request` 使用 `ac=videolist&ids={source}`，`format: delimited`，`roadFilter: m3u8`。这些接口返回的条目里常有不同语言/地区的同名或相关版本，实际名称与线路以源站返回为准。`kf_iqiyi` 的 HLS 分片使用 `.png` 扩展名（内容仍为 MPEG-TS），看番播放器会为 libavformat 放宽分片扩展名白名单后再打开。
 
 #### 网页 / JSON 站点源（7 个，保留原站可用线路并改写为看番自研规则）
 
 | id | 名称 | 方式 | 说明 |
 | --- | --- | --- | --- |
-| `kf_akianime` | AK动漫 | 网页 XPath，静态 | 搜索 → 选集 → 公开播放页解析 m3u8 |
-| `kf_fantuan` | Fantuan 饭团动漫 | 网页 XPath，静态 | 搜索 → 选集 → 公开播放页解析 m3u8 |
+| `kf_akianime` | AK动漫 | 网页 XPath + 嗅探 | 搜索 → 选集 → 公开播放页捕获 m3u8/mp4；部分早期线路分片已失效 |
+| `kf_fantuan` | Fantuan 饭团动漫 | 网页 XPath，静态 | 搜索 → 选集 → 公开播放页解析 m3u8；线路一/三较稳定，部分旧线路 403 |
 | `kf_girigiri` | girigiri爱动漫 | JSON 搜索/明细，静态 | 搜索接口 `Vod/get_list` + 明细 `Vod/get_detail`，mp4 直链 |
-| `kf_mxdm` | MX动漫 | 网页 XPath + 嗅探 | 播放页跳到第三方 HLS 播放器，Chromium 捕获 m3u8 |
-| `kf_dmbus` | 动漫巴士 | 网页 XPath + 嗅探 | 播放页 iframe 输出带 `auth_key` 的 m3u8 |
+| `kf_dmbus` | 动漫巴士 | 网页 XPath + 嗅探 | 播放页 iframe 内 worker 请求带鉴权参数的 m3u8，Chromium 读取响应体 `#EXTM3U` 后播放 |
 | `kf_moonci` | 月之祠 | 网页 XPath + 嗅探 | 播放页加载后得到带 `sign`/`t` 的 mp4 |
-| `kf_neosek` | NeoSekai | JSON 搜索 + 网页 XPath 选集 + 嗅探 | 搜索 API 取条目，详情页加载后捕获 HLS |
+| `kf_neosek` | NeoSekai | JSON 搜索 + 网页 XPath 选集 + 嗅探 | 搜索 API 取条目，详情页加载后捕获 m3u8 |
+| `kf_xfdmnext` | xfdmnext | JSON API + 网页 XPath 选集 + 嗅探 | 搜索/明细走公开接口，播放页由 Chromium 捕获带签名的 mp4 直链；接入参考了公开的 xfdmnext/AnimeFlow 源配置说明 |
 
-#### 实测结果（2026-12-25，看番 `VideoEngine` 单元探测，关键词「海贼王」）
+#### 实测结果（2026-12-26，看番 `VideoEngine` 探测 + ffprobe 逐条验证，关键词「海贼王」）
 
-| 组别 | 源数 | 搜索 | 选集 | 解析到流 | 说明 |
+| 组别 | 源数 | 搜索 | 选集 | 至少一条流通过 ffprobe（h264+aac） | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 公共接口源 | 10 | 10/10 | 10/10 | 10/10 | 首个条目或其剧集得到 m3u8 直链；最早的接口连通性测试另验证了首集 m3u8 返回 HTTP 200（`application/vnd.apple.mpegurl`） |
-| 原站在用源 | 7 | 7/7 | 7/7 | 7/7 | 3 个静态直链 + 4 个通过本机 Chromium 嗅探拿到带鉴权参数的流 |
-| **合计** | **17** | **17/17** | **17/17** | **17/17** | 单元探测得到可播放 URL 与所需请求头；桌面端 UI 另实测 1 个接口源 / 网页直链源与 1 个嗅探源的完整起播流程 |
+| 公共接口源 | 9 | 9/9 | 9/9 | 9/9 | 9 条首个结果首集全部可解码；`kf_iqiyi` 需在播放器放宽 HLS 分片扩展名 |
+| 原站在用源 | 7 | 7/7 | 7/7 | 7/7 | `dmbus` / `girigiri` / `moonci` / `neosek` / `xfdmnext` 首个结果首集即通过；`akianime` 首个旧条目失效，换「海贼王 鱼人岛篇特别编辑版」可播；`fantuan` 首部电影线路失效，换「航海王：鱼人岛篇特别编辑版」线路一/三可播 |
+| **合计** | **16** | **16/16** | **16/16** | **16/16** | 16 个源都至少有一条经过 ffprobe 验证的真实可播流。`akianime`、`fantuan` 仍有失效的旧条目/旧线路，遇到「这条片源没能播放」请换一条线路或换一个条目 |
 
-说明：第三方站点随时可能改版、换域名、限流或下线，规则失效是常态；可通过 Issue / PR 更新对应 JSON 或停用。嗅探只在用户点播时启动本机 Chrome / Edge 加载公开播放页，不绕过登录、付费、验证码或 DRM。
+说明：第三方站点随时可能改版、换域名、限流或下线，规则失效是常态；可通过 Issue / PR 更新对应 JSON 或停用。嗅探只在用户点播时启动本机 Chrome / Edge 加载公开播放页，不绕过登录、付费、验证码或 DRM。`kf_bdzy`（m3u8 403）与 `kf_mxdm`（m3u8 403、播放页脚本不再产出可播流）已从仓库移除。
 
 ## 规则源格式
 

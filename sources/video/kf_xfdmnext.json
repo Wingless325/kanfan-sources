@@ -1,0 +1,57 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_xfdmnext",
+  "name": "稀饭动漫 Next",
+  "kind": "video",
+  "enabled": true,
+  "description": "公开 JSON 接口（搜索 + 详情）+ 官方播放页 + 本机浏览器嗅探：详情接口返回全部线路/剧集，播放页加载签名 MP4 后由 Chromium 确认并可播。",
+  "baseUrl": "https://next.xifanacg.com/",
+  "api": {
+    "search": {
+      "request": {
+        "method": "POST",
+        "url": "https://api.xifanacg.com/rest/v1/rpc/search_animes",
+        "headers": {
+          "apikey": "sb_publishable_OBIVAWACIX6lPXrO98_z24_HcsmalkA",
+          "Authorization": "Bearer sb_publishable_OBIVAWACIX6lPXrO98_z24_HcsmalkA"
+        },
+        "bodyType": "json",
+        "body": {
+          "search_term": "{keyword}",
+          "page_number": 1,
+          "items_per_page": 24
+        }
+      },
+      "list": "$[*]",
+      "name": "$.title",
+      "source": "$.id"
+    },
+    "episodes": {
+      "request": {
+        "method": "POST",
+        "url": "https://api.xifanacg.com/rest/v1/rpc/get_anime_detail",
+        "headers": {
+          "apikey": "sb_publishable_OBIVAWACIX6lPXrO98_z24_HcsmalkA",
+          "Authorization": "Bearer sb_publishable_OBIVAWACIX6lPXrO98_z24_HcsmalkA"
+        },
+        "bodyType": "json",
+        "body": {
+          "p_id": "{source}"
+        }
+      },
+      "format": "nested",
+      "roadsPath": "$.sources[*]",
+      "roadNamePath": "$.name",
+      "episodesPath": "$.episodes[*]",
+      "episodeNamePath": "$.title",
+      "episodeUrlPath": "$.id",
+      "episodePage": {
+        "url": "https://next.xifanacg.com/anime/{source}/play/{episodeUrl}",
+        "query": {}
+      }
+    }
+  },
+  "play": {
+    "sniff": true
+  }
+}
