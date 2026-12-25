@@ -1,0 +1,29 @@
+{
+  "id": "wikisource_zh",
+  "name": "维基文库 · 中文公有领域",
+  "kind": "novel",
+  "description": "中文维基文库的公有领域与自由许可文本，支持站内搜索、目录与章节阅读。内容由社区校对，请遵守站点条款。",
+  "enabled": true,
+  "baseUrl": "https://zh.wikisource.org",
+  "search": {
+    "url": "/w/index.php?search={keyword}&fulltext=1&ns0=1",
+    "list": "li.mw-search-result",
+    "title": ".mw-search-result-heading a",
+    "author": "",
+    "cover": "",
+    "href": ".mw-search-result-heading a@href",
+    "intro": ".searchresult"
+  },
+  "detail": {
+    "title": "#firstHeading",
+    "author": "",
+    "intro": ".ws-summary",
+    "toc": ".ws-summary ul a",
+    "chapterTitle": "",
+    "chapterHref": "@href"
+  },
+  "chapter": {
+    "title": "#firstHeading",
+    "content": ".mw-parser-output"
+  }
+}

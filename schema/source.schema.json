@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Wingless325/kanfan-sources/main/schema/source.schema.json",
+  "title": "看番声明式规则源",
+  "type": "object",
+  "required": ["id", "name", "kind", "description", "enabled", "baseUrl"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["novel", "video", "feed"] },
+    "description": { "type": "string" },
+    "enabled": { "type": "boolean" },
+    "baseUrl": { "type": "string", "pattern": "^https://" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "novel" } } },
+      "then": {
+        "required": ["search", "detail", "chapter"],
+        "properties": {
+          "search": { "$ref": "#/$defs/search" },
+          "detail": { "type": "object", "required": ["toc"] },
+          "chapter": { "type": "object", "required": ["content"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "video" } } },
+      "then": {
+        "required": ["search", "detail", "play"],
+        "properties": {
+          "search": { "$ref": "#/$defs/search" },
+          "detail": { "type": "object", "required": ["episodes"] },
+          "play": { "type": "object", "anyOf": [{ "required": ["selector"] }, { "required": ["regex"] }] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "feed" } } },
+      "then": {
+        "required": ["feed"],
+        "properties": {
+          "feed": {
+            "type": "object",
+            "required": ["url", "list", "play"],
+            "properties": { "format": { "enum": ["json", "html"] } }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "search": {
+      "type": "object",
+      "required": ["url", "list", "title"],
+      "properties": {
+        "url": { "type": "string", "minLength": 1 },
+        "list": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

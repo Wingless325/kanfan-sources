@@ -1,0 +1,19 @@
+{
+  "id": "kanfan_showcase",
+  "name": "看番原创短片 · GitHub 在线",
+  "kind": "feed",
+  "description": "从本仓库在线读取的看番原创渐变短片，用来验证远程短片源；素材为本地生成的原创画面，可离线再分发。",
+  "enabled": true,
+  "baseUrl": "https://raw.githubusercontent.com/Wingless325/kanfan-sources/main/",
+  "feed": {
+    "url": "feeds/showcase.json",
+    "format": "json",
+    "list": "items",
+    "id": "id",
+    "title": "title",
+    "author": "author",
+    "description": "desc",
+    "cover": "cover",
+    "play": "play"
+  }
+}

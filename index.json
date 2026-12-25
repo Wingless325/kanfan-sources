@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "name": "看番源仓库",
+  "repo": "Wingless325/kanfan-sources",
+  "branch": "main",
+  "version": "2026.12.25.1",
+  "updatedAt": "2026-12-25T15:00:00Z",
+  "description": "看番（KanFan）官方源索引：正版平台入口 + 可校验的声明式规则源（小说 / 视频 / 短片）。",
+  "homepage": "https://github.com/Wingless325/kanfan-sources",
+  "license": "MIT",
+  "official": [
+    {
+      "id": "bilibili",
+      "name": "哔哩哔哩",
+      "category": "anime",
+      "color": "#FB7299",
+      "homepage": "https://www.bilibili.com/",
+      "searchUrl": "https://search.bilibili.com/all?keyword={keyword}",
+      "note": "正版番剧与国产动画聚集地，站内关键词直达"
+    },
+    {
+      "id": "iqiyi",
+      "name": "爱奇艺",
+      "category": "anime",
+      "color": "#00BE06",
+      "homepage": "https://www.iqiyi.com/",
+      "searchUrl": "https://so.iqiyi.com/so/q_{keyword}",
+      "note": "正版动漫与独播新番，跳转站内搜索"
+    },
+    {
+      "id": "tencent",
+      "name": "腾讯视频",
+      "category": "anime",
+      "color": "#00A4FF",
+      "homepage": "https://v.qq.com/",
+      "searchUrl": "https://v.qq.com/x/search/?q={keyword}",
+      "note": "国创与日本新番正版引进"
+    },
+    {
+      "id": "youku",
+      "name": "优酷",
+      "category": "anime",
+      "color": "#1F8BFF",
+      "homepage": "https://www.youku.com/",
+      "searchUrl": "https://so.youku.com/search_video/q_{keyword}",
+      "note": "动漫频道与正版番剧"
+    },
+    {
+      "id": "mgtv",
+      "name": "芒果TV",
+      "category": "anime",
+      "color": "#FF5C00",
+      "homepage": "https://www.mgtv.com/",
+      "searchUrl": "https://so.mgtv.com/so?k={keyword}",
+      "note": "正版动漫与少儿内容"
+    },
+    {
+      "id": "acfun",
+      "name": "AcFun",
+      "category": "anime",
+      "color": "#FD4C5D",
+      "homepage": "https://www.acfun.cn/",
+      "searchUrl": "https://www.acfun.cn/search?keyword={keyword}",
+      "note": "正版新番与弹幕社区"
+    },
+    {
+      "id": "muse_tw",
+      "name": "木棉花 Muse TW",
+      "category": "anime",
+      "color": "#FF7A45",
+      "homepage": "https://www.youtube.com/@MuseTW",
+      "searchUrl": "https://www.youtube.com/@MuseTW/search?query={keyword}",
+      "note": "木棉花官方 YouTube 频道（需可访问 YouTube）"
+    },
+    {
+      "id": "ani_one",
+      "name": "Ani-One",
+      "category": "anime",
+      "color": "#F2A900",
+      "homepage": "https://www.youtube.com/@AniOneAnime",
+      "searchUrl": "https://www.youtube.com/@AniOneAnime/search?query={keyword}",
+      "note": "Ani-One 官方 YouTube 频道（需可访问 YouTube）"
+    },
+    {
+      "id": "bahamut",
+      "name": "巴哈姆特動畫瘋",
+      "category": "anime",
+      "color": "#0099CC",
+      "homepage": "https://ani.gamer.com.tw/",
+      "searchUrl": "https://ani.gamer.com.tw/search.php?keyword={keyword}",
+      "note": "正版动漫画频道（部分内容受地区限制）"
+    },
+    {
+      "id": "qidian",
+      "name": "起点读书",
+      "category": "novel",
+      "color": "#D9322A",
+      "homepage": "https://www.qidian.com/",
+      "searchUrl": "https://www.qidian.com/search?kw={keyword}",
+      "note": "正版网络小说，按章节付费阅读"
+    },
+    {
+      "id": "fanqie",
+      "name": "番茄小说",
+      "category": "novel",
+      "color": "#FF6B35",
+      "homepage": "https://fanqienovel.com/",
+      "searchUrl": "https://fanqienovel.com/search/{keyword}",
+      "note": "正版免费小说，部分作品需登录 App 阅读"
+    }
+  ],
+  "sources": [
+    {
+      "id": "wikisource_zh",
+      "name": "维基文库 · 中文公有领域",
+      "kind": "novel",
+      "description": "中文维基文库的公有领域与自由许可文本，支持站内搜索、目录与章节阅读。",
+      "path": "sources/novel/wikisource_zh.json",
+      "enabled": true
+    },
+    {
+      "id": "kanfan_showcase",
+      "name": "看番原创短片 · GitHub 在线",
+      "kind": "feed",
+      "description": "从本仓库在线读取的看番原创渐变短片，用来验证远程短片源。",
+      "path": "sources/feed/kanfan_showcase.json",
+      "enabled": true
+    },
+    {
+      "id": "template_novel",
+      "name": "小说源模板 · 示例",
+      "kind": "novel",
+      "description": "小说规则源编写模板：搜索 → 目录 → 正文。默认停用。",
+      "path": "sources/novel/template_novel.json",
+      "enabled": false
+    },
+    {
+      "id": "template_video",
+      "name": "视频源模板 · 示例",
+      "kind": "video",
+      "description": "视频规则源编写模板：搜索 → 选集 → 播放地址解析。默认停用。",
+      "path": "sources/video/template_video.json",
+      "enabled": false
+    },
+    {
+      "id": "template_feed",
+      "name": "短片源模板 · 示例",
+      "kind": "feed",
+      "description": "短片规则源编写模板：JSON 接口或网页列表。默认停用。",
+      "path": "sources/feed/template_feed.json",
+      "enabled": false
+    }
+  ]
+}

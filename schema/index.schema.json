@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Wingless325/kanfan-sources/main/schema/index.schema.json",
+  "title": "看番源索引",
+  "type": "object",
+  "required": ["schema", "repo", "branch", "version", "updatedAt", "official", "sources"],
+  "properties": {
+    "schema": { "const": 1 },
+    "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+    "branch": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "updatedAt": { "type": "string", "minLength": 1 },
+    "official": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "category", "color", "homepage", "searchUrl", "note"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "category": { "enum": ["anime", "novel"] },
+          "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "homepage": { "type": "string", "pattern": "^https://" },
+          "searchUrl": { "type": "string", "pattern": "^https://.*\\{keyword\\}" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "path", "enabled"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["novel", "video", "feed"] },
+          "path": { "type": "string", "pattern": "^sources/(novel|video|feed)/[a-z0-9_]+\\.json$" },
+          "enabled": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

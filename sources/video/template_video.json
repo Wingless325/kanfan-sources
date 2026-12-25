@@ -1,0 +1,24 @@
+{
+  "id": "template_video",
+  "name": "视频源模板 · 示例",
+  "kind": "video",
+  "description": "视频规则源编写模板：搜索 → 选集 → 从播放页解析出 mp4 / m3u8 地址。请替换为你有权访问的公开来源；默认停用。",
+  "enabled": false,
+  "baseUrl": "https://example.com",
+  "search": {
+    "url": "/search?q={keyword}",
+    "list": ".video-item",
+    "title": ".video-title",
+    "cover": ".video-cover img@src",
+    "href": "a.video-link@href"
+  },
+  "detail": {
+    "episodes": ".playlist a",
+    "episodeTitle": "",
+    "episodeHref": "@href"
+  },
+  "play": {
+    "selector": "video@src",
+    "regex": "https?://[^\"']+\\.m3u8[^\"']*"
+  }
+}

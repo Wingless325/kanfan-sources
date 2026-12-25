@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "name": "看番原创短片演示集",
+  "updatedAt": "2026-12-25T15:00:00Z",
+  "license": "MIT",
+  "note": "以下 5 条竖屏短片由 ffmpeg gradients 滤镜本地生成，不含任何第三方影视素材；可自由用于演示与再分发。",
+  "items": [
+    {
+      "id": "showcase_1",
+      "title": "把周末交给一场即兴逃离",
+      "author": "看番原创演示片 · 暮色",
+      "desc": "不设目的地，不查攻略。二十秒的午后阳光，也能是一场小小出走。\n\n「有些风景，只奖励给临时起意的人。」",
+      "cover": "",
+      "play": "https://cdn.jsdelivr.net/gh/Wingless325/kanfan-sources@main/videos/demo1.mp4"
+    },
+    {
+      "id": "showcase_2",
+      "title": "夏天应该有的样子",
+      "author": "看番原创演示片 · 潮汐",
+      "desc": "冰汽水、旧单车、被风吹起的衣角。夏天从来不问你要去哪里，只问你敢不敢出发。\n\n「热烈一点，再热烈一点。」",
+      "cover": "",
+      "play": "https://cdn.jsdelivr.net/gh/Wingless325/kanfan-sources@main/videos/demo2.mp4"
+    },
+    {
+      "id": "showcase_3",
+      "title": "夜车、霓虹与一首没听完的歌",
+      "author": "看番原创演示片 · 霓虹",
+      "desc": "城市把灯点亮的时候，故事才刚刚开始。\n\n「今晚的风，适合把烦恼落在后座。」",
+      "cover": "",
+      "play": "https://cdn.jsdelivr.net/gh/Wingless325/kanfan-sources@main/videos/demo3.mp4"
+    },
+    {
+      "id": "showcase_4",
+      "title": "给平凡日子装一台引擎",
+      "author": "看番原创演示片 · 萤火",
+      "desc": "重复的生活里，总有一两个瞬间值得踩下油门。\n\n「不必很远，只要出发。」",
+      "cover": "",
+      "play": "https://cdn.jsdelivr.net/gh/Wingless325/kanfan-sources@main/videos/demo4.mp4"
+    },
+    {
+      "id": "showcase_5",
+      "title": "在崩溃之前，先笑一会儿",
+      "author": "看番原创演示片 · 极光",
+      "desc": "把今天的不顺心，换成明天下饭的笑话。\n\n「大人也需要一场毫无意义的快乐。」",
+      "cover": "",
+      "play": "https://cdn.jsdelivr.net/gh/Wingless325/kanfan-sources@main/videos/demo5.mp4"
+    }
+  ]
+}

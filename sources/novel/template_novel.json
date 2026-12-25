@@ -1,0 +1,29 @@
+{
+  "id": "template_novel",
+  "name": "小说源模板 · 示例",
+  "kind": "novel",
+  "description": "小说规则源编写模板：搜索 → 目录 → 正文。请替换 baseUrl 与选择器，只接入有权阅读的公开内容；默认停用。",
+  "enabled": false,
+  "baseUrl": "https://example.com",
+  "search": {
+    "url": "/search?q={keyword}&page={page}",
+    "list": ".search-result",
+    "title": ".book-title",
+    "author": ".book-author",
+    "cover": ".book-cover img@src",
+    "href": "a.book-link@href",
+    "intro": ".book-intro"
+  },
+  "detail": {
+    "title": "h1.book-title",
+    "author": ".book-author",
+    "intro": ".book-intro",
+    "toc": ".chapter-list a",
+    "chapterTitle": "",
+    "chapterHref": "@href"
+  },
+  "chapter": {
+    "title": "h1.chapter-title",
+    "content": "#chapter-content"
+  }
+}
