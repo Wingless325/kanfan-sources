@@ -1,0 +1,17 @@
+{
+  "schema": "kanfan.feed.overseas.v1",
+  "id": "kf_goodshort",
+  "name": "GoodShort",
+  "kind": "feed",
+  "enabled": true,
+  "description": "海外短剧平台 GoodShort 官方公开目录（英文）；经 MIT 开源项目 shortdrama-player 的公开适配器读取推荐、搜索、详情与剧集，匿名可看各剧前面公开可播的集，锁定集不绕过。 适配器来源：https://github.com/zuomeizuoyang/shortdrama-player （MIT），未复制其界面与下载功能。",
+  "baseUrl": "https://www.goodshort.com/",
+  "feed": {
+    "url": "https://www.goodshort.com/",
+    "format": "overseas"
+  },
+  "overseas": {
+    "platform": "goodshort",
+    "language": "en"
+  }
+}

@@ -23,11 +23,12 @@ sources/
   novel/standardebooks.json   # Standard Ebooks（精校公版英文书）
   novel/wikisource_zh.json    # 中文维基文库（公版/自由许可文本）
   novel/kf_ln_*.json          # 3 个轻小说接口源（Novvera 中继协议，kanfan.novel.v1）
-  feed/blender_open_movies.json # Blender 官方 PeerTube 开放短片频道 RSS
-  feed/compose_reels.json     # ComposeReels 示例 feed（看番精选 4 条可播）
-  feed/kf_hongguo_*.json      # 红果短剧官网公开页（推荐 / 真人剧 / 漫剧 / AI剧）
+  feed/kf_hongguo.json        # 红果短剧：推荐/真人/漫剧/AI/榜单/搜索整合为一个源
+  feed/kf_dramabox.json       # DramaBox 海外短剧官方公开目录
+  feed/kf_goodshort.json      # GoodShort 海外短剧官方公开目录
+  feed/kf_netshort.json       # NetShort 海外短剧官方公开目录
   video/kf_*.json             # 16 个自研视频规则源（kanfan.video.v1）
-feeds/compose_reels.json      # 精选在线短片播放清单（保留逐条署名）
+feeds/compose_reels.json      # 历史示例数据（不再作为源暴露，仅保留署名）
 schema/                       # JSON Schema
 scripts/validate.py           # 本地/CI 校验脚本
 ```
@@ -40,25 +41,23 @@ scripts/validate.py           # 本地/CI 校验脚本
 
 这些条目只保存官网地址和搜索 URL 模板；看番在系统浏览器里打开对应站内搜索（没有稳定搜索模板时回退到官网首页），不抓取付费/登录内容。Disney+、Max 等站点对未登录地区/网络会 404 或跳登录页，需要可访问对应站点的网络与账号；Peacock 等有地区限制。搜索模板和备注以 `index.json` 的 `official` 为准。
 
-### 小说源（6 个）与短片源（6 个）
+### 小说源（6 个）与短片源（4 个）
 
 | id | 名称 | 类型 | 许可 / 来源说明 |
 | --- | --- | --- | --- |
 | `gutenberg` | Project Gutenberg | 小说 | 美国公版或已授权作品，单书版权/条款为准；网站源码 Unlicense。整本在线 HTML 作为单章加载（约 75 万字符/本），仅收录提供 Read online 的书。 |
 | `standardebooks` | Standard Ebooks | 小说 | 工具链 GPLv3，电子书与美术贡献 CC0（美国以外以单书说明为准）。以 Read on one page 整本单页单章加载（约 69 万–122 万字符/本）。 |
 | `wikisource_zh` | 中文维基文库 | 小说 | MediaWiki GPL-2.0-or-later，文本 CC BY-SA 4.0，仅自由许可/公版底本，逐回目录；不含受版权保护的现代网文。 |
-| `blender_open_movies` | Blender 开放短片 | 短片 | Blender 官方 PeerTube 频道 RSS（PeerTube 为 AGPL-3.0）；影片各自许可/署名以官方项目页为准，例如 Wing It!、Singularity 为 CC BY 4.0；频道有 20 条短片/花絮，横屏为主，部分体积较大。 |
-| `compose_reels` | ComposeReels 示例短片 | 短片 | 来自开源项目 clown6613/ComposeReels（Apache-2.0）的示例 feed；看番从 6 条中精选 4 条可直连条目（2 MP4 + 2 HLS），剔除 404 和 DASH 条；视频为第三方公开测试素材，Apache-2.0 不自动覆盖，署名写入每条简介。 |
 
 | `kf_ln_wenku8` | 轻小说文库 Wenku8 | 轻小说 | 通过开源项目 Novvera（GPL-3.0）的公开中继协议（`https://novrelay.gal.icu/api`）搜索、读取目录与正文；只做协议兼容、未复制 Novvera 源代码。日系轻小说与文库为主，第三方中继需要网络可达。 |
 | `kf_ln_linovelib` | 哔哩轻小说 Linovelib | 轻小说 | 同上，Novvera 中继的 linovelib 书源；收录日系轻小说与文库作品，部分章节可能因来源站审核或权限不可读。 |
 | `kf_ln_huanmeng` | 幻梦轻小说 Huanmeng | 轻小说 | 同上，Novvera 中继的 huanmeng 书源；主要收录日系轻小说与轻文学。 |
-| `kf_hongguo_home` | 红果短剧 · 推荐 | 短片 | 红果短剧官网（hongguoduanju.com）公开 SSR 首页：剧集卡片 → 剧集页 → 官网公开的 MP4；不调用需签名的 App 接口，不处理加密内容，只展示官网公开可播的剧集。 |
-| `kf_hongguo_real` | 红果短剧 · 真人剧 | 短片 | 红果官网公开分类页 `real-drama`（支持翻页），其余同上。 |
-| `kf_hongguo_comic` | 红果短剧 · 漫剧 | 短片 | 红果官网公开分类页 `comic-drama`（支持翻页），其余同上。 |
-| `kf_hongguo_ai` | 红果短剧 · AI剧 | 短片 | 红果官网公开分类页 `ai-drama`（支持翻页），其余同上。 |
+| `kf_hongguo` | 红果短剧 | 短剧 | 红果短剧官方目录整合源：真人剧、漫剧、AI剧、新剧榜、系列剧与搜索都在同一页。经开源项目 openhongguo 0.4.x（公开协议库，随应用本地运行）读取完整目录与可播地址，只播当前权限可看的集数，不保存账号、不绕过付费。原「推荐/真人/漫剧/AI」四个重复源已合并删除。 |
+| `kf_dramabox` | DramaBox | 海外短剧 | 海外短剧官方公开目录（英文），适配器来自 MIT 开源项目 [shortdrama-player](https://github.com/zuomeizuoyang/shortdrama-player)，本地 Python 桥接；未登录只能看前面公开试看集，锁定集不绕过。 |
+| `kf_goodshort` | GoodShort | 海外短剧 | 同上，GoodShort 官方公开目录（英文）；匿名可播集可直接观看。 |
+| `kf_netshort` | NetShort | 海外短剧 | 同上，NetShort 官方公开目录（英文）；匿名可播集可直接观看，需要 `pycryptodome`（已随应用依赖说明）。 |
 
-未收录：Mixkit（非开源且条款限制竞争性产品/批量抓取）、`F:\短视频` 中来源不明的预编译二进制文件；红果短剧改为看番自研的官网公开页直连源（`kf_hongguo_*`），实现思路参考 `zhenyong97/hongguo-downloader` 的网页兜底链路（GPL-3.0，仅借鉴协议，未复制代码，也不使用其 App 签名接口）。抖音（douyin.com）网页搜索与热榜需要登录 Cookie 与 `a_bogus` 签名，未包含在源仓库中；仅保留官方正版入口。现代中文网文如《三体》《雪中悍刀行》不在合法免费公版范围，因此不提供对应源。
+未收录：Mixkit（非开源且条款限制竞争性产品/批量抓取）、`F:\短视频` 中来源不明的预编译二进制文件、ReelShort 与 DramaWave（当前网页协议触发了官方风控/需要浏览器验证，无法稳定直连）。红果旧版四个官网公开页源与两个示例短片源已从索引删除：红果整合为 `kf_hongguo`（完整目录）；Blender 与 ComposeReels 属于开放短片而非短剧，不再混在短片源列表中。抖音不包含在源仓库中；仅保留官方正版入口。现代中文网文如《三体》《雪中悍刀行》不在合法免费公版范围，因此不提供对应源。
 
 ### 自研视频源（16 个，`schema: kanfan.video.v1`）
 
@@ -129,4 +128,4 @@ scripts/validate.py           # 本地/CI 校验脚本
 
 ## 许可
 
-规则文件、索引、文档与看番自选 `feeds/compose_reels.json` 编排以 MIT 许可发布，详见 [LICENSE](LICENSE)。各被指向站点的内容归其原权利人所有；规则仅为公开页面/公开接口的解析描述，不包含任何站点内容。Novvera 中继书源只做协议兼容、未包含其 GPL-3.0 代码；红果官网源借鉴 `hongguo-downloader` 的网页兜底链路但未复制代码。公版/自由许可文本、Blender 频道、ComposeReels 示例、轻小说中继与红果官网内容分别按各自页面/权利人的许可与署名要求使用，不由本仓库的 MIT 许可覆盖。
+规则文件、索引与文档以 MIT 许可发布，详见 [LICENSE](LICENSE)。各被指向站点的内容归其原权利人所有；规则只描述公开目录/公开接口的读取方式，不包含任何站点内容或受版权保护的视频文件。红果源经开源 `openhongguo` 协议库读取官方目录与当前权限可看流；DramaBox / GoodShort / NetShort 适配器来自 MIT 许可的 `zuomeizuoyang/shortdrama-player`（本地 Python 桥接）；Novvera 中继书源只做协议兼容、未包含其 GPL-3.0 代码。公版/自由许可文本、轻小说中继与各短剧平台内容分别按各自页面/权利人的许可与署名要求使用，不由本仓库的 MIT 许可覆盖。

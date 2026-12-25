@@ -3,9 +3,9 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.26.4",
-  "updatedAt": "2026-12-25T18:55:31Z",
-  "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源含公版/自由许可文本与 Novvera 中继协议的轻小说书源；短片源含开源项目公开 feed 与红果短剧官网公开页。",
+  "version": "2026.12.26.5",
+  "updatedAt": "2026-12-25T20:04:53Z",
+  "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源含公版/自由许可文本与 Novvera 中继协议的轻小说书源；短片源为真实平台官方目录：红果短剧（整合完整目录）与 DramaBox / GoodShort / NetShort 海外站。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
   "official": [
@@ -443,22 +443,6 @@
       "enabled": true
     },
     {
-      "id": "blender_open_movies",
-      "name": "Blender 开放短片",
-      "kind": "feed",
-      "description": "Blender 官方 PeerTube 开放短片频道 RSS（Chocobozzz/PeerTube，AGPL-3.0）；影片各自许可与署名以官方项目页为准，例如 Wing It!、Singularity 为 CC BY 4.0。",
-      "path": "sources/feed/blender_open_movies.json",
-      "enabled": true
-    },
-    {
-      "id": "compose_reels",
-      "name": "ComposeReels 示例短片",
-      "kind": "feed",
-      "description": "来自开源项目 clown6613/ComposeReels（Apache-2.0）的示例 feed，看番精选 4 条可直连条目并剔除 404/DASH；视频为第三方公开测试素材，不自动适用 Apache-2.0，署名见每条简介。",
-      "path": "sources/feed/compose_reels.json",
-      "enabled": true
-    },
-    {
       "id": "kf_ln_wenku8",
       "name": "轻小说文库 Wenku8",
       "kind": "novel",
@@ -483,35 +467,35 @@
       "enabled": true
     },
     {
-      "id": "kf_hongguo_home",
-      "name": "红果短剧 · 推荐",
+      "id": "kf_hongguo",
+      "name": "红果短剧",
       "kind": "feed",
-      "description": "红果短剧官网（hongguoduanju.com）公开 SSR 页面源：首页 → 剧集卡片 → 剧集页 → 官网公开的 MP4 播放地址；只展示官网公开可播的剧集，不调用需签名的 App 接口，不处理加密内容，官网未公开的集数不会出现。",
-      "path": "sources/feed/kf_hongguo_home.json",
+      "description": "红果短剧官方目录（推荐/真人剧/漫剧/AI剧/榜单/搜索整合）：经开源 openhongguo 公开协议库读取完整目录与播放地址，只播当前权限可看的剧集。",
+      "path": "sources/feed/kf_hongguo.json",
       "enabled": true
     },
     {
-      "id": "kf_hongguo_real",
-      "name": "红果短剧 · 真人剧",
+      "id": "kf_dramabox",
+      "name": "DramaBox",
       "kind": "feed",
-      "description": "红果短剧官网（hongguoduanju.com）公开分类页源：真人剧 / 漫剧 / AI剧分类翻页 → 剧集卡片 → 剧集页 → 官网公开的 MP4 播放地址；只展示官网公开可播的剧集，不调用需签名的 App 接口，不处理加密内容，官网未公开的集数不会出现。",
-      "path": "sources/feed/kf_hongguo_real.json",
+      "description": "DramaBox 海外短剧官方公开目录（英文）：推荐、搜索、详情、剧集与公开可播流；部分剧集未匿名解锁。",
+      "path": "sources/feed/kf_dramabox.json",
       "enabled": true
     },
     {
-      "id": "kf_hongguo_comic",
-      "name": "红果短剧 · 漫剧",
+      "id": "kf_goodshort",
+      "name": "GoodShort",
       "kind": "feed",
-      "description": "红果短剧官网（hongguoduanju.com）公开分类页源：真人剧 / 漫剧 / AI剧分类翻页 → 剧集卡片 → 剧集页 → 官网公开的 MP4 播放地址；只展示官网公开可播的剧集，不调用需签名的 App 接口，不处理加密内容，官网未公开的集数不会出现。",
-      "path": "sources/feed/kf_hongguo_comic.json",
+      "description": "GoodShort 海外短剧官方公开目录（英文）：推荐、搜索、详情、剧集与公开可播流；部分剧集未匿名解锁。",
+      "path": "sources/feed/kf_goodshort.json",
       "enabled": true
     },
     {
-      "id": "kf_hongguo_ai",
-      "name": "红果短剧 · AI剧",
+      "id": "kf_netshort",
+      "name": "NetShort",
       "kind": "feed",
-      "description": "红果短剧官网（hongguoduanju.com）公开分类页源：真人剧 / 漫剧 / AI剧分类翻页 → 剧集卡片 → 剧集页 → 官网公开的 MP4 播放地址；只展示官网公开可播的剧集，不调用需签名的 App 接口，不处理加密内容，官网未公开的集数不会出现。",
-      "path": "sources/feed/kf_hongguo_ai.json",
+      "description": "NetShort 海外短剧官方公开目录（英文）：推荐、搜索、详情、剧集与公开可播流；部分剧集未匿名解锁。",
+      "path": "sources/feed/kf_netshort.json",
       "enabled": true
     }
   ]

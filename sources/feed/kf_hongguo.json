@@ -1,0 +1,15 @@
+{
+  "schema": "kanfan.feed.hongguo.v1",
+  "id": "kf_hongguo",
+  "name": "红果短剧",
+  "kind": "feed",
+  "enabled": true,
+  "description": "红果短剧官方目录与公开播放源：推荐、真人剧、漫剧、AI剧、榜单与搜索整合在同一个目录页；通过开源项目 openhongguo 0.4.x 的公开协议库读取完整目录，并在本机按页解析可播地址。只播放当前账号权限可观看的剧集，不存储账号、不绕过付费或登录限制。",
+  "baseUrl": "https://hongguoduanju.com/",
+  "feed": {
+    "url": "https://hongguoduanju.com/",
+    "format": "hongguo"
+  },
+  "singlePage": true,
+  "pageSize": 20
+}

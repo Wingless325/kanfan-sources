@@ -157,6 +157,17 @@ def check_source(rel: str, entry: dict, index: dict) -> None:
             if src.get("baseUrl") != "https://hongguoduanju.com/":
                 fail(f"{rel}: 红果官网源 baseUrl 必须是 https://hongguoduanju.com/")
             return
+        if src.get("schema") == "kanfan.feed.overseas.v1":
+            http_ok = src.get("baseUrl") == "https://" + str(src.get("baseUrl", ""))[8:]
+            https_url(src.get("baseUrl"), f"{rel}.baseUrl")
+            ov = src.get("overseas") or {}
+            if ov.get("platform") not in ("dramabox", "goodshort", "netshort"):
+                fail(f"{rel}: overseas.platform 必须是 dramabox / goodshort / netshort")
+            if not isinstance(ov.get("language"), str) or not ov.get("language"):
+                fail(f"{rel}: overseas.language 不能为空")
+            feed = src.get("feed") or {}
+            https_url(feed.get("url"), f"{rel}.feed.url")
+            return
         feed = src.get("feed") or {}
         for key in ("url", "play"):
             if not isinstance(feed.get(key), str) or not feed.get(key):
