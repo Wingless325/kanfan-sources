@@ -12,7 +12,7 @@
 2. `https://cdn.jsdelivr.net/gh/Wingless325/kanfan-sources@main/...`（国内网络通常更稳）
 3. GitHub Contents API（`https://api.github.com/repos/.../contents/...`，Base64 解码）
 
-选择器按「全部 / 视频源 / 小说源 / 短片源」展示每个源的分类、名称和说明；只下载你勾选的规则 JSON，未勾选的本地源不会被改动，新的源需要手动勾选（或点「全选本类」）才会加入。同步时会记录版本号、更新时间与镜像来源；如果你之前手动停用了某个源，再次更新不会擅自把它重新启用。已内置的示例/模板源可以在选择器里取消并删除，也可随时重新勾选。旧版 AnimeFlow 兼容源包（`af_*`）不会出现在选择器中。
+选择器按「全部 / 视频源 / 小说源 / 短片源」展示每个源的分类、名称和说明；只下载你勾选的规则 JSON，未勾选的本地源不会被改动，新的源需要手动勾选（或点「全选本类」）才会加入。同步时会记录版本号、更新时间与镜像来源；如果你之前手动停用了某个源，再次更新不会擅自把它重新启用。旧版示例短片、演示源与已失效的视频源会在同步时自动清理；旧版 AnimeFlow 兼容源包（`af_*`）不会出现在选择器中。
 
 ## 里面有什么
 
@@ -24,7 +24,7 @@ sources/
   novel/wikisource_zh.json    # 中文维基文库（公版/自由许可文本）
   novel/kf_ln_*.json          # 3 个轻小说接口源（Novvera 中继协议，kanfan.novel.v1）
   feed/kf_hongguo.json        # 红果短剧：推荐/真人/漫剧/AI/榜单/搜索整合为一个源
-  video/kf_*.json             # 16 个自研视频规则源（kanfan.video.v1）
+  video/kf_*.json             # 14 个自研视频规则源（kanfan.video.v1）
 feeds/compose_reels.json      # 历史示例数据（不再作为源暴露，仅保留署名）
 schema/                       # JSON Schema
 scripts/validate.py           # 本地/CI 校验脚本
@@ -53,7 +53,7 @@ scripts/validate.py           # 本地/CI 校验脚本
 
 未收录：海外短剧平台（DramaBox / GoodShort / NetShort 经探针验证可用，但会话级风控会频繁返回 403/验证，当前版本不默认列出；源码中的桥接保留为实验功能）；Mixkit（非开源且条款限制竞争性产品/批量抓取）、`F:\短视频` 中来源不明的预编译二进制文件、ReelShort 与 DramaWave（当前网页协议触发了官方风控/需要浏览器验证，无法稳定直连）。红果旧版四个官网公开页源与两个示例短片源已从索引删除：红果整合为 `kf_hongguo`（完整目录）；Blender 与 ComposeReels 属于开放短片而非短剧，不再混在短片源列表中。抖音不包含在源仓库中；仅保留官方正版入口。现代中文网文如《三体》《雪中悍刀行》不在合法免费公版范围，因此不提供对应源。
 
-### 自研视频源（16 个，`schema: kanfan.video.v1`）
+### 自研视频源（14 个，`schema: kanfan.video.v1`）
 
 所有视频源都由看番自己的 `VideoEngine` 执行，三种能力：
 
@@ -77,27 +77,25 @@ scripts/validate.py           # 本地/CI 校验脚本
 
 规则：`api.search.request` 使用 `ac=videolist&wd={keyword}&pg=1`，`list: $.list[*]`、`name: $.vod_name`、`source: $.vod_id`；`api.episodes.request` 使用 `ac=videolist&ids={source}`，`format: delimited`，`roadFilter: m3u8`。这些接口返回的条目里常有不同语言/地区的同名或相关版本，实际名称与线路以源站返回为准。`kf_iqiyi` 的 HLS 分片使用 `.png` / `.jpeg` 等伪装扩展名（内容仍为 MPEG-TS），播放列表还可能以 `zstd` 压缩返回；看番 v2.2 起使用内置 FFmpeg 8 的新版 libmpv，并为 libavformat 设置 `allowed_extensions=ALL,allowed_segment_extensions=ALL,extension_picky=0` 后再打开。
 
-#### 网页 / JSON 站点源（7 个，保留原站可用线路并改写为看番自研规则）
+#### 网页 / JSON 站点源（5 个，保留原站可用线路并改写为看番自研规则）
 
 | id | 名称 | 方式 | 说明 |
 | --- | --- | --- | --- |
 | `kf_akianime` | AK动漫 | 网页 XPath + 嗅探 | 搜索 → 选集 → 公开播放页捕获 m3u8/mp4；部分早期线路分片已失效 |
 | `kf_fantuan` | Fantuan 饭团动漫 | 网页 XPath，静态 | 搜索 → 选集 → 公开播放页解析 m3u8；线路一/三较稳定，部分旧线路 403 |
 | `kf_girigiri` | girigiri爱动漫 | JSON 搜索/明细，静态 | 搜索接口 `Vod/get_list` + 明细 `Vod/get_detail`，mp4 直链 |
-| `kf_dmbus` | 动漫巴士 | 网页 XPath + 嗅探 | 播放页 iframe 内 worker 请求带鉴权参数的 m3u8，Chromium 读取响应体 `#EXTM3U` 后播放；`dmbus.cc` 在部分网络不可直连（握手被重置），需要网络可达或代理 |
 | `kf_moonci` | 月之祠 | 网页 XPath + 嗅探 | 播放页加载后得到带 `sign`/`t` 的 mp4 |
 | `kf_neosek` | NeoSekai | JSON 搜索 + 网页 XPath 选集 + 嗅探 | 搜索 API 取条目，详情页加载后捕获 m3u8 |
-| `kf_xfdmnext` | xfdmnext | JSON API + 网页 XPath 选集 + 嗅探 | 搜索/明细走公开接口，播放页由 Chromium 捕获带签名的 mp4 直链；`api.xifanacg.com` 在部分网络不可直连（请求超时），需要网络可达或代理 |
 
 #### 实测结果（2026-12-26，在可访问各源站的代理网络下，看番 `VideoEngine` 探测 + ffprobe 逐条验证，关键词「海贼王」）
 
 | 组别 | 源数 | 搜索 | 选集 | 至少一条流通过 ffprobe（h264+aac） | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | 公共接口源 | 9 | 9/9 | 9/9 | 9/9 | 9 条首个结果首集全部可解码；`kf_iqiyi` 需在播放器放宽 HLS 分片扩展名并支持 zstd 压缩的播放列表（看番 v2.2 已内置） |
-| 原站在用源 | 7 | 7/7 | 7/7 | 7/7 | `dmbus` / `girigiri` / `moonci` / `neosek` / `xfdmnext` 首个结果首集即通过；`akianime` 首个旧条目失效，换「海贼王 鱼人岛篇特别编辑版」可播；`fantuan` 首部电影线路失效，换「航海王：鱼人岛篇特别编辑版」线路一/三可播 |
-| **合计** | **16** | **16/16** | **16/16** | **16/16** | 16 个源都至少有一条经过 ffprobe 验证的真实可播流。`akianime`、`fantuan` 仍有失效的旧条目/旧线路，遇到「这条片源没能播放」请换一条线路或换一个条目 |
+| 原站在用源 | 5 | 5/5 | 5/5 | 5/5 | `girigiri` / `moonci` / `neosek` 首个结果首集即通过；`akianime` 首个旧条目失效，换「海贼王 鱼人岛篇特别编辑版」可播；`fantuan` 首部电影线路失效，换「航海王：鱼人岛篇特别编辑版」线路一/三可播 |
+| **合计** | **14** | **14/14** | **14/14** | **14/14** | 14 个源都至少有一条经过 ffprobe 验证的真实可播流。`akianime`、`fantuan` 仍有失效的旧条目/旧线路，遇到「这条片源没能播放」请换一条线路或换一个条目 |
 
-网络可达性说明：上表「可播」指**源站可访问时**的引擎解析与 ffprobe 结果，不代表所有网络都能直连。2026-12-26 01:30 在本机**关闭代理/VPN 的直连网络**复测：`kf_iqiyi`（爱奇艺资源）在升级新版 libmpv 后**实播成功**（《学生会也有洞！》第 1 集，HLS 播放列表与 `.jpeg` 分片均正常）；`kf_dmbus`（动漫巴士）搜索出现 `HandshakeException: Connection terminated during handshake`，`curl https://dmbus.cc/` 直连被重置；`kf_xfdmnext`（稀饭动漫 Next）搜索约 24 秒后提示请求超时，`curl https://api.xifanacg.com/` 直连超时。这两个源需要可访问源站的网络（例如开启代理/VPN）再使用；其余源以实际网络与源站状态为准。
+网络可达性说明：上表「可播」指**源站可访问时**的引擎解析与 ffprobe 结果，不代表所有网络都能直连。**已移除的源：**`kf_bdzy`、`kf_mxdm`、`kf_dmbus`、`kf_xfdmnext` 已从源仓库删除：`bdzy`/`mxdm` 的公开流返回 403；`dmbus` 在本机直连握手被重置；`xfdmnext` 接口直连超时；这四个源在不同网络下不稳定，为避免「列表里有但播不了」，v2.3 不再默认提供。其余源以实际网络与源站状态为准。
 
 说明：第三方站点随时可能改版、换域名、限流或下线，规则失效是常态；可通过 Issue / PR 更新对应 JSON 或停用。嗅探只在用户点播时启动本机 Chrome / Edge 加载公开播放页，不绕过登录、付费、验证码或 DRM。`kf_bdzy`（m3u8 403）与 `kf_mxdm`（m3u8 403、播放页脚本不再产出可播流）已从仓库移除。
 
