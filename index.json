@@ -3,8 +3,8 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.26.5",
-  "updatedAt": "2026-12-25T20:04:53Z",
+  "version": "2026.12.26.6",
+  "updatedAt": "2026-12-25T20:17:44Z",
   "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源含公版/自由许可文本与 Novvera 中继协议的轻小说书源；短片源为真实平台官方目录：红果短剧（整合完整目录）与 DramaBox / GoodShort / NetShort 海外站。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
@@ -472,30 +472,6 @@
       "kind": "feed",
       "description": "红果短剧官方目录（推荐/真人剧/漫剧/AI剧/榜单/搜索整合）：经开源 openhongguo 公开协议库读取完整目录与播放地址，只播当前权限可看的剧集。",
       "path": "sources/feed/kf_hongguo.json",
-      "enabled": true
-    },
-    {
-      "id": "kf_dramabox",
-      "name": "DramaBox",
-      "kind": "feed",
-      "description": "DramaBox 海外短剧官方公开目录（英文）：推荐、搜索、详情、剧集与公开可播流；部分剧集未匿名解锁。",
-      "path": "sources/feed/kf_dramabox.json",
-      "enabled": true
-    },
-    {
-      "id": "kf_goodshort",
-      "name": "GoodShort",
-      "kind": "feed",
-      "description": "GoodShort 海外短剧官方公开目录（英文）：推荐、搜索、详情、剧集与公开可播流；部分剧集未匿名解锁。",
-      "path": "sources/feed/kf_goodshort.json",
-      "enabled": true
-    },
-    {
-      "id": "kf_netshort",
-      "name": "NetShort",
-      "kind": "feed",
-      "description": "NetShort 海外短剧官方公开目录（英文）：推荐、搜索、详情、剧集与公开可播流；部分剧集未匿名解锁。",
-      "path": "sources/feed/kf_netshort.json",
       "enabled": true
     }
   ]
