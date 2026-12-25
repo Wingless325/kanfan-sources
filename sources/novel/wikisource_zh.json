@@ -1,29 +1,29 @@
 {
   "id": "wikisource_zh",
-  "name": "维基文库 · 中文公有领域",
+  "name": "维基文库 · 中文公版",
   "kind": "novel",
-  "description": "中文维基文库的公有领域与自由许可文本，支持站内搜索、目录与章节阅读。内容由社区校对，请遵守站点条款。",
   "enabled": true,
+  "description": "中文维基文库（MediaWiki，GPL-2.0-or-later；内容 CC BY-SA 4.0，单页底本另有公版/授权标注），仅收录自由许可文本；支持站内搜索、逐回目录与阅读。",
   "baseUrl": "https://zh.wikisource.org",
   "search": {
-    "url": "/w/index.php?search={keyword}&fulltext=1&ns0=1",
-    "list": "li.mw-search-result",
+    "url": "https://zh.wikisource.org/w/index.php?title=Special:Search&fulltext=1&search={keyword}",
+    "list": "ul.mw-search-results > li",
     "title": ".mw-search-result-heading a",
+    "href": ".mw-search-result-heading a@href",
     "author": "",
     "cover": "",
-    "href": ".mw-search-result-heading a@href",
     "intro": ".searchresult"
   },
   "detail": {
     "title": "#firstHeading",
     "author": "",
-    "intro": ".ws-summary",
-    "toc": ".ws-summary ul a",
+    "intro": "",
+    "toc": ".mw-parser-output table.multicol a",
     "chapterTitle": "",
     "chapterHref": "@href"
   },
   "chapter": {
     "title": "#firstHeading",
-    "content": ".mw-parser-output"
+    "content": "#mw-content-text .mw-parser-output"
   }
 }

@@ -1,0 +1,29 @@
+{
+  "id": "standardebooks",
+  "name": "Standard Ebooks",
+  "kind": "novel",
+  "enabled": true,
+  "description": "Standard Ebooks 精校公版英文书（工具链 GPLv3；电子书/美术贡献以 CC0 献予公有领域，美国以外以各书说明为准）；以 Read on one page 整本单页作为单章加载。",
+  "baseUrl": "https://standardebooks.org",
+  "search": {
+    "url": "https://standardebooks.org/ebooks?query={keyword}",
+    "list": "ol.ebooks-list > li",
+    "title": "p a[property=\"schema:url\"] span",
+    "href": "p a[property=\"schema:url\"]@href",
+    "author": "p.author",
+    "cover": "div.thumbnail-container img@src",
+    "intro": ""
+  },
+  "detail": {
+    "title": "h1",
+    "author": "article.ebook header p",
+    "intro": "",
+    "toc": "a.page",
+    "chapterTitle": "",
+    "chapterHref": "@href"
+  },
+  "chapter": {
+    "title": "h1",
+    "content": "main"
+  }
+}

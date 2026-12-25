@@ -3,9 +3,9 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.26.2",
-  "updatedAt": "2026-12-25T17:33:27Z",
-  "description": "看番（KanFan）自研源索引：正版平台入口 + 声明式规则源（小说 / 视频 / 短片）。视频源支持网页 XPath、JSON 接口与直链，必要时由本机浏览器嗅探公开播放流。",
+  "version": "2026.12.26.3",
+  "updatedAt": "2026-12-25T18:28:53Z",
+  "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源为公版/自由许可文本；短片源来自开源项目公开 feed。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
   "official": [
@@ -16,43 +16,43 @@
       "color": "#FB7299",
       "homepage": "https://www.bilibili.com/",
       "searchUrl": "https://search.bilibili.com/all?keyword={keyword}",
-      "note": "正版番剧与国产动画聚集地，站内关键词直达"
+      "note": "正版番剧、国创动画与影视综艺，站内关键词直达"
     },
     {
       "id": "iqiyi",
       "name": "爱奇艺",
-      "category": "anime",
+      "category": "screen",
       "color": "#00BE06",
       "homepage": "https://www.iqiyi.com/",
       "searchUrl": "https://so.iqiyi.com/so/q_{keyword}",
-      "note": "正版动漫与独播新番，跳转站内搜索"
+      "note": "正版动漫、独播剧集与电影，站内搜索直达"
     },
     {
       "id": "tencent",
       "name": "腾讯视频",
-      "category": "anime",
+      "category": "screen",
       "color": "#00A4FF",
       "homepage": "https://v.qq.com/",
       "searchUrl": "https://v.qq.com/x/search/?q={keyword}",
-      "note": "国创与日本新番正版引进"
+      "note": "正版国创动漫、热播剧集与电影，站内搜索直达"
     },
     {
       "id": "youku",
       "name": "优酷",
-      "category": "anime",
+      "category": "screen",
       "color": "#1F8BFF",
       "homepage": "https://www.youku.com/",
       "searchUrl": "https://so.youku.com/search_video/q_{keyword}",
-      "note": "动漫频道与正版番剧"
+      "note": "正版动漫、港剧、国产剧与电影，站内搜索直达"
     },
     {
       "id": "mgtv",
       "name": "芒果TV",
-      "category": "anime",
+      "category": "screen",
       "color": "#FF5C00",
       "homepage": "https://www.mgtv.com/",
       "searchUrl": "https://so.mgtv.com/so?k={keyword}",
-      "note": "正版动漫与少儿内容"
+      "note": "正版动漫、芒果综艺、剧集与电影，站内搜索直达"
     },
     {
       "id": "acfun",
@@ -61,7 +61,7 @@
       "color": "#FD4C5D",
       "homepage": "https://www.acfun.cn/",
       "searchUrl": "https://www.acfun.cn/search?keyword={keyword}",
-      "note": "正版新番与弹幕社区"
+      "note": "二次元社区与正版番剧、动画，站内搜索直达"
     },
     {
       "id": "muse_tw",
@@ -107,49 +107,189 @@
       "homepage": "https://fanqienovel.com/",
       "searchUrl": "https://fanqienovel.com/search/{keyword}",
       "note": "正版免费小说，部分作品需登录 App 阅读"
+    },
+    {
+      "id": "crunchyroll",
+      "name": "Crunchyroll",
+      "category": "anime",
+      "color": "#F47521",
+      "homepage": "https://www.crunchyroll.com/",
+      "searchUrl": "https://www.crunchyroll.com/search?q={keyword}",
+      "note": "国际正版番剧平台 · 需对应地区网络与订阅"
+    },
+    {
+      "id": "bilibili_tv",
+      "name": "Bilibili TV",
+      "category": "anime",
+      "color": "#FB7299",
+      "homepage": "https://www.bilibili.tv/",
+      "searchUrl": "https://www.bilibili.tv/search?q={keyword}",
+      "note": "哔哩哔哩国际版 · 正版番剧与国创，需对应地区网络"
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "category": "screen",
+      "color": "#E50914",
+      "homepage": "https://www.netflix.com/",
+      "searchUrl": "https://www.netflix.com/search?q={keyword}",
+      "note": "网飞 · 全球剧集、电影与动画，需订阅和对应地区网络"
+    },
+    {
+      "id": "disneyplus",
+      "name": "Disney+",
+      "category": "screen",
+      "color": "#113CCF",
+      "homepage": "https://www.disneyplus.com/",
+      "searchUrl": "https://www.disneyplus.com/",
+      "note": "迪士尼/皮克斯/漫威/星战剧集与电影 · 网页搜索页不稳定，从官网搜索；需订阅和对应地区网络"
+    },
+    {
+      "id": "max",
+      "name": "Max（HBO Max）",
+      "category": "screen",
+      "color": "#7B2BF9",
+      "homepage": "https://www.max.com/",
+      "searchUrl": "https://www.max.com/",
+      "note": "HBO 原创剧集、华纳电影与 DC · 网页搜索页不稳定，从官网搜索；需订阅和对应地区网络"
+    },
+    {
+      "id": "primevideo",
+      "name": "Prime Video",
+      "category": "screen",
+      "color": "#00A8E1",
+      "homepage": "https://www.primevideo.com/",
+      "searchUrl": "https://www.primevideo.com/search/ref=atv_nb_sug?ie=UTF8&phrase={keyword}",
+      "note": "亚马逊影视 · 剧集、电影与自制节目，需 Prime 会员和对应地区网络"
+    },
+    {
+      "id": "appletv",
+      "name": "Apple TV+",
+      "category": "screen",
+      "color": "#7D8CA3",
+      "homepage": "https://tv.apple.com/",
+      "searchUrl": "https://tv.apple.com/search?term={keyword}",
+      "note": "Apple 原创剧集与电影，需订阅和对应地区网络"
+    },
+    {
+      "id": "hulu",
+      "name": "Hulu",
+      "category": "screen",
+      "color": "#1CE783",
+      "homepage": "https://www.hulu.com/",
+      "searchUrl": "https://www.hulu.com/search?q={keyword}",
+      "note": "美国剧集与直播电视，需美国地区网络；部分地区会跳转 Disney+"
+    },
+    {
+      "id": "paramountplus",
+      "name": "Paramount+",
+      "category": "screen",
+      "color": "#0064FF",
+      "homepage": "https://www.paramountplus.com/",
+      "searchUrl": "https://www.paramountplus.com/search/?q={keyword}",
+      "note": "派拉蒙剧集、电影与 Showtime，需对应地区网络"
+    },
+    {
+      "id": "peacock",
+      "name": "Peacock",
+      "category": "screen",
+      "color": "#F5C518",
+      "homepage": "https://www.peacocktv.com/",
+      "searchUrl": "https://www.peacocktv.com/search?q={keyword}",
+      "note": "NBC 环球剧集、电影与直播，仅限美国地区网络"
+    },
+    {
+      "id": "iqiyi_global",
+      "name": "iQIYI 国际版",
+      "category": "screen",
+      "color": "#00BE06",
+      "homepage": "https://www.iq.com/",
+      "searchUrl": "https://www.iq.com/search?query={keyword}",
+      "note": "爱奇艺国际站 · 华语剧、韩剧、动漫与综艺，需对应地区网络"
+    },
+    {
+      "id": "wetv",
+      "name": "WeTV",
+      "category": "screen",
+      "color": "#FF7A00",
+      "homepage": "https://wetv.vip/",
+      "searchUrl": "https://wetv.vip/en/search?query={keyword}",
+      "note": "腾讯视频国际版 · 华语剧、国漫与综艺，需对应地区网络"
+    },
+    {
+      "id": "viu",
+      "name": "Viu",
+      "category": "screen",
+      "color": "#F2C200",
+      "homepage": "https://www.viu.com/",
+      "searchUrl": "https://www.viu.com/ott/hk/zh-hk/search?q={keyword}",
+      "note": "香港/东南亚正版华语剧、韩剧与动漫，需对应地区网络"
+    },
+    {
+      "id": "abema",
+      "name": "ABEMA",
+      "category": "screen",
+      "color": "#00CFC8",
+      "homepage": "https://abema.tv/",
+      "searchUrl": "https://abema.tv/search?q={keyword}",
+      "note": "日本免费/付费频道 · 动画、日剧与综艺，需日本地区网络"
+    },
+    {
+      "id": "unext",
+      "name": "U-NEXT",
+      "category": "screen",
+      "color": "#8B5CF6",
+      "homepage": "https://video.unext.jp/",
+      "searchUrl": "https://video.unext.jp/freeword?query={keyword}",
+      "note": "日本综合影视 · 动画、日剧与电影，需订阅和日本地区网络"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "category": "screen",
+      "color": "#FF0000",
+      "homepage": "https://www.youtube.com/",
+      "searchUrl": "https://www.youtube.com/results?search_query={keyword}",
+      "note": "版权方官方频道、预告与免费节目；完整剧集以版权方频道为准"
+    },
+    {
+      "id": "yangshipin",
+      "name": "央视频",
+      "category": "screen",
+      "color": "#D71920",
+      "homepage": "https://www.yangshipin.cn/",
+      "searchUrl": "https://www.yangshipin.cn/search?query={keyword}",
+      "note": "央视总台官方 · 电视剧、纪录片、电影与体育，部分内容免费"
+    },
+    {
+      "id": "miguvideo",
+      "name": "咪咕视频",
+      "category": "screen",
+      "color": "#F04141",
+      "homepage": "https://www.miguvideo.com/",
+      "searchUrl": "https://www.miguvideo.com/p/search?keyword={keyword}",
+      "note": "中国移动官方视频平台 · 影视剧、综艺与体育直播"
+    },
+    {
+      "id": "sohutv",
+      "name": "搜狐视频",
+      "category": "screen",
+      "color": "#D7201F",
+      "homepage": "https://tv.sohu.com/",
+      "searchUrl": "https://so.tv.sohu.com/mts?wd={keyword}",
+      "note": "搜狐视频官方 · 美剧、国产剧、电影与综艺"
+    },
+    {
+      "id": "letv",
+      "name": "乐视视频",
+      "category": "screen",
+      "color": "#E51C23",
+      "homepage": "https://www.le.com/",
+      "searchUrl": "https://so.le.com/s?wd={keyword}",
+      "note": "乐视视频官方 · 电视剧、电影与动漫"
     }
   ],
   "sources": [
-    {
-      "id": "wikisource_zh",
-      "name": "维基文库 · 中文公有领域",
-      "kind": "novel",
-      "description": "中文维基文库的公有领域与自由许可文本，支持站内搜索、目录与章节阅读。",
-      "path": "sources/novel/wikisource_zh.json",
-      "enabled": true
-    },
-    {
-      "id": "kanfan_showcase",
-      "name": "看番原创短片 · GitHub 在线",
-      "kind": "feed",
-      "description": "从本仓库在线读取的看番原创渐变短片，用来验证远程短片源。",
-      "path": "sources/feed/kanfan_showcase.json",
-      "enabled": true
-    },
-    {
-      "id": "template_novel",
-      "name": "小说源模板 · 示例",
-      "kind": "novel",
-      "description": "小说规则源编写模板：搜索 → 目录 → 正文。默认停用。",
-      "path": "sources/novel/template_novel.json",
-      "enabled": false
-    },
-    {
-      "id": "template_video",
-      "name": "视频源模板 · 示例",
-      "kind": "video",
-      "description": "视频规则源编写模板：搜索 → 选集 → 播放地址解析。默认停用。",
-      "path": "sources/video/template_video.json",
-      "enabled": false
-    },
-    {
-      "id": "template_feed",
-      "name": "短片源模板 · 示例",
-      "kind": "feed",
-      "description": "短片规则源编写模板：JSON 接口或网页列表。默认停用。",
-      "path": "sources/feed/template_feed.json",
-      "enabled": false
-    },
     {
       "id": "kf_wujin",
       "name": "无尽资源",
@@ -276,6 +416,46 @@
       "kind": "video",
       "description": "公开 JSON 接口（搜索 + 详情）+ 官方播放页 + 本机浏览器嗅探。",
       "path": "sources/video/kf_xfdmnext.json",
+      "enabled": true
+    },
+    {
+      "id": "gutenberg",
+      "name": "Project Gutenberg",
+      "kind": "novel",
+      "description": "Project Gutenberg 官方站（美国公版/授权作品，以单书版权为准；网站源码 Unlicense）；每本书以在线全文作为单章加载，阅读请遵守 Project Gutenberg License。",
+      "path": "sources/novel/gutenberg.json",
+      "enabled": true
+    },
+    {
+      "id": "standardebooks",
+      "name": "Standard Ebooks",
+      "kind": "novel",
+      "description": "Standard Ebooks 精校公版英文书（工具链 GPLv3；电子书/美术贡献以 CC0 献予公有领域，美国以外以各书说明为准）；以 Read on one page 整本单页作为单章加载。",
+      "path": "sources/novel/standardebooks.json",
+      "enabled": true
+    },
+    {
+      "id": "wikisource_zh",
+      "name": "维基文库 · 中文公版",
+      "kind": "novel",
+      "description": "中文维基文库（MediaWiki，GPL-2.0-or-later；内容 CC BY-SA 4.0，单页底本另有公版/授权标注），仅收录自由许可文本；支持站内搜索、逐回目录与阅读。",
+      "path": "sources/novel/wikisource_zh.json",
+      "enabled": true
+    },
+    {
+      "id": "blender_open_movies",
+      "name": "Blender 开放短片",
+      "kind": "feed",
+      "description": "Blender 官方 PeerTube 开放短片频道 RSS（Chocobozzz/PeerTube，AGPL-3.0）；影片各自许可与署名以官方项目页为准，例如 Wing It!、Singularity 为 CC BY 4.0。",
+      "path": "sources/feed/blender_open_movies.json",
+      "enabled": true
+    },
+    {
+      "id": "compose_reels",
+      "name": "ComposeReels 示例短片",
+      "kind": "feed",
+      "description": "来自开源项目 clown6613/ComposeReels（Apache-2.0）的示例 feed，看番精选 4 条可直连条目并剔除 404/DASH；视频为第三方公开测试素材，不自动适用 Apache-2.0，署名见每条简介。",
+      "path": "sources/feed/compose_reels.json",
       "enabled": true
     }
   ]

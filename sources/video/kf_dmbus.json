@@ -15,7 +15,12 @@
   "episodes": {
     "lineNames": "//div[@class='container'] /div[4] /ul /li",
     "lines": "//div/div[4]/div/ul",
-    "items": "//li/a"
+    "items": "//li/a",
+    "preferredLines": [
+      "线路3",
+      "线路1",
+      "线路2"
+    ]
   },
   "play": {
     "sniff": true

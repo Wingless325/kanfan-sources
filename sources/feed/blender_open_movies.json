@@ -1,0 +1,19 @@
+{
+  "id": "blender_open_movies",
+  "name": "Blender 开放短片",
+  "kind": "feed",
+  "enabled": true,
+  "description": "Blender 官方 PeerTube 开放短片频道 RSS（Chocobozzz/PeerTube，AGPL-3.0）；影片各自许可与署名以官方项目页为准，例如 Wing It!、Singularity 为 CC BY 4.0。",
+  "baseUrl": "https://video.blender.org/",
+  "feed": {
+    "url": "feeds/videos.xml?videoChannelName=blender_open_movies",
+    "format": "html",
+    "item": "item",
+    "id": "guid",
+    "title": "media\\:title",
+    "author": "dc\\:creator",
+    "description": "media\\:description",
+    "cover": "media\\:thumbnail@url",
+    "play": "media\\:group media\\:content[medium=\"video\"][isDefault=\"true\"]@url"
+  }
+}

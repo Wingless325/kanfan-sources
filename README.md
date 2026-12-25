@@ -19,24 +19,36 @@
 ```text
 index.json                    # 总索引：官方入口 + 规则源清单 + 版本号
 sources/
-  novel/wikisource_zh.json    # 可直接使用：中文维基文库（公有领域/自由许可）
-  feed/kanfan_showcase.json   # 可直接使用：看番原创短片在线源
+  novel/gutenberg.json        # Project Gutenberg（公版/授权作品，以单书为准）
+  novel/standardebooks.json   # Standard Ebooks（精校公版英文书）
+  novel/wikisource_zh.json    # 中文维基文库（公版/自由许可文本）
+  feed/blender_open_movies.json # Blender 官方 PeerTube 开放短片频道 RSS
+  feed/compose_reels.json     # ComposeReels 示例 feed（看番精选 4 条可播）
   video/kf_*.json             # 16 个自研视频规则源（kanfan.video.v1）
-  novel/template_novel.json   # 编写模板（默认停用）
-  video/template_video.json   # 编写模板（默认停用）
-  feed/template_feed.json     # 编写模板（默认停用）
-feeds/showcase.json           # 在线短片播放清单
-videos/demo1.mp4 ~ demo5.mp4  # 原创渐变短片（540×960，6 秒，ffmpeg 本地生成）
+feeds/compose_reels.json      # 精选在线短片播放清单（保留逐条署名）
 schema/                       # JSON Schema
 scripts/validate.py           # 本地/CI 校验脚本
 ```
 
-### 正版平台入口（11 个）
+### 正版平台入口（31 个，点击后跳到对应官方站内搜索或官网首页）
 
-动画：哔哩哔哩、爱奇艺、腾讯视频、优酷、芒果TV、AcFun、木棉花 Muse TW、Ani-One、巴哈姆特動畫瘋。  
-小说：起点读书、番茄小说。
+- **动画平台（7）**：哔哩哔哩、AcFun、木棉花 Muse TW、Ani-One、巴哈姆特動畫瘋、Crunchyroll、Bilibili TV。
+- **影视 / 剧集·电影·综艺（22）**：爱奇艺、腾讯视频、优酷、芒果TV、Netflix、Disney+、Max（HBO Max）、Prime Video、Apple TV+、Hulu、Paramount+、Peacock、iQIYI 国际版、WeTV、Viu、ABEMA、U-NEXT、YouTube、央视频、咪咕视频、搜狐视频、乐视视频。
+- **小说平台（2）**：起点读书、番茄小说。
 
-这些条目只保存官网地址和搜索 URL 模板；看番在系统浏览器里打开对应站内搜索，不抓取付费/登录内容。
+这些条目只保存官网地址和搜索 URL 模板；看番在系统浏览器里打开对应站内搜索（没有稳定搜索模板时回退到官网首页），不抓取付费/登录内容。Disney+、Max 等站点对未登录地区/网络会 404 或跳登录页，需要可访问对应站点的网络与账号；Peacock 等有地区限制。搜索模板和备注以 `index.json` 的 `official` 为准。
+
+### 公版 / 自由许可小说源（3 个）与开源短片源（2 个）
+
+| id | 名称 | 类型 | 许可 / 来源说明 |
+| --- | --- | --- | --- |
+| `gutenberg` | Project Gutenberg | 小说 | 美国公版或已授权作品，单书版权/条款为准；网站源码 Unlicense。整本在线 HTML 作为单章加载（约 75 万字符/本），仅收录提供 Read online 的书。 |
+| `standardebooks` | Standard Ebooks | 小说 | 工具链 GPLv3，电子书与美术贡献 CC0（美国以外以单书说明为准）。以 Read on one page 整本单页单章加载（约 69 万–122 万字符/本）。 |
+| `wikisource_zh` | 中文维基文库 | 小说 | MediaWiki GPL-2.0-or-later，文本 CC BY-SA 4.0，仅自由许可/公版底本，逐回目录；不含受版权保护的现代网文。 |
+| `blender_open_movies` | Blender 开放短片 | 短片 | Blender 官方 PeerTube 频道 RSS（PeerTube 为 AGPL-3.0）；影片各自许可/署名以官方项目页为准，例如 Wing It!、Singularity 为 CC BY 4.0；频道有 20 条短片/花絮，横屏为主，部分体积较大。 |
+| `compose_reels` | ComposeReels 示例短片 | 短片 | 来自开源项目 clown6613/ComposeReels（Apache-2.0）的示例 feed；看番从 6 条中精选 4 条可直连条目（2 MP4 + 2 HLS），剔除 404 和 DASH 条；视频为第三方公开测试素材，Apache-2.0 不自动覆盖，署名写入每条简介。 |
+
+未收录：Mixkit（非开源且条款限制竞争性产品/批量抓取）、`F:\短视频` 中的红果相关二进制与 GPL 下载器（商业平台内容/无清晰许可）。现代中文网文如《三体》《雪中悍刀行》不在合法免费公版范围，因此不提供对应源。
 
 ### 自研视频源（16 个，`schema: kanfan.video.v1`）
 
@@ -93,7 +105,7 @@ scripts/validate.py           # 本地/CI 校验脚本
 - **novel**：`baseUrl` + `search{url,list,title,href,cover,author,intro}` + `detail{toc,chapterTitle,chapterHref}` + `chapter{content}`
 - **video（自研 `kanfan.video.v1`）**：`schema` + `baseUrl` +（`search{url,list,name,link}` + `episodes{lineNames,lines,items}` 或 `api{search,episodes}`）+ 可选 `play{sniff,headers,referer}`；`api.search` 字段为 `request{url,method,query,headers,body}`、`list`、`name`、`source`、可选 `sourceTemplate`；`api.episodes` 为 `request` + `format`（`delimited`: `roadNamesPath`,`roadEpisodesPath`,`roadSeparator`,`episodeSeparator`,`fieldSeparator`,`roadFilter`；`nested`: `roadsPath`,`episodesPath`,`episodeNamePath`,`episodeUrlPath`,`episodePage` 等）
 - **video（旧版规则，仅保留兼容模板）**：`baseUrl` + `search{...}` + `detail{episodes,episodeTitle,episodeHref}` + `play{selector,regex}`
-- **feed**：`baseUrl` + `feed{url,format,list,id,title,author,description,cover,play}`
+- **feed**：`baseUrl` + `feed{url,format,id,title,author,description,cover,play}`；JSON 模式再加 `list`（根数组可为空字符串），HTML/RSS 模式加 `item`（条目选择器，支持 `media\:title` 这类带冒号节点名）。
 
 网页选择器支持 XPath（自定义视频源）或 `CSS选择器` / `CSS选择器@属性`（小说、短片与旧版视频）；`{keyword}`、`{page}` 为占位符。
 
@@ -105,4 +117,4 @@ scripts/validate.py           # 本地/CI 校验脚本
 
 ## 许可
 
-规则文件、索引、文档与原创短片均以 MIT 许可发布，详见 [LICENSE](LICENSE)。各被指向站点的内容归其原权利人所有；规则仅为公开页面/公开接口的解析描述，不包含任何站点内容。
+规则文件、索引、文档与看番自选 `feeds/compose_reels.json` 编排以 MIT 许可发布，详见 [LICENSE](LICENSE)。各被指向站点的内容归其原权利人所有；规则仅为公开页面/公开接口的解析描述，不包含任何站点内容。三条小说源、Blender 频道与 ComposeReels 示例中的影片/文本按各自页面的许可与署名要求使用，不由本仓库的 MIT 许可覆盖。

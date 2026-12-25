@@ -1,0 +1,34 @@
+[
+  {
+    "id": "big-buck-bunny",
+    "title": "Big Buck Bunny",
+    "author": "Blender Foundation",
+    "description": "Big Buck Bunny（Blender 开放电影，CC BY 3.0）· 10 秒 720p 样片，来源 test-videos.co.uk。",
+    "thumbnail_url": "",
+    "video_url": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4"
+  },
+  {
+    "id": "sintel-trailer",
+    "title": "Sintel 预告片",
+    "author": "Blender Foundation",
+    "description": "Sintel（Blender 开放电影，CC BY 3.0）预告片 · 来源 W3C 公开测试素材。",
+    "thumbnail_url": "",
+    "video_url": "https://media.w3.org/2010/05/sintel/trailer.mp4"
+  },
+  {
+    "id": "apple-bipbop-hls",
+    "title": "BipBop（HLS 测试流）",
+    "author": "Apple",
+    "description": "Apple 官方公开自适应 HLS 测试流，用于验证在线播放与码率切换。",
+    "thumbnail_url": "",
+    "video_url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8"
+  },
+  {
+    "id": "mux-test-hls",
+    "title": "Mux HLS 测试流",
+    "author": "Mux",
+    "description": "Mux 公开 HLS 测试流（ComposeReels 示例中标题为 Tears of Steel）。",
+    "thumbnail_url": "",
+    "video_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+  }
+]

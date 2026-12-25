@@ -18,10 +18,10 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
           "name": { "type": "string", "minLength": 1 },
-          "category": { "enum": ["anime", "novel"] },
+          "category": { "enum": ["anime", "screen", "novel"], "description": "anime=动画平台，screen=影视（剧集/电影），novel=小说" },
           "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
           "homepage": { "type": "string", "pattern": "^https://" },
-          "searchUrl": { "type": "string", "pattern": "^https://.*\\{keyword\\}" },
+          "searchUrl": { "type": "string", "pattern": "^https://" },
           "note": { "type": "string" }
         }
       }

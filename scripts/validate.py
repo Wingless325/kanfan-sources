@@ -146,11 +146,17 @@ def check_source(rel: str, entry: dict, index: dict) -> None:
                 fail(f"{rel}: video play 需要 selector 或 regex")
     elif kind == "feed":
         feed = src.get("feed") or {}
-        for key in ("url", "list", "play"):
+        for key in ("url", "play"):
             if not isinstance(feed.get(key), str) or not feed.get(key):
                 fail(f"{rel}: feed.{key} 不能为空")
-        if feed.get("format", "json") not in ("json", "html"):
+        fmt = feed.get("format", "json")
+        if fmt not in ("json", "html"):
             fail(f"{rel}: feed.format 只能是 json 或 html")
+        elif fmt == "html":
+            if not isinstance(feed.get("item"), str) or not feed.get("item"):
+                fail(f"{rel}: html feed.item 不能为空")
+        elif not isinstance(feed.get("list"), str):
+            fail(f"{rel}: json feed.list 需为字符串（根数组可为空字符串）")
         https_url(src.get("baseUrl"), f"{rel}.baseUrl")
         if not str(src.get("baseUrl", "")).endswith("/"):
             fail(f"{rel}: feed baseUrl 建议以 / 结尾")
@@ -163,15 +169,12 @@ def check_source(rel: str, entry: dict, index: dict) -> None:
 
 def validate_online(index: dict) -> None:
     raw = f"https://raw.githubusercontent.com/{index['repo']}/{index['branch']}/"
-    probes = [raw + "index.json", raw + "feeds/showcase.json"]
+    probes = [raw + "index.json"]
     sources = index.get("sources") or []
-    for entry in sources[:2]:
-        probes.append(raw + str(entry.get("path")))
-    feed_rel = "feeds/showcase.json"
-    feed = load_json(feed_rel)
-    for idx, item in enumerate((feed or {}).get("items", []), 1):
-        play = item.get("play", "")
-        https_url(play, f"feeds/showcase.json items[{idx}].play")
+    for entry in sources:
+        if entry.get("enabled"):
+            probes.append(raw + str(entry.get("path")))
+    probes.append(raw + "feeds/compose_reels.json")
     for url in probes:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "KanFan-Validator/1.0"})
@@ -200,15 +203,15 @@ def main() -> int:
         if oid in seen_official:
             fail(f"{where}: id 重复")
         seen_official.add(oid)
-        if item.get("category") not in ("anime", "novel"):
-            fail(f"{where}: category 只能是 anime 或 novel")
+        if item.get("category") not in ("anime", "screen", "novel"):
+            fail(f"{where}: category 只能是 anime、screen（影视）或 novel")
         if not isinstance(item.get("color"), str) or not HEX_RE.match(item["color"]):
             fail(f"{where}: color 非法")
         https_url(item.get("homepage"), f"{where}.homepage")
         search = item.get("searchUrl", "")
         https_url(search, f"{where}.searchUrl")
-        if "{keyword}" not in search:
-            fail(f"{where}: searchUrl 必须包含 {{keyword}}")
+        if "{keyword}" not in search and search != item.get("homepage"):
+            fail(f"{where}: searchUrl 必须包含 {{keyword}}，或没有搜索模板时退回 homepage")
         if not item.get("name") or not item.get("note"):
             fail(f"{where}: name/note 不能为空")
     sources = index.get("sources") or []
@@ -233,16 +236,18 @@ def main() -> int:
         if entry.get("kind") not in KINDS:
             fail(f"{where}: kind 非法")
         check_source(rel, entry, index)
-    feed = load_json("feeds/showcase.json")
-    if isinstance(feed, dict):
-        items = feed.get("items") or []
-        if not items:
-            fail("feeds/showcase.json: items 为空")
-        for i, item in enumerate(items, 1):
-            for key in ("id", "title", "author", "desc", "play"):
+    curated = load_json("feeds/compose_reels.json")
+    if not isinstance(curated, list) or not curated:
+        fail("feeds/compose_reels.json: 需要非空数组")
+    else:
+        for i, item in enumerate(curated, 1):
+            if not isinstance(item, dict):
+                fail(f"feeds/compose_reels.json items[{i}]: 需要对象")
+                continue
+            for key in ("id", "title", "author", "description", "video_url"):
                 if not item.get(key):
-                    fail(f"feeds/showcase.json items[{i}]: 缺少 {key}")
-            https_url(item.get("play"), f"feeds/showcase.json items[{i}].play")
+                    fail(f"feeds/compose_reels.json items[{i}]: 缺少 {key}")
+            https_url(item.get("video_url"), f"feeds/compose_reels.json items[{i}].video_url")
     if "--online" in sys.argv:
         validate_online(index)
     if errors:
@@ -251,7 +256,10 @@ def main() -> int:
             print(" -", err)
         return 1
     enabled = sum(1 for s in sources if s.get("enabled"))
-    print(f"OK: {len(official)} official entries, {len(sources)} sources ({enabled} enabled), {len((feed or {}).get('items', []))} feed items")
+    kinds = {}
+    for s in sources:
+        kinds[s.get("kind")] = kinds.get(s.get("kind"), 0) + 1
+    print(f"OK: {len(official)} official entries, {len(sources)} sources ({enabled} enabled, {kinds}), {len(curated or [])} curated feed items")
     return 0
 
 

@@ -1,0 +1,29 @@
+{
+  "id": "gutenberg",
+  "name": "Project Gutenberg",
+  "kind": "novel",
+  "enabled": true,
+  "description": "Project Gutenberg 官方站（美国公版/授权作品，以单书版权为准；网站源码 Unlicense）；每本书以在线全文作为单章加载，阅读请遵守 Project Gutenberg License。",
+  "baseUrl": "https://www.gutenberg.org",
+  "search": {
+    "url": "https://www.gutenberg.org/ebooks/search/?query={keyword}",
+    "list": "li.booklink",
+    "title": "span.title",
+    "href": "a.link@href",
+    "author": "span.subtitle",
+    "cover": "img.cover-thumb@src",
+    "intro": ""
+  },
+  "detail": {
+    "title": "table.bibrec td[itemprop=\"headline\"]",
+    "author": "",
+    "intro": "",
+    "toc": "a.read-online-button",
+    "chapterTitle": "",
+    "chapterHref": "@href"
+  },
+  "chapter": {
+    "title": "h1",
+    "content": "body"
+  }
+}
