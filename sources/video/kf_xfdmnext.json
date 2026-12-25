@@ -4,7 +4,7 @@
   "name": "稀饭动漫 Next",
   "kind": "video",
   "enabled": true,
-  "description": "公开 JSON 接口（搜索 + 详情）+ 官方播放页 + 本机浏览器嗅探：详情接口返回全部线路/剧集，播放页加载签名 MP4 后由 Chromium 确认并可播。",
+  "description": "公开 JSON 接口（搜索 + 详情）+ 官方播放页 + 本机浏览器嗅探：详情接口返回全部线路/剧集，播放页加载签名 MP4 后由 Chromium 确认并可播。源站 api.xifanacg.com 在部分网络不可直连（请求超时），需要网络可达或代理。",
   "baseUrl": "https://next.xifanacg.com/",
   "api": {
     "search": {
