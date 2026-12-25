@@ -3,9 +3,9 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.25.1",
-  "updatedAt": "2026-12-25T15:00:00Z",
-  "description": "看番（KanFan）官方源索引：正版平台入口 + 可校验的声明式规则源（小说 / 视频 / 短片）。",
+  "version": "2026.12.25.2",
+  "updatedAt": "2026-12-25T15:13:03Z",
+  "description": "看番（KanFan）源索引：正版平台入口 + 声明式规则源（小说 / 视频 / 短片）+ AnimeFlow 兼容源包。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
   "official": [
@@ -150,5 +150,11 @@
       "path": "sources/feed/template_feed.json",
       "enabled": false
     }
-  ]
+  ],
+  "animeflow": {
+    "path": "animeflow/index.json",
+    "count": 21,
+    "upstream": "https://github.com/openAnimeFlow/animeFlow-assets",
+    "note": "AnimeFlow 源包：20 个远程源 + 内置 xfdmnext，共 21 个；应用同步后以 af_* 视频源并入源管理。"
+  }
 }

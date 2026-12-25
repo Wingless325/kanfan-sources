@@ -174,6 +174,38 @@ def main() -> int:
             fail(f"{where}: kind 非法")
         check_source(rel, entry, index)
     feed = load_json("feeds/showcase.json")
+    # AnimeFlow 兼容源包（可选）：一份索引携带多份原始插件配置。
+    af_pointer = index.get("animeflow")
+    if isinstance(af_pointer, dict):
+        af_rel = af_pointer.get("path", "")
+        af = load_json(af_rel) if isinstance(af_rel, str) and af_rel else None
+        if isinstance(af, dict):
+            af_sources = af.get("sources") or []
+            if not af_sources:
+                fail(f"{af_rel}: sources 为空")
+            if af_pointer.get("count") not in (None, len(af_sources)):
+                fail(f"{af_rel}: count 与 sources 数量不一致")
+            for i, item in enumerate(af_sources):
+                where = f"{af_rel}.sources[{i}] ({item.get('id')})"
+                aid = item.get("id", "")
+                if not isinstance(aid, str) or not re.match(r"^af_[a-z0-9_]+$", aid):
+                    fail(f"{where}: 非法 id")
+                    continue
+                if aid in seen_sources:
+                    fail(f"{where}: id 与主索引重复")
+                cfg = item.get("config")
+                if not isinstance(cfg, dict) or not cfg.get("name") or cfg.get("api") is None:
+                    fail(f"{where}: config 缺少 name/api")
+                    continue
+                if str(cfg.get("api")) not in ("1", "2", "3"):
+                    fail(f"{where}: 仅支持 AnimeFlow api 1/2/3（收到 {cfg.get('api')}）")
+                rel = item.get("file", "")
+                if not isinstance(rel, str) or not rel.startswith("animeflow/plugins/") or not (ROOT / rel).is_file():
+                    fail(f"{where}: 原始插件文件不存在 {rel}")
+                else:
+                    raw_cfg = load_json(rel)
+                    if raw_cfg != cfg:
+                        fail(f"{where}: config 与 {rel} 原始文件不一致")
     if isinstance(feed, dict):
         items = feed.get("items") or []
         if not items:

@@ -45,6 +45,16 @@ scripts/validate.py           # 本地/CI 校验脚本
 | `kanfan_showcase` | feed | 启用 | 读取本仓库 `feeds/showcase.json`，播放 jsDelivr 上的原创短片 |
 | `template_*` | novel/video/feed | 停用 | 最小可用模板，复制后改成自己的规则 |
 
+### AnimeFlow 兼容源包（21 个）
+
+`animeflow/index.json` 是看番为 **AnimeFlow** 插件格式做的运行时源包，全部 21 个源随主索引一次同步进入「源管理」：
+
+- 20 个来自 [openAnimeFlow/animeFlow-assets](https://github.com/openAnimeFlow/animeFlow-assets) 的 `plugins/`，原始文件完整保存在 `animeflow/plugins/`，未经改写。
+- 1 个 `af_xfdmnext` 来自 [openAnimeFlow/AnimeFlow](https://github.com/openAnimeFlow/AnimeFlow) 内置的 `assets/plugins/xfdmnext.json`。
+- 看番通过 `AnimeFlowEngine` 兼容 API 1/3 的 XPath 规则与 API 2 的 JSON 规则；只读取公开 HTML/JSON，并尝试从播放页提取 m3u8/mp4 直链。
+- AnimeFlow 原版对部分源使用内嵌浏览器嗅探视频地址；看番 Windows 桌面端不内置 WebView/无头浏览器，因此这类源可能能搜到、能选到集，但无法直接拿到直链。受验证码、登录、地区限制或站点改版影响的源也会失败并给出提示。
+- 第三方插件配置的兼容性不构成对可用性、合法性或内容授权的承诺；只使用你所在地区有权访问的来源。若上游插件更新，重新跑 `scripts/build_animeflow_pack.py` 生成源包；看番端再次「从 GitHub 更新源」即可。
+
 ## 规则源格式
 
 `kind` 只能是 `novel`、`video`、`feed` 之一；顶层就是一份可独立导入看番的 JSON。
