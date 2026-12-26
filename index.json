@@ -3,8 +3,8 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.26.7",
-  "updatedAt": "2026-12-25T20:23:17Z",
+  "version": "2026.12.26.8",
+  "updatedAt": "2026-12-26T06:31:39Z",
   "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源含公版/自由许可文本与 Novvera 中继协议的轻小说书源；短片源为真实平台官方目录：红果短剧（整合完整目录）与 DramaBox / GoodShort / NetShort 海外站。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
@@ -328,14 +328,6 @@
       "kind": "video",
       "description": "公开 MacCMS 采集接口（hnm3u8 线路），搜索与选集通过同一 JSON 接口完成。",
       "path": "sources/video/kf_hongniu.json",
-      "enabled": true
-    },
-    {
-      "id": "kf_iqiyi",
-      "name": "爱奇艺资源",
-      "kind": "video",
-      "description": "公开 MacCMS 采集接口，m3u8 线路；名称仅代表采集站线路命名，非官方接口。",
-      "path": "sources/video/kf_iqiyi.json",
       "enabled": true
     },
     {

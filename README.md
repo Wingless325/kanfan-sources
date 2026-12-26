@@ -61,7 +61,7 @@ scripts/validate.py           # 本地/CI 校验脚本
 - **JSON 接口**：`api.search` / `api.episodes`，用 JSONPath 子集（`$`、`.a.b`、`[*]`、`[0]`）读取搜索与剧集列表；支持 `delimited` 与 `nested` 两种选集格式。
 - **直链播放与嗅探**：`play.sniff: false` 只用静态解析；`true` 优先嗅探；省略时先静态解析，拿不到再嗅探。2.2.0 起嗅探器按响应判定：只接受 HTTP 200/206 且响应体以 `#EXTM3U` 开头（或真实视频响应）的流，POST 返回的 m3u8 会落地为本地播放列表。
 
-#### 公共接口源（9 个，搜索与选集均走 JSON 接口，剧集 URL 为 m3u8 直链）
+#### 公共接口源（8 个，搜索与选集均走 JSON 接口，剧集 URL 为 m3u8 直链）
 
 | id | 名称 | 接口基址 |
 | --- | --- | --- |
@@ -70,12 +70,13 @@ scripts/validate.py           # 本地/CI 校验脚本
 | `kf_modu` | 魔都资源 | `https://caiji.moduapi.cc/api.php/provide/vod/` |
 | `kf_ruyi` | 如意资源 | `https://cj.rycjapi.com/api.php/provide/vod/` |
 | `kf_hongniu` | 红牛资源 | `https://hongniuzy2.com/api.php/provide/vod/from/hnm3u8/` |
-| `kf_iqiyi` | 爱奇艺资源 | `https://iqiyizyapi.com/api.php/provide/vod/` |
 | `kf_jinying` | 金鹰资源 | `https://jinyingzy.com/api.php/provide/vod/` |
 | `kf_huya` | 虎牙资源 | `https://www.huyaapi.com/api.php/provide/vod/` |
 | `kf_dz` | DZ资源 | `https://cdn.dzzyapi.com/api.php/provide/vod/` |
 
-规则：`api.search.request` 使用 `ac=videolist&wd={keyword}&pg=1`，`list: $.list[*]`、`name: $.vod_name`、`source: $.vod_id`；`api.episodes.request` 使用 `ac=videolist&ids={source}`，`format: delimited`，`roadFilter: m3u8`。这些接口返回的条目里常有不同语言/地区的同名或相关版本，实际名称与线路以源站返回为准。`kf_iqiyi` 的 HLS 分片使用 `.png` / `.jpeg` 等伪装扩展名（内容仍为 MPEG-TS），播放列表还可能以 `zstd` 压缩返回；看番 v2.2 起使用内置 FFmpeg 8 的新版 libmpv，并为 libavformat 设置 `allowed_extensions=ALL,allowed_segment_extensions=ALL,extension_picky=0` 后再打开。
+规则：`api.search.request` 使用 `ac=videolist&wd={keyword}&pg=1`，`list: $.list[*]`、`name: $.vod_name`、`source: $.vod_id`；`api.episodes.request` 使用 `ac=videolist&ids={source}`，`format: delimited`，`roadFilter: m3u8`。这些接口返回的条目里常有不同语言/地区的同名或相关版本，实际名称与线路以源站返回为准。个别采集站的 HLS 分片可能使用伪装扩展名或以 `zstd` 压缩返回；看番已内置新版 libmpv，并为 libavformat 设置 `allowed_extensions=ALL,allowed_segment_extensions=ALL,extension_picky=0` 后再打开。
+
+> 2026-12-26 起已移除采集源 `kf_iqiyi`（「爱奇艺资源」）：它是第三方采集接口，并非爱奇艺官方源，名称容易与正版入口混淆。正版爱奇艺仍保留在 App 的「正版平台入口」中，只做官方站内搜索跳转。
 
 #### 网页 / JSON 站点源（5 个，保留原站可用线路并改写为看番自研规则）
 
@@ -91,7 +92,7 @@ scripts/validate.py           # 本地/CI 校验脚本
 
 | 组别 | 源数 | 搜索 | 选集 | 至少一条流通过 ffprobe（h264+aac） | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 公共接口源 | 9 | 9/9 | 9/9 | 9/9 | 9 条首个结果首集全部可解码；`kf_iqiyi` 需在播放器放宽 HLS 分片扩展名并支持 zstd 压缩的播放列表（看番 v2.2 已内置） |
+| 公共接口源 | 8 | 8/8 | 8/8 | 8/8 | 8 条首个结果首集全部可解码（原 `kf_iqiyi` 已于 2026-12-26 移除，不再作为第三方采集源提供） |
 | 原站在用源 | 5 | 5/5 | 5/5 | 5/5 | `girigiri` / `moonci` / `neosek` 首个结果首集即通过；`akianime` 首个旧条目失效，换「海贼王 鱼人岛篇特别编辑版」可播；`fantuan` 首部电影线路失效，换「航海王：鱼人岛篇特别编辑版」线路一/三可播 |
 | **合计** | **14** | **14/14** | **14/14** | **14/14** | 14 个源都至少有一条经过 ffprobe 验证的真实可播流。`akianime`、`fantuan` 仍有失效的旧条目/旧线路，遇到「这条片源没能播放」请换一条线路或换一个条目 |
 
