@@ -3,9 +3,9 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.26.8",
-  "updatedAt": "2026-12-26T06:31:39Z",
-  "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源含公版/自由许可文本与 Novvera 中继协议的轻小说书源；短片源为真实平台官方目录：红果短剧（整合完整目录）与 DramaBox / GoodShort / NetShort 海外站。",
+  "version": "2026.12.26.9",
+  "updatedAt": "2026-12-26T07:40:01Z",
+  "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源含公版/自由许可文本与 Novvera 中继协议的轻小说书源；短片源为红果短剧整合后的完整目录。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
   "official": [
@@ -291,35 +291,11 @@
   ],
   "sources": [
     {
-      "id": "kf_wujin",
-      "name": "无尽资源",
-      "kind": "video",
-      "description": "公开 MacCMS 采集接口，自带 m3u8 线路；搜索、选集、直链播放均由自研 JSON 规则完成。",
-      "path": "sources/video/kf_wujin.json",
-      "enabled": true
-    },
-    {
-      "id": "kf_zui",
-      "name": "最大资源",
-      "kind": "video",
-      "description": "公开 MacCMS 采集接口，提供 m3u8 直链；若站点变更线路，可尝试同名备用域名。",
-      "path": "sources/video/kf_zui.json",
-      "enabled": true
-    },
-    {
       "id": "kf_modu",
       "name": "魔都资源",
       "kind": "video",
       "description": "公开 MacCMS 采集接口，自带 m3u8 线路；按视频 ID 读取剧集，无需网页解析。",
       "path": "sources/video/kf_modu.json",
-      "enabled": true
-    },
-    {
-      "id": "kf_ruyi",
-      "name": "如意资源",
-      "kind": "video",
-      "description": "公开 MacCMS 采集接口，默认只保留 m3u8 播放线路。",
-      "path": "sources/video/kf_ruyi.json",
       "enabled": true
     },
     {
@@ -379,22 +355,6 @@
       "enabled": true
     },
     {
-      "id": "kf_moonci",
-      "name": "月之祠",
-      "kind": "video",
-      "description": "网页 XPath 规则 + 本机浏览器嗅探：播放页加载后才能拿到带签名参数的 mp4。",
-      "path": "sources/video/kf_moonci.json",
-      "enabled": true
-    },
-    {
-      "id": "kf_neosek",
-      "name": "NeoSekai",
-      "kind": "video",
-      "description": "JSON 搜索接口 + 网页 XPath 选集 + 本机浏览器嗅探：详情页加载后捕获 HLS 流。",
-      "path": "sources/video/kf_neosek.json",
-      "enabled": true
-    },
-    {
       "id": "gutenberg",
       "name": "Project Gutenberg",
       "kind": "novel",
@@ -408,14 +368,6 @@
       "kind": "novel",
       "description": "Standard Ebooks 精校公版英文书（工具链 GPLv3；电子书/美术贡献以 CC0 献予公有领域，美国以外以各书说明为准）；以 Read on one page 整本单页作为单章加载。",
       "path": "sources/novel/standardebooks.json",
-      "enabled": true
-    },
-    {
-      "id": "wikisource_zh",
-      "name": "维基文库 · 中文公版",
-      "kind": "novel",
-      "description": "中文维基文库（MediaWiki，GPL-2.0-or-later；内容 CC BY-SA 4.0，单页底本另有公版/授权标注），仅收录自由许可文本；支持站内搜索、逐回目录与阅读。",
-      "path": "sources/novel/wikisource_zh.json",
       "enabled": true
     },
     {
