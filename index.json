@@ -3,8 +3,8 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.26.10",
-  "updatedAt": "2026-12-26T07:57:41Z",
+  "version": "2026.12.26.11",
+  "updatedAt": "2026-12-26T08:29:47Z",
   "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源含公版/自由许可文本与 Novvera 中继协议的轻小说书源；短片源为红果短剧整合后的完整目录。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
@@ -408,22 +408,6 @@
       "kind": "video",
       "description": "公开 MacCMS 采集接口，自带 m3u8 线路；按视频 ID 读取剧集，无需网页解析。综合片库较全。",
       "path": "sources/video/kf_baidu.json",
-      "enabled": true
-    },
-    {
-      "id": "kf_feifan",
-      "name": "非凡资源",
-      "kind": "video",
-      "description": "公开 MacCMS 采集接口，多线路（优先 m3u8）；老牌综合片库，动漫/剧集/电影条目多。",
-      "path": "sources/video/kf_feifan.json",
-      "enabled": true
-    },
-    {
-      "id": "kf_uku",
-      "name": "U酷影视",
-      "kind": "video",
-      "description": "公开 MacCMS 采集接口，自带 ukm3u8 线路；按视频 ID 读取剧集，无需网页解析。",
-      "path": "sources/video/kf_uku.json",
       "enabled": true
     }
   ]

@@ -15,3 +15,12 @@
 
 - `kf_ruyi` / `kf_moonci` / `wikisource_zh` 不是被判定永久失效，而是**在本机直连网络下不可用**；如你的网络可访问，可以自行导入并实测后再提 PR 放回索引。
 - 恢复某个源前，请确认搜索关键字、选集、首条线路媒体可达（HTTP 200/206 或可播放 mp4），再改 `index.json` 并跑 `python scripts/validate.py`。
+
+## 2026-12-26 16:05 回退的两个候选（App 实测失败）
+
+| 文件 | 原计划 id / 名称 | 原因 |
+| --- | --- | --- |
+| `kf_feifan.json` | 非凡资源 | 搜索/选集 JSON 正常，但 App 点第 1 集时 `vod.feifei-kan.com/.../index.m3u8` 返回 **HTTP 403**；候选验证时（15:35）同一域名《海贼王》线路 206、首分片 206，约 30 分钟后用无 Referer/API Referer/站 Referer 全部 403。 |
+| `kf_uku.json` | U酷影视 | 搜索/选集 JSON 正常，但 App 点《名侦探柯南》第 1 集时 `ukzy.ukubf3.com/.../index.m3u8` 返回 403；另测《庆余年 第二季》`ukzy.ukubf4.com` 的 ukyun/ukm3u8 线路同样 403。 |
+
+结论：这两家属于同一类采集站群，搜索 API 与媒体 CDN 分离，媒体域名存在短时放行后防盗链/风控 403 的情况；**现在不能算可用源**，已从 `index.json` 撤下。后续只有在 App 里实际播放多部、多集且稳定后才重新上架。
