@@ -10,7 +10,7 @@
 | 2 | `kf_guangsu` | 光速资源 | `https://api.guangsuapi.com/api.php/provide/vod/` | `gsm3u8`（另有 gsyun 线路不选） | 海贼王（12 条）、庆余年第二季、流浪地球3 预告、莲花童子哪吒 | 200 → 首分片 206 | 候选；约 6.1s；兼顾动漫与国产剧 |
 | 3 | `kf_subo` | 速播资源 | `https://subocj.com/api.php/provide/vod/` | `subm3u8`（另有 subyun） | 海贼王（12 条）、庆余年第二季、流浪地球3 预告、莲花童子哪吒 | 200 → 首分片 206 | 候选；约 6.6s；与光速返回条目高度相似，可能是同一上游，二选一即可 |
 | 4 | `kf_feifan` | 非凡资源 | `https://api.ffzyapi.com/api.php/provide/vod/` | `ffm3u8`（另有 feifan 线路） | 海贼王（1180 集、日韩动漫）、庆余年第二季粤语、哪吒短剧；master → `2000k/hls/mixed.m3u8` 149 段，首分片 206 | 200 → 首分片 206 | **已加入（.10，.12 恢复）**；App 实测播放《名侦探柯南》成功；媒体 CDN 有地区/IP 限制，代理出口 403 时需直连或换节点；接口 Content-Type 标为 text/html 但正文是合法 JSON |
-| 5 | `kf_uku` | U酷影视 | `https://api.ukuapi88.com/api.php/provide/vod/` | `ukm3u8`（另有 ukyun） | 海贼王（17 条，动漫）、庆余年第二季、流浪地球2：再次冒险、哪吒之魔童闹海（动漫电影） | 200 → 首分片 206 | **已加入（.10，.12 恢复）**；App 实测《名侦探柯南》第001集成功；媒体 CDN 有地区/IP 限制；约 6.0s；动漫电影与国产剧新片相对较多 |
+| 5 | `kf_uku` | U酷影视 | `https://api.ukuapi88.com/api.php/provide/vod/` | `ukm3u8`（另有 ukyun） | 海贼王（17 条，动漫）、庆余年第二季、流浪地球2：再次冒险、哪吒之魔童闹海（动漫电影） | 200 → 首分片 206 | **已加入（.10，.12 恢复）**；App 实测《名侦探柯南》第001集（ubf3）成功；部分新条目走 `ukzy.ukubf4.com` 在当前网络连接被重置/403，暂不可播；媒体 CDN 有地区/IP 限制；约 6.0s |
 | 6 | `kf_haohua` | 豪华资源 | `https://hhzyapi.com/api.php/provide/vod/` | `hhm3u8`（另有 hhyun） | 海贼王（12 条、日本动漫、370 段）、庆余年第二季、流浪地球3 预告、莲花童子哪吒 | 200 → 首分片 206 | 候选；与光速/速播返回条目相似，可能同上游；作冗余候选 |
 
 ## 未列为候选 / 已排除
