@@ -1,0 +1,44 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_feifan",
+  "name": "非凡资源",
+  "kind": "video",
+  "enabled": true,
+  "description": "公开 MacCMS 采集接口，多线路（优先 m3u8）；老牌综合片库，动漫/剧集/电影条目多。",
+  "baseUrl": "https://api.ffzyapi.com/api.php/provide/vod/",
+  "api": {
+    "search": {
+      "request": {
+        "url": "https://api.ffzyapi.com/api.php/provide/vod/",
+        "query": {
+          "ac": "videolist",
+          "wd": "{keyword}",
+          "pg": "1"
+        }
+      },
+      "list": "$.list[*]",
+      "name": "$.vod_name",
+      "source": "$.vod_id"
+    },
+    "episodes": {
+      "request": {
+        "url": "https://api.ffzyapi.com/api.php/provide/vod/",
+        "query": {
+          "ac": "videolist",
+          "ids": "{source}",
+          "pg": "1"
+        }
+      },
+      "format": "delimited",
+      "roadNamesPath": "$.list[0].vod_play_from",
+      "roadEpisodesPath": "$.list[0].vod_play_url",
+      "roadFilter": "m3u8",
+      "roadSeparator": "$$$",
+      "episodeSeparator": "#",
+      "fieldSeparator": "$"
+    }
+  },
+  "play": {
+    "sniff": false
+  }
+}

@@ -4,7 +4,7 @@
 
 仓库地址：<https://github.com/Wingless325/kanfan-sources>
 
-当前索引版本：**2026.12.26.9**。收录：**14 个实测可用的规则源**（8 视频 + 5 小说 + 1 红果短剧）以及 **31 个正版平台入口**（7 动画 / 22 影视 / 2 小说）。
+当前索引版本：**2026.12.26.10**。收录：**17 个实测可用的规则源**（11 视频 + 5 小说 + 1 红果短剧）以及 **31 个正版平台入口**（7 动画 / 22 影视 / 2 小说）。
 
 ## 一键接入
 
@@ -21,7 +21,7 @@
 ```text
 index.json                    # 总索引：官方入口 + 活动规则源 + 版本号
 sources/
-  video/kf_*.json             # 8 个实测可用的视频规则源
+  video/kf_*.json             # 11 个实测可用的视频规则源
   novel/kf_ln_*.json          # 3 个轻小说接口源（Novvera 中继协议，kanfan.novel.v1）
   novel/gutenberg.json        # Project Gutenberg（公版/授权作品）
   novel/standardebooks.json   # Standard Ebooks（精校公版英文书）
@@ -41,9 +41,9 @@ CANDIDATES.md                 # 尚未加入索引的候选源与实测结果（
 
 这些条目仅保存官网地址和搜索 URL 模板，看番在系统浏览器里打开对应站内搜索，不抓取付费/登录内容。部分海外站对未登录地区/网络会 404 或跳登录页，需对应网络与账号；模板与备注以 `index.json` 的 `official` 为准。
 
-## 活动源清单（14 个）
+## 活动源清单（17 个）
 
-### 视频接口源（5 个，JSON API → m3u8 直链）
+### 视频接口源（8 个，JSON API → m3u8 直链）
 
 | id | 名称 | 接口基址（实测） |
 | --- | --- | --- |
@@ -52,6 +52,9 @@ CANDIDATES.md                 # 尚未加入索引的候选源与实测结果（
 | `kf_jinying` | 金鹰资源 | `https://jinyingzy.com/api.php/provide/vod/` |
 | `kf_huya` | 虎牙资源 | `https://www.huyaapi.com/api.php/provide/vod/` |
 | `kf_dz` | DZ资源 | `https://cdn.dzzyapi.com/api.php/provide/vod/` |
+| `kf_baidu` | 百度资源 | `https://api.apibdzy.com/api.php/provide/vod/` |
+| `kf_feifan` | 非凡资源 | `https://api.ffzyapi.com/api.php/provide/vod/` |
+| `kf_uku` | U酷影视 | `https://api.ukuapi88.com/api.php/provide/vod/` |
 
 规则：`ac=videolist&wd={keyword}&pg=1` 搜索，`ac=videolist&ids={source}` 取剧集，`roadFilter: m3u8`。**注**：`kf_huya` 与 `kf_jinying` 实测指向同一 upstream（`hd.kuktxu.com`），可互为备用但并非两个独立内容库；`kf_dz` 的 HLS 分片可能有 `EXT-X-KEY` 加密标签（标准 HLS 播放，非 DRM 绕过）。
 
@@ -87,10 +90,12 @@ CANDIDATES.md                 # 尚未加入索引的候选源与实测结果（
 
 | 组别 | 源数 | 搜索 | 选集 | 媒体可达性（HTTP/分片） |
 | --- | --- | --- | --- | --- |
-| 视频接口源 | 5 | 5/5 | 5/5 | m3u8 均返回 200，变体与首分片可访问（`kf_dz` 需解析 HLS key） |
+| 视频接口源 | 8 | 8/8 | 8/8 | m3u8 均返回 200/206，变体与首分片可访问（`kf_dz` 需解析 HLS key） |
 | 视频网页源 | 3 | 3/3 | 3/3 | `akianime` m3u8+分片 206；`fantuan` m3u8 200 + 分片 206；`girigiri` mp4 200 |
 | 小说源 | 5 | 5/5 | 5/5 | 首章正文成功抓取（中继/公版站均返回文本） |
 | 红果短片 | 1 | 搜索/详情/准备 | — | search 命中《闪婚老公动了心》，detail 84 集，720p 解密输出成功（约 6.0 MB） |
+
+说明：前 14 个源验证于 2026-12-26 15:17–15:36；新增的三个接口源 `kf_baidu` / `kf_feifan` / `kf_uku` 于 15:30–15:45 以同一套 MacCMS JSON 规则逐项验证（海贼王/庆余年/流浪地球 等关键词搜索 → 首条 m3u8 → 变体 → 首分片 HTTP 206，详见 [`CANDIDATES.md`](CANDIDATES.md)）。实际播放仍受源站线路、区域网络与条目新旧影响。
 
 **搜索注意**：`kf_girigiri` 输入「海贼王」首个相关结果是《海贼王女》，并非《海贼王》；`kf_akianime`、`kf_fantuan` 的部分旧条目/旧线路已失效，遇到失败请换线路或换条目。`kf_modu` 等接口同名不同语言/地区的版本以源站返回为准。
 
@@ -109,7 +114,7 @@ CANDIDATES.md                 # 尚未加入索引的候选源与实测结果（
 
 ## 新增候选源
 
-见 [`CANDIDATES.md`](CANDIDATES.md)：本轮新验证了 6 个可用的视频候选，**尚未加入 `index.json`，等你选择后再写入**。
+见 [`CANDIDATES.md`](CANDIDATES.md)：按用户选择，**1 百度资源、4 非凡资源、5 U酷影视已加入 `index.json`（`kf_baidu` / `kf_feifan` / `kf_uku`）**；其余候选 2 光速资源、3 速播资源、6 豪华资源尚未加入，等用户再决定。
 
 ## 规则源格式
 
