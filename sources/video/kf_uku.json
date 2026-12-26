@@ -1,15 +1,15 @@
 {
   "schema": "kanfan.video.v1",
-  "id": "kf_feifan",
-  "name": "非凡资源",
+  "id": "kf_uku",
+  "name": "U酷影视",
   "kind": "video",
   "enabled": true,
-  "description": "公开 MacCMS 采集接口，多线路（优先 m3u8）；老牌综合片库，动漫/剧集/电影条目多。",
-  "baseUrl": "https://api.ffzyapi.com/api.php/provide/vod/",
+  "description": "公开 MacCMS 采集接口，自带 ukm3u8 线路；按视频 ID 读取剧集，无需网页解析。源站媒体 CDN 有地区/IP 限制：直连可播，部分地区或代理节点会返回 HTTP 403（The region has been denied），切换直连或可用节点后可恢复。",
+  "baseUrl": "https://api.ukuapi88.com/api.php/provide/vod/",
   "api": {
     "search": {
       "request": {
-        "url": "https://api.ffzyapi.com/api.php/provide/vod/",
+        "url": "https://api.ukuapi88.com/api.php/provide/vod/",
         "query": {
           "ac": "videolist",
           "wd": "{keyword}",
@@ -22,7 +22,7 @@
     },
     "episodes": {
       "request": {
-        "url": "https://api.ffzyapi.com/api.php/provide/vod/",
+        "url": "https://api.ukuapi88.com/api.php/provide/vod/",
         "query": {
           "ac": "videolist",
           "ids": "{source}",

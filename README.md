@@ -4,7 +4,7 @@
 
 仓库地址：<https://github.com/Wingless325/kanfan-sources>
 
-当前索引版本：**2026.12.26.11**。收录：**15 个规则源**（9 视频 + 5 小说 + 1 红果短剧）以及 **31 个正版平台入口**（7 动画 / 22 影视 / 2 小说）。
+当前索引版本：**2026.12.26.12**。收录：**17 个规则源**（11 视频 + 5 小说 + 1 红果短剧）以及 **31 个正版平台入口**（7 动画 / 22 影视 / 2 小说）。
 
 ## 一键接入
 
@@ -21,7 +21,7 @@
 ```text
 index.json                    # 总索引：官方入口 + 活动规则源 + 版本号
 sources/
-  video/kf_*.json             # 9 个活动视频规则源
+  video/kf_*.json             # 11 个活动视频规则源
   novel/kf_ln_*.json          # 3 个轻小说接口源（Novvera 中继协议，kanfan.novel.v1）
   novel/gutenberg.json        # Project Gutenberg（公版/授权作品）
   novel/standardebooks.json   # Standard Ebooks（精校公版英文书）
@@ -41,9 +41,9 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 
 这些条目仅保存官网地址和搜索 URL 模板，看番在系统浏览器里打开对应站内搜索，不抓取付费/登录内容。部分海外站对未登录地区/网络会 404 或跳登录页，需对应网络与账号；模板与备注以 `index.json` 的 `official` 为准。
 
-## 活动源清单（15 个）
+## 活动源清单（17 个）
 
-### 视频接口源（6 个，JSON API → m3u8 直链）
+### 视频接口源（8 个，JSON API → m3u8 直链）
 
 | id | 名称 | 接口基址（实测） |
 | --- | --- | --- |
@@ -53,6 +53,8 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 | `kf_huya` | 虎牙资源 | `https://www.huyaapi.com/api.php/provide/vod/` |
 | `kf_dz` | DZ资源 | `https://cdn.dzzyapi.com/api.php/provide/vod/` |
 | `kf_baidu` | 百度资源 | `https://api.apibdzy.com/api.php/provide/vod/`（App 内实测播放《名侦探柯南》第1160集成功并自动续播到第1161集） |
+| `kf_feifan` | 非凡资源 | `https://api.ffzyapi.com/api.php/provide/vod/`（App 内实测播放成功；媒体 CDN 有地区/IP 限制，部分地区或代理节点返回 403） |
+| `kf_uku` | U酷影视 | `https://api.ukuapi88.com/api.php/provide/vod/`（App 内实测《名侦探柯南》第001集播放成功；媒体 CDN 有地区/IP 限制） |
 
 规则：`ac=videolist&wd={keyword}&pg=1` 搜索，`ac=videolist&ids={source}` 取剧集，`roadFilter: m3u8`。**注**：`kf_huya` 与 `kf_jinying` 实测指向同一 upstream（`hd.kuktxu.com`），可互为备用但并非两个独立内容库；`kf_dz` 的 HLS 分片可能有 `EXT-X-KEY` 加密标签（标准 HLS 播放，非 DRM 绕过）。
 
@@ -94,7 +96,7 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 | 红果短片 | 1 | 搜索/详情/准备 | — | search 命中《闪婚老公动了心》，detail 84 集，720p 解密输出成功（约 6.0 MB） |
 | `kf_baidu` App 实测（16:03–16:05） | 1 | ✅ 20 条级结果页正常 | ✅ | 搜索选百度资源 →《名侦探柯南》`dbm3u8` 第1160集在 mpv 真实出画面，并自动续播到第1161集 |
 
-说明：前 14 个源验证于 2026-12-26 15:17–15:36。**16:03–16:07 App 内实测发现：** 百度资源真实播放成功；非凡资源与 U酷影视虽然 JSON 搜索/选集正常，但点播时媒体 CDN（`vod.feifei-kan.com`、`ukzy.ukubf3.com` / `ukzy.ukubf4.com`）返回 **HTTP 403**，同一批 URL 在 15:35 的 curl 探测中还是 206、约半小时后（含不同 Referer）全部 403。因此 v2026.12.26.11 已把 `kf_feifan`、`kf_uku` 回退到 `optional/`，当前活动视频接口源为 6 个。实际播放仍受源站线路、区域网络、时间与防盗链风控影响。
+说明：前 14 个源验证于 2026-12-26 15:17–15:36；百度资源、非凡资源、U酷影视在 App 内实测可真实播放。16:05 非凡/U酷曾出现 **HTTP 403**，实测 403 正文为 `The region has been denied`，当前出口 IP 为 `77.93.89.253`（代理/VPN 出口），属于媒体 CDN 按出口 IP 地区拒绝，而非防盗链或解析问题；关闭 VPN 后直连复测，两者的 master m3u8 与子播放列表均恢复 HTTP 200（非凡 `vod.feifei-kan.com/.../2000k/hls/mixed.m3u8`、U酷 `ukzy.ukubf3.com/.../2000kb/hls/index.m3u8`），因此 v2026.12.26.12 恢复 `kf_feifan`、`kf_uku` 进活动索引。**若使用 VPN/代理节点播放这两个源出现 403，请切换为直连或未被地区限制的节点。**实际播放仍受源站线路、区域网络与时间影响。
 
 **搜索注意**：`kf_girigiri` 输入「海贼王」首个相关结果是《海贼王女》，并非《海贼王》；`kf_akianime`、`kf_fantuan` 的部分旧条目/旧线路已失效，遇到失败请换线路或换条目。`kf_modu` 等接口同名不同语言/地区的版本以源站返回为准。
 
@@ -108,14 +110,12 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 | `kf_ruyi` 如意资源 | 本轮直连 `cj.rycjapi.com` 超时（此前代理网络可用） | `optional/kf_ruyi.json`（网络可达时可试） |
 | `kf_moonci` 月之祠 | 本轮本机 DNS 解析失败；公共 DNS 可见站点 200，属网络依赖 | `optional/kf_moonci.json`（网络可达时可试） |
 | `wikisource_zh` 中文维基文库 | 本轮直连 16s 超时（此前可用），属网络/站点可达性问题 | `optional/wikisource_zh.json`（网络可达时可试） |
-| `kf_feifan` 非凡资源（16:05 回退） | App 点《名侦探柯南》第001集时 `vod.feifei-kan.com/.../index.m3u8` 返回 **403**；候选时 206 的《海贼王》线路半小时后无 Referer/带 API Referer/带站 Referer 全 403 | `optional/kf_feifan.json`（媒体 CDN 防盗链/风控，暂不上架） |
-| `kf_uku` U酷影视（16:05 回退） | App 点《名侦探柯南》第001集时 `ukzy.ukubf3.com/.../index.m3u8` 返回 **403**；另测《庆余年 第二季》`ukzy.ukubf4.com` 的 ukyun/ukm3u8 两条线路同样 403 | `optional/kf_uku.json`（媒体 CDN 403，暂不上架） |
 
 > 说明：`optional/` 中的配置不在 `index.json`，App 不会自动同步；有需要时可在网络可达的环境自行导入/测试。另有更早移除的 `kf_bdzy`、`kf_mxdm`、`kf_dmbus`、`kf_xfdmnext`、`kf_iqiyi`（第三方采集源，非官方爱奇艺）与 `kf_hongguo_*` 重复源等，不再提供。
 
 ## 新增候选源
 
-见 [`CANDIDATES.md`](CANDIDATES.md) 与 `optional/README.md`。用户选择的 1 百度资源、4 非凡资源、5 U酷影视中：**1 百度资源已加入并通过 App 实测**；**4、5 已因媒体 CDN 403 回退到 `optional/`，不在活动索引中**。2 光速资源、3 速播资源、6 豪华资源仍未加入，且尚未做 App 内长测；考虑到同类采集站群的媒体 CDN 常出现短时放行后 403，加入前必须 App 内实际播放验证并观察，不再只凭 curl 单条分片成功就上架。
+见 [`CANDIDATES.md`](CANDIDATES.md) 与 `optional/README.md`。用户选择的 1 百度资源、4 非凡资源、5 U酷影视**均已加入活动索引（v2026.12.26.12）**：百度资源 App 实测播放成功；非凡资源与 U酷影视在 App 内实测亦播放成功，但媒体 CDN 按出口 IP 地区限制（代理出口返回 403），直连网络可播放。2 光速资源、3 速播资源、6 豪华资源仍未加入，且尚未做 App 内长测；加入前仍须 App 内实际播放验证。
 
 ## 规则源格式
 
