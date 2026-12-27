@@ -4,7 +4,7 @@
 
 仓库地址：<https://github.com/Wingless325/kanfan-sources>
 
-当前索引版本：**2026.12.26.12**。收录：**17 个规则源**（11 视频 + 5 小说 + 1 红果短剧）以及 **31 个正版平台入口**（7 动画 / 22 影视 / 2 小说）。
+当前索引版本：**2026.12.28.13**。收录：**21 个规则源**（15 视频 + 5 小说 + 1 红果短剧）以及 **31 个正版平台入口**（7 动画 / 22 影视 / 2 小说）。
 
 ## 一键接入
 
@@ -21,7 +21,7 @@
 ```text
 index.json                    # 总索引：官方入口 + 活动规则源 + 版本号
 sources/
-  video/kf_*.json             # 11 个活动视频规则源
+  video/kf_*.json             # 15 个活动视频规则源
   novel/kf_ln_*.json          # 3 个轻小说接口源（Novvera 中继协议，kanfan.novel.v1）
   novel/gutenberg.json        # Project Gutenberg（公版/授权作品）
   novel/standardebooks.json   # Standard Ebooks（精校公版英文书）
@@ -41,9 +41,9 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 
 这些条目仅保存官网地址和搜索 URL 模板，看番在系统浏览器里打开对应站内搜索，不抓取付费/登录内容。部分海外站对未登录地区/网络会 404 或跳登录页，需对应网络与账号；模板与备注以 `index.json` 的 `official` 为准。
 
-## 活动源清单（17 个）
+## 活动源清单（21 个）
 
-### 视频接口源（8 个，JSON API → m3u8 直链）
+### 视频接口源（12 个，JSON API → m3u8 直链）
 
 | id | 名称 | 接口基址（实测） |
 | --- | --- | --- |
@@ -55,8 +55,12 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 | `kf_baidu` | 百度资源 | `https://api.apibdzy.com/api.php/provide/vod/`（App 内实测播放《名侦探柯南》第1160集成功并自动续播到第1161集） |
 | `kf_feifan` | 非凡资源 | `https://api.ffzyapi.com/api.php/provide/vod/`（App 内实测播放成功；媒体 CDN 有地区/IP 限制，部分地区或代理节点返回 403） |
 | `kf_uku` | U酷影视 | `https://api.ukuapi88.com/api.php/provide/vod/`（App 内实测《名侦探柯南》第001集播放成功；媒体 CDN 有地区/IP 限制） |
+| `kf_ruyi` | 如意资源 | `https://cj.rycjapi.com/api.php/provide/vod/`（2026-12-28 直连复测通过，自 `optional/` 恢复） |
+| `kf_changzhang` | 厂长资源 | `https://api.changzhang.tv/api.php/provide/vod/`（2026-12-28 新增，5 个关键词均命中相关条目） |
+| `kf_360` | 360资源 | `https://360zy.com/api.php/provide/vod/`（2026-12-28 新增，线路名 `360zy`，用 `roadFilter: 360zy`；部分条目 HTTP 504） |
+| `kf_taopian` | 淘片采集 | `https://taopianapi.com/cjapi/mc/vod/json.html`（2026-12-28 新增，`tpm3u8` 直链；部分旧条目 HTTP 404） |
 
-规则：`ac=videolist&wd={keyword}&pg=1` 搜索，`ac=videolist&ids={source}` 取剧集，`roadFilter: m3u8`。**注**：`kf_huya` 与 `kf_jinying` 实测指向同一 upstream（`hd.kuktxu.com`），可互为备用但并非两个独立内容库；`kf_dz` 的 HLS 分片可能有 `EXT-X-KEY` 加密标签（标准 HLS 播放，非 DRM 绕过）。
+规则：`ac=videolist&wd={keyword}&pg=1` 搜索，`ac=videolist&ids={source}` 取剧集，`roadFilter: m3u8`。**注**：`kf_360` 的线路名不含 `m3u8`，改用 `roadFilter: 360zy` 按线路名匹配（选集 URL 本身仍是 `.m3u8`）；`kf_huya` 与 `kf_jinying` 实测指向同一 upstream（`hd.kuktxu.com`），可互为备用但并非两个独立内容库；`kf_hongniu` 与 `hongniuzy3.com` 同为 `hnm3u8`/`hn.bfvvs.com`，只保留前者；`kf_dz`、`kf_360` 的 HLS 分片可能带 `EXT-X-KEY`（标准 AES-128 HLS 播放，非 DRM 绕过）。
 
 ### 视频网页 / 站点源（3 个）
 
@@ -86,6 +90,19 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 
 未收录的短片源：DramaBox / GoodShort / NetShort 曾探针验证可用，但会话风控频繁返回 403/验证，当前版本不默认列出；ReelShort / DramaWave 当前协议触发风控/需要浏览器验证；Mixkit 条款限制竞争性产品/批量抓取；`F:\短视频` 中来源不明的预编译二进制不采用。抖音仅保留正版入口。
 
+## 实测结果（2026-12-28 03:55–04:10，第二轮扩展，当前网络直连）
+
+方法：`ac=videolist&wd={关键词}&pg=1` 搜索（关键词：海贼王、庆余年、流浪地球2、哪吒之魔童闹海、三体）→ 选名称包含关键词的条目 → 按 `vod_play_from` 线路名选路（`kf_360` 按实际 `.m3u8` URL 选路）→ 取首集 master/variant → 请求首个分片。本轮为**协议层直连实测**（规则写入用同一套 JSON 接口与字段），尚未在 App 内做长测。
+
+| 源 | 搜索命中相关条目 | 选集 / 线路 | 媒体可达性 | 结论 |
+| --- | --- | --- | --- | --- |
+| `kf_changzhang` 厂长资源（新增） | 5/5 关键词 | `changzhangm3u8`；海贼王 1180 集、庆余年之风起沧州 74 集 | master 200、首分片 206（海贼王、庆余年），无加密 | 新增 |
+| `kf_ruyi` 如意资源（恢复） | 5/5 关键词 | `rym3u8`；海贼王 1180 集、庆余年之风起沧州 74 集 | master 200、首分片 206（海贼王、庆余年），无加密 | 2026-12-28 复测通过，从 `optional/` 移回 |
+| `kf_360` 360资源（新增） | 5/5 关键词 | 仅 `360zy` 线路；海贼王 1180 集、庆余年第二季 36 集、三体 53 集、流浪地球2 1 集 | 4 个条目首分片 206（庆余年第二季、海贼王为标准 AES-128 HLS）；哪吒之魔童闹海、哪吒幕后纪录片、海贼王真人版第二季、三体短篇集 4 个条目 HTTP 504 | 新增；部分条目失效/超时，换条目或换源 |
+| `kf_taopian` 淘片采集（新增） | 5/5 关键词 | `tpm3u8` 与 `tpiframe` 集数一致；哪吒之魔童闹海 1082 集、流浪地球2（2023）1297 集、庆余年第一季 335 集、流浪地球2：再次冒险 764 集、海贼王特别篇 785 集、哪吒 TC 版 1037 集 | 6 个条目首分片 206，无加密；海贼王主条目、三体第一季、我的三体第四季、庆余年第二季 4 个旧条目 HTTP 404 | 新增；旧条目 404 较多，换条目或换源 |
+
+本轮排除（完整记录见 [`CANDIDATES.md`](CANDIDATES.md)）：内容混杂/成人向（辣椒、滴滴、新极品、精品X、大X子、乐播、鲨鱼、155、玉兔）；同上游重复（番茄与桃花、红牛3、虎牙/金鹰2）；接口或媒体失效（光速、速播、豪华、量子、暴风、极速、电影天堂、优质等 `RemoteDisconnected`/403/404/504）；星光影库以网盘 `push://` 为主，无法直接播放。**采集站改域名、换线路、限流很常见，遇到单个条目失败请先换条目或换源。**
+
 ## 实测结果（2026-12-26 15:17–15:36，当前网络直连，不是代理历史数据）
 
 | 组别 | 源数 | 搜索 | 选集 | 媒体可达性（HTTP/分片） |
@@ -107,15 +124,14 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 | `kf_wujin` 无尽资源 | 搜索接口忽略关键词、返回无关最新内容；首分片连接被源站中断 | `optional/kf_wujin.json`（不推荐，仅留档） |
 | `kf_zui` 最大资源 | 搜索接口忽略关键词、返回无关内容 | `optional/kf_zui.json`（不推荐，仅留档） |
 | `kf_neosek` NeoSekai | 旧域名 `neosek.ai` 被跳转/劫持；新域名 `neosekai.net` 当前 403 | `optional/kf_neosek.json`（失效留档） |
-| `kf_ruyi` 如意资源 | 本轮直连 `cj.rycjapi.com` 超时（此前代理网络可用） | `optional/kf_ruyi.json`（网络可达时可试） |
 | `kf_moonci` 月之祠 | 本轮本机 DNS 解析失败；公共 DNS 可见站点 200，属网络依赖 | `optional/kf_moonci.json`（网络可达时可试） |
 | `wikisource_zh` 中文维基文库 | 本轮直连 16s 超时（此前可用），属网络/站点可达性问题 | `optional/wikisource_zh.json`（网络可达时可试） |
 
-> 说明：`optional/` 中的配置不在 `index.json`，App 不会自动同步；有需要时可在网络可达的环境自行导入/测试。另有更早移除的 `kf_bdzy`、`kf_mxdm`、`kf_dmbus`、`kf_xfdmnext`、`kf_iqiyi`（第三方采集源，非官方爱奇艺）与 `kf_hongguo_*` 重复源等，不再提供。
+> 说明：`kf_ruyi` 如意资源曾于 2026-12-26 因直连超时移入 `optional/`，已于 2026-12-28 复测通过并恢复到活动索引（见上）。`optional/` 中的配置不在 `index.json`，App 不会自动同步；有需要时可在网络可达的环境自行导入/测试。另有更早移除的 `kf_bdzy`、`kf_mxdm`、`kf_dmbus`、`kf_xfdmnext`、`kf_iqiyi`（第三方采集源，非官方爱奇艺）与 `kf_hongguo_*` 重复源等，不再提供。
 
 ## 新增候选源
 
-见 [`CANDIDATES.md`](CANDIDATES.md) 与 `optional/README.md`。用户选择的 1 百度资源、4 非凡资源、5 U酷影视**均已加入活动索引（v2026.12.26.12）**：百度资源 App 实测播放成功；非凡资源与 U酷影视在 App 内实测亦播放成功，但媒体 CDN 按出口 IP 地区限制（代理出口返回 403），直连网络可播放。2 光速资源、3 速播资源、6 豪华资源仍未加入，且尚未做 App 内长测；加入前仍须 App 内实际播放验证。
+见 [`CANDIDATES.md`](CANDIDATES.md) 与 `optional/README.md`。第一轮用户选择的 1 百度资源、4 非凡资源、5 U酷影视**均已加入活动索引（v2026.12.26.12）**：百度资源 App 实测播放成功；非凡资源与 U酷影视在 App 内实测亦播放成功，但媒体 CDN 按出口 IP 地区限制（代理出口返回 403），直连网络可播放。2 光速资源、3 速播资源、6 豪华资源仍未加入（2026-12-28 复测媒体连接仍被重置/超时）。第二轮（v2026.12.28.13）新增/恢复 **`kf_ruyi` 如意资源、`kf_changzhang` 厂长资源、`kf_360` 360资源、`kf_taopian` 淘片采集**，均为协议层直连实测通过（各源均有部分条目失效，详见上表），尚未做 App 内长测；实际播放仍受源站线路、区域网络与时间影响。
 
 ## 规则源格式
 

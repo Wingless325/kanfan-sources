@@ -1,4 +1,31 @@
-# 候选源（尚未加入 index.json，等用户选择）
+# 候选源与实测记录
+
+## 第二轮扩展（2026-12-28 03:55–04:10，已加入 v2026.12.28.13）
+
+用户反馈源不够，要求再找可用源并整合。方法：从上一轮候选失败清单、`maccms-source-checker` 数据（18 个 `status=ok` 的采集站，含 `vod_time` 与线路名）以及 AppleCMS 源清单重新取候选（共约 60 个，覆盖 360、淘片这类因「线路名不含 m3u8」被上一轮淘汰的站），逐一实测：`ac=videolist&wd={关键词}&pg=1` 搜索 5 个关键词（海贼王、庆余年、流浪地球2、哪吒之魔童闹海、三体）→ 检查结果是否为相关主流影视、是否含成人/混杂内容 → 取详情 → **按实际选集 URL 是否为 `.m3u8` 选路**（不再只按线路名是否含 `m3u8`）→ 取 master/variant 及首个分片（Range 0–2047，200/206 且非 HTML 才算通过）。测试输出在 `_src_research/`（不在本仓库）。
+
+### 本轮加入
+
+| id | 名称 | 接口基址 / 线路 | 实测证据 | 备注 / 已知问题 |
+| --- | --- | --- | --- | --- |
+| `kf_ruyi` | 如意资源 | `https://cj.rycjapi.com/api.php/provide/vod/`；`rym3u8` | 5/5 关键词命中相关条目（海贼王 20、庆余年、流浪地球2、哪吒、三体）；海贼王 id=19129（1180 集、380 段）与庆余年之风起沧州 id=28052（74 集）均 master 200、首分片 206、无加密 | 从 `optional/` 移回（12-26 曾直连超时），`optional/README.md` 已更新 |
+| `kf_changzhang` | 厂长资源 | `https://api.changzhang.tv/api.php/provide/vod/`；`changzhangm3u8` | 5/5 关键词命中相关条目（海贼王 20、庆余年 9、流浪地球2 2、哪吒 1、三体 8）；海贼王 id=1384（1180 集、380 段）与庆余年之风起沧州 id=26790（74 集）均 master 200、首分片 206、无加密 | 本轮最干净的独立源 |
+| `kf_360` | 360资源 | `https://360zy.com/api.php/provide/vod/`；`360zy` | 5/5 关键词命中相关条目（海贼王 6、庆余年 3、流浪地球2 2、哪吒 3、三体 7）；线路名仅 `360zy`（无 `m3u8` 字样），规则用 `roadFilter: "360zy"`。可播：海贼王（1180 集、758 段，AES-128 HLS，`vod1.maowushi.com`）、庆余年第二季（36 集、970 段，AES-128 HLS，`vod2.maowushi.com`，key `/20240516/zN7aNzzK/955kb/hls/key.key`）、三体（53 集、47 段，无加密）、流浪地球2（1 集、5223 段，无加密），首分片均 206 | 部分条目 HTTP 504：哪吒之魔童闹海、哪吒幕后纪录片、海贼王(真人版)第二季、三体短篇集；上一轮因线路名被排除，本轮按 URL 选路后可用。接口 Content-Type 为 text/html，正文是合法 JSON |
+| `kf_taopian` | 淘片采集 | `https://taopianapi.com/cjapi/mc/vod/json.html`；`tpm3u8`（另有 `tpiframe`，无需） | 5/5 关键词命中相关条目（海贼王 18、庆余年 2、流浪地球2 2、哪吒 2、三体 7，无成人混杂）；6 个条目 master 200、首分片 206、无加密：哪吒之魔童闹海（1082 段）、哪吒 2025 TC 版（1037 段）、流浪地球2（1297 段）、流浪地球2：再次冒险（764 段）、庆余年第一季（335 段）、海贼王特别篇：空岛之章（785 段），媒体 `sd8/m1.taopianplay1.com:43333` | 旧条目 HTTP 404：海贼王主条目（1176 集）、三体第一季、我的三体第四季、庆余年第二季；需换条目或换源 |
+
+以上均为协议层直连实测（与规则相同的 JSON 接口字段），未在 App 内做长测；上线后再跑 `python scripts/validate.py --online`，如某源持续不可用，按惯例回退并更新记录。
+
+### 本轮排除
+
+- **成人向 / 内容混杂（不收录）**：大X子（`apidanaizi.com`）、乐播（`lbapi9.com`）、鲨鱼（`shayuapi.com`）、155资源（`155api.com`）、玉兔（`apiyutu.com`）、辣椒（`apilj.com`，搜索结果含成人标题）、滴滴（`api.ddapi.cc`）、新极品（`jipinvip1.com`）、精品X（`www.jingpinx.com`，含成人向标题且与番茄/桃花同上游）。
+- **同上游 / 重复**：番茄（`fqzy.me`）与桃花（`thzy1.me`）同为 `aim3u8.vip` 上游，集数与 `vod_time` 一致，不重复加入；红牛资源3（`www.hongniuzy3.com`）与现有 `kf_hongniu` 同 `hnm3u8`/`hn.bfvvs.com`（庆余年第二季同为 id=90305）；虎牙 `huyazy.net`、金鹰2 `jyzyapi.com` 与现有 `kf_huya`/`kf_jinying` 同 `hd.kuktxu.com`；魔都新域名 `www.mdzyapi.com` 与现有 `kf_modu` 同源；DD 多线路聚合站在首路失败，且只是聚合他站线路，不再复测。
+- **接口 / 媒体失效（实测失败）**：光速（`api.guangsuapi.com` 播放列表 `RemoteDisconnected`）、速播（`subocj.com` 同）、豪华（`hhzyapi.com`/`haohuazy.com` 同）、暴风（`bfzyapi.com` 404）、量子（`lziapi.com`/`lzizy8.com` 404）、极速（`jszyapi.com`/`jisuziyuan.com` 连接重置）、电影天堂（`caiji.dyttzyapi.com` 403）、优质（`api.yyzy-tv.vip` 线路 `1080zyk` 403）、巨量（`api.juliang.live` 403 / 分片 404）、jkun（连接重置/500）、素博、新浪、iKun 等；樱花/奥斯卡/无尽/飘零/猫眼/淘片旧接口等返回 403/500/非 JSON；天涯 `tyyszy.com`、闪电 `sdzyapi.com`、索尼等返回「暂不支持搜索」；卧龙/飞速/魔爪返回 Cloudflare 类挑战页；可可/49zy 证书错误；麒麟 `qilinzyz.com` 提示 IP 未授权（需付费）。
+- **星光影库（`xkykmovie.com/api/maccms`）**：搜索、详情 JSON 正常，但绝大多数剧集是 `push://` 网盘（UC/夸克）地址，看番无法直接播放；仅有少量 `极速秒播` 线路，实测 `v.gsuus.com` 连接被重置，不收录。
+- **上一轮未加入的 2 光速、3 速播、6 豪华**：2026-12-28 复测媒体连接仍 `RemoteDisconnected`，继续留在候选，不写入索引。
+
+---
+
+## 第一轮（2026-12-26）候选记录（历史，当前索引状态见各表「状态」）
 
 验证时间：2026-12-26 15:30–15:45（Asia/Hong_Kong）；当前网络直连；方法：`ac=videolist&wd={关键词}&pg=1` 搜索 → 取结果中名称包含关键词的条目 → 选 `vod_play_from` 中 m3u8 线路 → 首集 m3u8（若有 master 取 variant）→ 首个分片（本清单均拿到 HTTP 206 可读字节）。原始输出保存在工作目录 `_p2/candidates_cms_probe.json`、`_p2/candidates_cms_probe2.json`。
 
@@ -19,7 +46,7 @@
 - **金鹰点播** `jinyingzy.com`：与现有 `kf_jinying` 同一 URL，重复，已剔除。
 - **无广 1 线（非凡）** `yonghu.ffzyapi8.com/.../from/ffm3u8/at/json/`：搜索正常，但为非凡资源的镜像/同上游，不单独计入。
 - **艾旦影视** `lovedan.net`：搜索与海贼王流可通，但部分关键词返回成人向标题，内容混杂，不建议默认加入（若用户坚持可单独考虑）。
-- **360 资源**（`360zy.com`/`360zyzz.com`）：搜索有结果，但 `vod_play_from` 仅 `360zy` 非 m3u8 线路，当前看番 `roadFilter: m3u8` 用不了。
+- **360 资源**（`360zy.com`/`360zyzz.com`）：第一轮因 `vod_play_from` 仅 `360zy`（线路名不含 m3u8）而排除；第二轮已确认选集 URL 为标准 `.m3u8`，改用 `roadFilter: "360zy"` 后收录（见上）。
 - 其余本轮失败（HTTP 0/超时/非 JSON/不支持搜索）：天空资源、飞速资源、麻花资源、极速资源、量子资源、卧龙、新浪、豆瓣、索尼、暴雪/暴风、电影天堂、黑木耳、猫眼、茅台、鱼乐、天涯、丫丫、速博、牛牛、1080、优质、快车、闪电、樱花、iKun、最大点播/最大资源（返回无关）、旺旺、飘零、酷点、快播、乐活、淘片、39、八戒、CK（空）等。多为站群域名失效、被拦截或只在代理网络可用，未进入候选。
 - 候选并非永久保证：MacCMS 站群改域名/换线路很常见，上线前应再跑一次 `python scripts/validate.py --online` 与真实播放验证。
 

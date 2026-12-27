@@ -1,0 +1,44 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_360",
+  "name": "360资源",
+  "kind": "video",
+  "enabled": true,
+  "description": "公开 MacCMS 采集接口，线路名为 360zy（roadFilter 按线路名匹配）；多条目首个分片可访问，部分条目返回 HTTP 504，遇到失败请换条目或换源。",
+  "baseUrl": "https://360zy.com/api.php/provide/vod/",
+  "api": {
+    "search": {
+      "request": {
+        "url": "https://360zy.com/api.php/provide/vod/",
+        "query": {
+          "ac": "videolist",
+          "wd": "{keyword}",
+          "pg": "1"
+        }
+      },
+      "list": "$.list[*]",
+      "name": "$.vod_name",
+      "source": "$.vod_id"
+    },
+    "episodes": {
+      "request": {
+        "url": "https://360zy.com/api.php/provide/vod/",
+        "query": {
+          "ac": "videolist",
+          "ids": "{source}",
+          "pg": "1"
+        }
+      },
+      "format": "delimited",
+      "roadNamesPath": "$.list[0].vod_play_from",
+      "roadEpisodesPath": "$.list[0].vod_play_url",
+      "roadFilter": "360zy",
+      "roadSeparator": "$$$",
+      "episodeSeparator": "#",
+      "fieldSeparator": "$"
+    }
+  },
+  "play": {
+    "sniff": false
+  }
+}

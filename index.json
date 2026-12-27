@@ -3,8 +3,8 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.26.12",
-  "updatedAt": "2026-12-26T08:52:00Z",
+  "version": "2026.12.28.13",
+  "updatedAt": "2026-12-27T20:08:39Z",
   "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源含公版/自由许可文本与 Novvera 中继协议的轻小说书源；短片源为红果短剧整合后的完整目录。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
@@ -424,6 +424,38 @@
       "kind": "video",
       "description": "公开 MacCMS 采集接口，自带 ukm3u8 线路；按视频 ID 读取剧集，无需网页解析。源站媒体 CDN 有地区/IP 限制：直连可播，部分地区或代理节点会返回 HTTP 403（The region has been denied），切换直连或可用节点后可恢复。",
       "path": "sources/video/kf_uku.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_ruyi",
+      "name": "如意资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，自带 rym3u8 直链线路；按视频 ID 读取剧集，无需网页解析。",
+      "path": "sources/video/kf_ruyi.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_changzhang",
+      "name": "厂长资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，自带 changzhangm3u8 直链线路；搜索、选集均由 JSON 规则完成。",
+      "path": "sources/video/kf_changzhang.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_360",
+      "name": "360资源",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口，线路名为 360zy（roadFilter 按线路名匹配）；多条目首个分片可访问，部分条目返回 HTTP 504，遇到失败请换条目或换源。",
+      "path": "sources/video/kf_360.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_taopian",
+      "name": "淘片采集",
+      "kind": "video",
+      "description": "公开 MacCMS 采集接口（tpm3u8 直链线路），标准 HLS 无需解密；部分旧条目返回 HTTP 404，遇到失败请换条目或换源。",
+      "path": "sources/video/kf_taopian.json",
       "enabled": true
     }
   ]

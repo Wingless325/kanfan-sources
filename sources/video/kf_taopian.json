@@ -1,0 +1,44 @@
+{
+  "schema": "kanfan.video.v1",
+  "id": "kf_taopian",
+  "name": "淘片采集",
+  "kind": "video",
+  "enabled": true,
+  "description": "公开 MacCMS 采集接口（tpm3u8 直链线路），标准 HLS 无需解密；部分旧条目返回 HTTP 404，遇到失败请换条目或换源。",
+  "baseUrl": "https://taopianapi.com/cjapi/mc/vod/json.html",
+  "api": {
+    "search": {
+      "request": {
+        "url": "https://taopianapi.com/cjapi/mc/vod/json.html",
+        "query": {
+          "ac": "videolist",
+          "wd": "{keyword}",
+          "pg": "1"
+        }
+      },
+      "list": "$.list[*]",
+      "name": "$.vod_name",
+      "source": "$.vod_id"
+    },
+    "episodes": {
+      "request": {
+        "url": "https://taopianapi.com/cjapi/mc/vod/json.html",
+        "query": {
+          "ac": "videolist",
+          "ids": "{source}",
+          "pg": "1"
+        }
+      },
+      "format": "delimited",
+      "roadNamesPath": "$.list[0].vod_play_from",
+      "roadEpisodesPath": "$.list[0].vod_play_url",
+      "roadFilter": "m3u8",
+      "roadSeparator": "$$$",
+      "episodeSeparator": "#",
+      "fieldSeparator": "$"
+    }
+  },
+  "play": {
+    "sniff": false
+  }
+}
