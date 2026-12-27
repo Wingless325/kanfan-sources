@@ -1,5 +1,30 @@
 # 候选源与实测记录
 
+## 第三轮扩展（2026-12-28，已加入 v2026.12.29.1）：小说插图源、漫画、海外短剧与分类官方入口
+
+用户要求补上小说源、短剧源、带插图的轻小说和漫画板块，并把正版小说/漫画入口一并加入、分类展示。本轮仓库从 21 个规则源（15 视频 + 5 小说 + 1 短剧）扩到 **26 个规则源**（15 视频 + 6 小说 + 1 漫画 + 4 短剧），官方入口从 31 个扩到 **42 个**（7 动画 + 22 影视 + 7 小说 + 6 漫画）。
+
+### 本轮新增规则源
+
+| id | 类型 | 地址 / 方式 | 实测证据 | 备注 |
+| --- | --- | --- | --- | --- |
+| `kf_ln_lightnovel` | 小说 | 轻之国度 LightNovel.fun `https://www.lightnovel.fun/`；`kanfan.novel.nuxt.v1`：搜索静态 HTML + 目录读取 Nuxt `__NUXT_DATA__` 的公开 `catalog` + 正文 `.reader-body .reader-text` 保留插图 | 搜索「文学少女」返回 20 条；《文学少女》book/3076 解析 10 章，10 章正文均可读；另测 book/1010（12 章）《序章》正文含 `api.lightnovel.fun` 插图，图片直连可取且在双页阅读器中渲染 | 只取 `locked != true` 且 `accessType == public` 或已解锁的章节；社区公开内容，部分条目可能被删改，目录以页面公开 payload 为准 |
+| `kf_mangapill` | 漫画 | MangaPill `https://mangapill.com/`；`kanfan.manga.v1`：搜索 `a[href^="/manga/"]`、目录 `a[href^="/chapters/"]`、图片 `img.js-page` | 搜索 One Piece 返回 50 条；《One Piece》目录 1219 章；第 1 章解析 57 张图片；首图带 Referer 直连 200 `image/jpeg` | 英文站；章节标题为倒序，规则按 `order: oldest` 翻转。版权归原作者与出版方 |
+| `kf_dramabox` | 短剧 feed | DramaBox，`kanfan.feed.overseas.v1`（`platform: dramabox`） | 此前链路实测：目录 21 部、搜索 20 部、详情 81 集、15 集免登录可播、首字节 206（MP4） | 经应用内置 `overseas_bridge` 适配；接口偶发 403/人机验证，只请求公开免登录内容 |
+| `kf_goodshort` | 短剧 feed | GoodShort，`kanfan.feed.overseas.v1`（`platform: goodshort`） | 此前链路实测：目录 55 部、搜索 18 部、详情 55 集、8 集免登录可播、首字节 206（HLS） | 同上 |
+| `kf_netshort` | 短剧 feed | NetShort，`kanfan.feed.overseas.v1`（`platform: netshort`） | 此前链路实测：目录 24 部、搜索 15 部、详情 34 集、8 集免登录可播、首字节 206（MP4） | 同上 |
+
+### 本轮新增正版官方入口（共 11 个，按类别分区显示）
+
+- **小说（5）**：微信读书 `weread.qq.com/web/search/global?keyword=`、七猫免费小说 `qimao.com/search?keyword=`、晋江文学城 `jjwxc.net/search.php?kw=&t=1`、纵横中文网 `zongheng.com` 站内搜索、刺猬猫 `ciweimao.com`（首页直达，站内搜索地址未公开可用）。
+- **漫画（6）**：哔哩哔哩漫画 `manga.bilibili.com/search?keyword=`、腾讯动漫 `ac.qq.com/Comic/searchList/search/{keyword}`、快看漫画 `kuaikanmanhua.com/search?keyword=`、MANGA Plus `mangaplus.shueisha.co.jp/search?keyword=`、VIZ Media `viz.com/search?query=`、WEBTOON `webtoons.com/zh-hans/search?keyword=`。
+- 探测时不可用或未收录：漫客栈/看漫画（manhuatai.com）首页与搜索 404、看漫（kanman.com）502；未加入列表。官方入口只做跳转，不抓取正版平台内容。
+
+### 本轮未收录的候选
+
+- MangaDex API 返回 Cloudflare 浏览器验证页（200 text/html，需 JS/Cookie）；Copymanga、DMZJ 等 TLS 握手失败/超时；Bato 已关站；MangaPlus 官方接口需 OAuth 或版权区域限制。包子漫画 / 漫画柜虽可访问，但目录与图片需逆向混淆 JS，解析稳定性与反爬风险高，本轮暂未收录。
+- DramaWave / ReelShort 触发风控或需要浏览器验证，未收录；`wwzy.tv` 短剧接口返回的是影视资源 HTML 而非 JSON，未收录。
+
 ## 第二轮扩展（2026-12-28 03:55–04:10，已加入 v2026.12.28.13）
 
 用户反馈源不够，要求再找可用源并整合。方法：从上一轮候选失败清单、`maccms-source-checker` 数据（18 个 `status=ok` 的采集站，含 `vod_time` 与线路名）以及 AppleCMS 源清单重新取候选（共约 60 个，覆盖 360、淘片这类因「线路名不含 m3u8」被上一轮淘汰的站），逐一实测：`ac=videolist&wd={关键词}&pg=1` 搜索 5 个关键词（海贼王、庆余年、流浪地球2、哪吒之魔童闹海、三体）→ 检查结果是否为相关主流影视、是否含成人/混杂内容 → 取详情 → **按实际选集 URL 是否为 `.m3u8` 选路**（不再只按线路名是否含 `m3u8`）→ 取 master/variant 及首个分片（Range 0–2047，200/206 且非 HTML 才算通过）。测试输出在 `_src_research/`（不在本仓库）。

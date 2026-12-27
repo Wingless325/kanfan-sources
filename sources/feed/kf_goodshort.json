@@ -1,0 +1,16 @@
+{
+  "schema": "kanfan.feed.overseas.v1",
+  "id": "kf_goodshort",
+  "name": "GoodShort",
+  "kind": "feed",
+  "enabled": true,
+  "description": "GoodShort 官方短剧目录与公开只读接口：搜索、推荐、详情与当前可播放剧集，经本地 overseas_bridge 适配后在应用内直接播放。只请求无需登录即可访问的公开内容，不绕过登录或付费限制；源站可能按地区或频率风控，遇到 403/验证可稍后重试或切换网络。短剧版权归 GoodShort 与版权方所有。",
+  "baseUrl": "https://www.goodshort.com/",
+  "feed": {
+    "url": "https://www.goodshort.com/"
+  },
+  "overseas": {
+    "platform": "goodshort",
+    "language": "en"
+  }
+}

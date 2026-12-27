@@ -1,0 +1,32 @@
+{
+  "schema": "kanfan.manga.v1",
+  "id": "kf_mangapill",
+  "name": "MangaPill",
+  "kind": "manga",
+  "enabled": true,
+  "description": "MangaPill 公开网页漫画源：搜索、作品目录、章节图片按 HTML 规则解析，图片由 MangaPill 的图片 CDN 直接提供；仅用于个人阅读可公开访问的页面。漫画版权归原作者与出版方，请遵守站点条款；站点结构或可用性变化时源可能需要更新。",
+  "baseUrl": "https://mangapill.com/",
+  "search": {
+    "url": "https://mangapill.com/search?q={keyword}",
+    "list": "a[href^=\"/manga/\"]",
+    "title": "img@alt",
+    "href": "@href",
+    "cover": "img@data-src",
+    "status": ""
+  },
+  "detail": {
+    "title": "h1.font-bold",
+    "cover": "",
+    "coverImg": "img[data-src]",
+    "intro": "",
+    "author": "",
+    "status": "",
+    "chapters": "a[href^=\"/chapters/\"]",
+    "chapterTitle": "",
+    "chapterHref": "",
+    "order": "oldest"
+  },
+  "chapter": {
+    "images": "img.js-page"
+  }
+}

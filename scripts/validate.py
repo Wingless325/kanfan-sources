@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KINDS = {"novel", "video", "feed"}
+KINDS = {"novel", "video", "feed", "manga"}
 ID_RE = re.compile(r"^[a-z0-9_]+$")
 HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 errors: list[str] = []
@@ -150,6 +150,20 @@ def check_source(rel: str, entry: dict, index: dict) -> None:
                 fail(f"{rel}: video detail.episodes 不能为空")
             if not (play.get("selector") or play.get("regex")):
                 fail(f"{rel}: video play 需要 selector 或 regex")
+    elif kind == "manga":
+        if src.get("schema") != "kanfan.manga.v1":
+            fail(f"{rel}: 漫画源 schema 必须是 kanfan.manga.v1")
+        search, detail, chapter = src.get("search") or {}, src.get("detail") or {}, src.get("chapter") or {}
+        if not all(isinstance(search.get(k), str) and search.get(k) for k in ("url", "list", "title")):
+            fail(f"{rel}: manga search 需要 url/list/title")
+        if "{keyword}" not in (search.get("url") or ""):
+            fail(f"{rel}: manga search.url 必须含 {{keyword}}")
+        if not isinstance(detail.get("title"), str) or not detail.get("title"):
+            fail(f"{rel}: manga detail.title 不能为空")
+        if not isinstance(detail.get("chapters"), str) or not detail.get("chapters"):
+            fail(f"{rel}: manga detail.chapters 不能为空")
+        if not isinstance(chapter.get("images"), str) or not chapter.get("images"):
+            fail(f"{rel}: manga chapter.images 不能为空")
     elif kind == "feed":
         if src.get("schema") == "kanfan.feed.hongguo.v1":
             feed = src.get("feed") or {}
@@ -226,8 +240,8 @@ def main() -> int:
         if oid in seen_official:
             fail(f"{where}: id 重复")
         seen_official.add(oid)
-        if item.get("category") not in ("anime", "screen", "novel"):
-            fail(f"{where}: category 只能是 anime、screen（影视）或 novel")
+        if item.get("category") not in ("anime", "screen", "novel", "manga"):
+            fail(f"{where}: category 只能是 anime、screen（影视）、novel 或 manga")
         if not isinstance(item.get("color"), str) or not HEX_RE.match(item["color"]):
             fail(f"{where}: color 非法")
         https_url(item.get("homepage"), f"{where}.homepage")
@@ -250,7 +264,7 @@ def main() -> int:
             fail(f"{where}: id 重复")
         seen_sources.add(sid)
         rel = entry.get("path", "")
-        if not isinstance(rel, str) or not re.match(r"^sources/(novel|video|feed)/[a-z0-9_]+\.json$", rel):
+        if not isinstance(rel, str) or not re.match(r"^sources/(novel|video|feed|manga)/[a-z0-9_]+\.json$", rel):
             fail(f"{where}: path 非法")
             continue
         if not (ROOT / rel).is_file():

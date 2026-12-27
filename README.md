@@ -4,7 +4,7 @@
 
 仓库地址：<https://github.com/Wingless325/kanfan-sources>
 
-当前索引版本：**2026.12.28.13**。收录：**21 个规则源**（15 视频 + 5 小说 + 1 红果短剧）以及 **31 个正版平台入口**（7 动画 / 22 影视 / 2 小说）。
+当前索引版本：**2026.12.29.1**。收录：**26 个规则源**（15 视频 + 6 小说 + 1 漫画 + 4 短剧）以及 **42 个正版平台入口**（7 动画 / 22 影视 / 7 小说 / 6 漫画）。
 
 ## 一键接入
 
@@ -14,7 +14,7 @@
 2. `https://cdn.jsdelivr.net/gh/Wingless325/kanfan-sources@main/...`（国内网络通常更稳）
 3. GitHub Contents API（`https://api.github.com/repos/.../contents/...`，Base64 解码）
 
-选择器按「全部 / 视频源 / 小说源 / 短片源」分类展示，只下载你勾选的规则 JSON；未勾选的本地源不会被改动。旧版示例短片、演示源、已下架的 `kf_*` 源会在同步时自动清理；旧版 AnimeFlow 兼容源包（`af_*`）不再提供。**新增候选源不会自动加入**，需要你确认后再写入索引。
+选择器按「全部 / 视频源 / 小说源 / 漫画源 / 短片源」分类展示，只下载你勾选的规则 JSON；未勾选的本地源不会被改动。旧版示例短片、演示源、已下架的 `kf_*` 源会在同步时自动清理；旧版 AnimeFlow 兼容源包（`af_*`）不再提供。**新增候选源不会自动加入**，需要你确认后再写入索引。
 
 ## 目录
 
@@ -22,10 +22,14 @@
 index.json                    # 总索引：官方入口 + 活动规则源 + 版本号
 sources/
   video/kf_*.json             # 15 个活动视频规则源
-  novel/kf_ln_*.json          # 3 个轻小说接口源（Novvera 中继协议，kanfan.novel.v1）
+  novel/kf_ln_*.json          # 4 个轻小说源：3 个 Novvera 中继（kanfan.novel.v1）+ 轻之国度网页 Nuxt 源（kanfan.novel.nuxt.v1）
   novel/gutenberg.json        # Project Gutenberg（公版/授权作品）
   novel/standardebooks.json   # Standard Ebooks（精校公版英文书）
+  manga/kf_mangapill.json     # MangaPill：搜索/目录/章节图片（kanfan.manga.v1）
   feed/kf_hongguo.json        # 红果短剧：推荐/真人/漫剧/AI/榜单/搜索整合为一个源
+  feed/kf_dramabox.json       # DramaBox 海外短剧（overseas_bridge）
+  feed/kf_goodshort.json      # GoodShort 海外短剧（overseas_bridge）
+  feed/kf_netshort.json       # NetShort 海外短剧（overseas_bridge）
 optional/                     # 暂不进入索引的可选配置（网络可达时可手动导入）
 feeds/compose_reels.json      # 历史示例数据（仅保留署名，不再作为源暴露）
 schema/                       # JSON Schema
@@ -33,15 +37,16 @@ scripts/validate.py           # 本地/CI 校验脚本
 CANDIDATES.md                 # 候选源的实测与加入/回退记录
 ```
 
-### 正版平台入口（31 个，只跳转官方站内搜索或官网首页）
+### 正版平台入口（42 个，只跳转官方站内搜索或官网首页）
 
 - **动画（7）**：哔哩哔哩、AcFun、木棉花 Muse TW、Ani-One、巴哈姆特動畫瘋、Crunchyroll、Bilibili TV。
 - **影视（22，含剧集 / 电影 / 综艺）**：爱奇艺、腾讯视频、优酷、芒果TV、Netflix、Disney+、Max（HBO Max）、Prime Video、Apple TV+、Hulu、Paramount+、Peacock、iQIYI 国际版、WeTV、Viu、ABEMA、U-NEXT、YouTube、央视频、咪咕视频、搜狐视频、乐视视频。
-- **小说（2）**：起点读书、番茄小说。
+- **小说（7）**：起点读书、番茄小说、微信读书、七猫免费小说、晋江文学城、纵横中文网、刺猬猫（站内搜索请打开官网首页）。
+- **漫画（6）**：哔哩哔哩漫画、腾讯动漫、快看漫画、MANGA Plus、VIZ Media、WEBTOON。
 
 这些条目仅保存官网地址和搜索 URL 模板，看番在系统浏览器里打开对应站内搜索，不抓取付费/登录内容。部分海外站对未登录地区/网络会 404 或跳登录页，需对应网络与账号；模板与备注以 `index.json` 的 `official` 为准。
 
-## 活动源清单（21 个）
+## 活动源清单（26 个）
 
 ### 视频接口源（12 个，JSON API → m3u8 直链）
 
@@ -70,7 +75,7 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 | `kf_fantuan` | Fantuan 饭团动漫 | 网页 XPath，静态 | 搜索、选集正常；部分旧线路 403，部分流需 Referer |
 | `kf_girigiri` | girigiri爱动漫 | JSON 搜索 + 明细，静态 | `Vod/get_list` / `Vod/get_detail`；mp4 直链，实测可访问 |
 
-### 小说源（5 个）
+### 小说源（6 个）
 
 | id | 名称 | 来源 / 许可 | 实测 |
 | --- | --- | --- | --- |
@@ -79,16 +84,26 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 | `kf_ln_wenku8` | 轻小说文库 Wenku8 | Novvera（GPL-3.0）公开中继协议 `https://novrelay.gal.icu/api`，仅协议兼容 | 搜索/目录/正文通过（《文学少女》213 章） |
 | `kf_ln_linovelib` | 哔哩轻小说 Linovelib | 同上，Novvera 中继的 linovelib 书源 | 搜索/目录/正文通过（228 章，首章「插图」为图片短章） |
 | `kf_ln_huanmeng` | 幻梦轻小说 Huanmeng | 同上，Novvera 中继的 huanmeng 书源 | 搜索/目录/正文通过（227 章） |
+| `kf_ln_lightnovel` | 轻之国度 LightNovel.fun | 社区公开网页书源（Nuxt 公开数据，`kanfan.novel.nuxt.v1`），仅取标记为公开/已解锁的章节 | 搜索「文学少女」返回 20 条；《文学少女》目录 10 个公开章节、10 章正文均可读；另抽测一本带插图作品（12 章，首屏只渲染当前卷，完整目录从 `__NUXT_DATA__` 读取），正文含 `api.lightnovel.fun` 插图且图片可直连，可在双页阅读器中直接显示 |
 
 未收录现代中文网文（如《三体》《雪中悍刀行》等仍需付费/授权的内容）。公版书以单书版权为准；轻小说中继为第三方服务，可用性受网络影响。
 
-### 短片源（1 个）
+### 漫画源（1 个）
+
+| id | 名称 | 说明 |
+| --- | --- | --- |
+| `kf_mangapill` | MangaPill | 公开网页漫画源（`kanfan.manga.v1`），英文站；搜索结果、作品目录、章节页图片均为静态 HTML：搜索 `a[href^="/manga/"]`，目录 `a[href^="/chapters/"]`，章节图片 `img.js-page`。实测《One Piece》目录 1219 话，章节页 57 张图片，CDN 直连 200 image/jpeg。漫画版权归原作者与出版方，请在有权阅读的地区/条件下使用。 |
+
+### 短片源（4 个）
 
 | id | 名称 | 说明 |
 | --- | --- | --- |
 | `kf_hongguo` | 红果短剧 | 官方目录整合源：真人剧、漫剧、AI剧、新剧榜、系列剧、搜索同一页。通过开源 library openhongguo 0.4.2（Apache-2.0）读取公开匿名接口与播放地址；只播当前权限可见内容，登录为可选、不绕过付费。原「推荐/真人/漫剧/AI」4 个重复源已合并删除。 |
+| `kf_dramabox` | DramaBox | 海外短剧（`kanfan.feed.overseas.v1`，`platform: dramabox`）：通过应用内置 `overseas_bridge` 适配器读取官方公开目录与播放地址。此前链路实测：目录 21 部、搜索 20 部、详情 81 集、15 集免登录可播、首字节 206（MP4）。 |
+| `kf_goodshort` | GoodShort | 海外短剧（`platform: goodshort`）：通过内置 `overseas_bridge` 读取公开目录与播放地址。此前链路实测：目录 55 部、搜索 18 部、详情 55 集、8 集免登录可播、首字节 206（HLS）。 |
+| `kf_netshort` | NetShort | 海外短剧（`platform: netshort`）：通过内置 `overseas_bridge` 读取公开目录与播放地址。此前链路实测：目录 24 部、搜索 15 部、详情 34 集、8 集免登录可播、首字节 206（MP4）。 |
 
-未收录的短片源：DramaBox / GoodShort / NetShort 曾探针验证可用，但会话风控频繁返回 403/验证，当前版本不默认列出；ReelShort / DramaWave 当前协议触发风控/需要浏览器验证；Mixkit 条款限制竞争性产品/批量抓取；`F:\短视频` 中来源不明的预编译二进制不采用。抖音仅保留正版入口。
+说明：DramaBox / GoodShort / NetShort 的接口在部分网络或高频访问时会返回 403 或人机验证，遇到失败可稍后重试或切换网络；只请求当前无需登录即可访问的公开剧集，不绕过登录或付费限制。ReelShort / DramaWave 当前协议触发风控或需要浏览器验证，未收录；Mixkit 条款限制竞争性产品/批量抓取；`F:\短视频` 中来源不明的预编译二进制不采用。抖音仅保留正版入口。
 
 ## 实测结果（2026-12-28 03:55–04:10，第二轮扩展，当前网络直连）
 
@@ -135,12 +150,15 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 
 ## 规则源格式
 
-`kind` 只能是 `novel`、`video`、`feed` 之一；顶层就是一份可独立导入看番的 JSON。
+`kind` 只能是 `novel`、`video`、`feed`、`manga` 之一；顶层就是一份可独立导入看番的 JSON。
 
 - **novel**：`baseUrl` + `search{url,list,title,href,cover,author,intro}` + `detail{toc,chapterTitle,chapterHref}` + `chapter{content}`
 - **novel（`kanfan.novel.v1`，轻小说接口源）**：`baseUrl` + `api{baseUrl,source,searchType}`；看番请求公开中继的 `action=search/detail/catalog/chapter`，正文为纯文本
+- **novel（`kanfan.novel.nuxt.v1`，网页 Nuxt 源）**：与普通 novel 相同的 `search`/`detail`/`chapter` 选择器，完整目录从页面 `script#__NUXT_DATA__` 的公开 `catalog` 读取；正文保留 `img` 为插图行，由书本式阅读器加载
+- **manga（`kanfan.manga.v1`）**：`baseUrl` + `search{url,list,title,href,cover}` + `detail{title,chapters,chapterTitle,chapterHref,order}` + `chapter{images}`；`search.url` 必须含 `{keyword}`，目录/图片选择器均为 CSS
 - **video（`kanfan.video.v1`）**：`schema` + `baseUrl` +（网页 `search`/`episodes` 或 `api.search`/`api.episodes`）+ 可选 `play{sniff,headers,referer}`；`api.search` 含 `request{url,method,query,headers,body}`、`list`、`name`、`source`；`api.episodes` 为 `delimited`（`roadNamesPath`,`roadEpisodesPath`,`roadSeparator`,`episodeSeparator`,`fieldSeparator`,`roadFilter`）或 `nested`
 - **feed（`kanfan.feed.hongguo.v1`）**：`baseUrl` 固定 `https://hongguoduanju.com/`，`feed{url,format:"hongguo"}` + 可选 `singlePage`、`pageSize`；由看番 `HongguoEngine` 解析官方目录并支持预解析
+- **feed（`kanfan.feed.overseas.v1`）**：`baseUrl` + `feed{url}` + `overseas{platform:"dramabox"|"goodshort"|"netshort",language:"en"}`；由看番内置 `overseas_bridge` 适配公开目录与播放地址
 - 网页选择器支持 XPath（视频源）或 CSS / CSS@attr（小说、旧版视频）；`{keyword}`、`{page}` 为占位符
 
 ## 投稿与审核

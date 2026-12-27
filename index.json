@@ -3,9 +3,9 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.28.13",
-  "updatedAt": "2026-12-27T20:08:39Z",
-  "description": "看番（KanFan）源索引：正版平台入口（动画 / 影视剧集·电影 / 小说）+ 自研声明式规则源。视频源支持网页 XPath、JSON 接口与直链；小说源含公版/自由许可文本与 Novvera 中继协议的轻小说书源；短片源为红果短剧整合后的完整目录。",
+  "version": "2026.12.29.1",
+  "updatedAt": "2026-12-27T20:31:57Z",
+  "description": "看番（KanFan）源索引：正版平台入口按动画 / 影视剧集·电影 / 小说 / 漫画分类，收录自研声明式规则源：视频源（网页 XPath、JSON 接口与直链）、小说源（公版/自由许可文本、Novvera 中继轻小说与轻之国度插图网页源）、漫画源（MangaPill）与短剧源（红果短剧、DramaBox、GoodShort、NetShort）。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
   "official": [
@@ -287,6 +287,105 @@
       "homepage": "https://www.le.com/",
       "searchUrl": "https://so.le.com/s?wd={keyword}",
       "note": "乐视视频官方 · 电视剧、电影与动漫"
+    },
+    {
+      "id": "weread",
+      "name": "微信读书",
+      "category": "novel",
+      "color": "#1F7AFF",
+      "homepage": "https://weread.qq.com/",
+      "searchUrl": "https://weread.qq.com/web/search/global?keyword={keyword}",
+      "note": "微信读书官方 · 出版书、网络文学与个人书架"
+    },
+    {
+      "id": "qimao",
+      "name": "七猫免费小说",
+      "category": "novel",
+      "color": "#FF7A00",
+      "homepage": "https://www.qimao.com/",
+      "searchUrl": "https://www.qimao.com/search?keyword={keyword}",
+      "note": "七猫免费小说官方 · 免费网络小说与出版物"
+    },
+    {
+      "id": "jjwxc",
+      "name": "晋江文学城",
+      "category": "novel",
+      "color": "#D93A49",
+      "homepage": "https://www.jjwxc.net/",
+      "searchUrl": "https://www.jjwxc.net/search.php?kw={keyword}&t=1",
+      "note": "晋江文学城官方 · 原创网络文学"
+    },
+    {
+      "id": "zongheng",
+      "name": "纵横中文网",
+      "category": "novel",
+      "color": "#F08A24",
+      "homepage": "https://www.zongheng.com/",
+      "searchUrl": "https://search.zongheng.com/s?keyword={keyword}",
+      "note": "纵横中文网官方 · 网络文学与出版物"
+    },
+    {
+      "id": "ciweimao",
+      "name": "刺猬猫",
+      "category": "novel",
+      "color": "#FF5C7A",
+      "homepage": "https://www.ciweimao.com/",
+      "searchUrl": "https://www.ciweimao.com/",
+      "note": "刺猬猫官方 · 二次元与轻小说原创（站内搜索请打开官网首页）"
+    },
+    {
+      "id": "bilibili_comic",
+      "name": "哔哩哔哩漫画",
+      "category": "manga",
+      "color": "#FB7299",
+      "homepage": "https://manga.bilibili.com/",
+      "searchUrl": "https://manga.bilibili.com/search?from=homepage&keyword={keyword}",
+      "note": "哔哩哔哩漫画官方 · 正版日漫与国漫"
+    },
+    {
+      "id": "tencent_comic",
+      "name": "腾讯动漫",
+      "category": "manga",
+      "color": "#FF7A00",
+      "homepage": "https://ac.qq.com/",
+      "searchUrl": "https://ac.qq.com/Comic/searchList/search/{keyword}",
+      "note": "腾讯动漫官方 · 正版国漫与热门漫画"
+    },
+    {
+      "id": "kuaikan",
+      "name": "快看漫画",
+      "category": "manga",
+      "color": "#00BFA5",
+      "homepage": "https://www.kuaikanmanhua.com/",
+      "searchUrl": "https://www.kuaikanmanhua.com/search?keyword={keyword}",
+      "note": "快看漫画官方 · 原创条漫与国漫"
+    },
+    {
+      "id": "mangaplus",
+      "name": "MANGA Plus",
+      "category": "manga",
+      "color": "#E53935",
+      "homepage": "https://mangaplus.shueisha.co.jp/",
+      "searchUrl": "https://mangaplus.shueisha.co.jp/search?keyword={keyword}",
+      "note": "集英社 MANGA Plus 官方 · 少年 JUMP 等正版日漫"
+    },
+    {
+      "id": "viz",
+      "name": "VIZ Media",
+      "category": "manga",
+      "color": "#D32F2F",
+      "homepage": "https://www.viz.com/",
+      "searchUrl": "https://www.viz.com/search?query={keyword}",
+      "note": "VIZ Media 官方 · 正版英文漫画与轻小说"
+    },
+    {
+      "id": "webtoon",
+      "name": "WEBTOON",
+      "category": "manga",
+      "color": "#00C853",
+      "homepage": "https://www.webtoons.com/zh-hans/",
+      "searchUrl": "https://www.webtoons.com/zh-hans/search?keyword={keyword}",
+      "note": "WEBTOON 官方 · 正版条漫（中文站）"
     }
   ],
   "sources": [
@@ -456,6 +555,46 @@
       "kind": "video",
       "description": "公开 MacCMS 采集接口（tpm3u8 直链线路），标准 HLS 无需解密；部分旧条目返回 HTTP 404，遇到失败请换条目或换源。",
       "path": "sources/video/kf_taopian.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_ln_lightnovel",
+      "name": "轻之国度 LightNovel.fun",
+      "kind": "novel",
+      "description": "公开网页书源（Nuxt 数据）：搜索、目录、正文与插图直接解析；仅公开/已解锁章节；社区翻译与原创内容。",
+      "path": "sources/novel/kf_ln_lightnovel.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_mangapill",
+      "name": "MangaPill",
+      "kind": "manga",
+      "description": "公开网页漫画源：搜索、章节列表与高清页面图片；HTML 规则解析，图片由源站 CDN 提供。",
+      "path": "sources/manga/kf_mangapill.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_dramabox",
+      "name": "DramaBox",
+      "kind": "feed",
+      "description": "DramaBox 官方目录与公开短剧接口（overseas_bridge）；搜索/榜单/详情/免登录可播剧集；遇 403/验证可稍后重试或切换网络。",
+      "path": "sources/feed/kf_dramabox.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_goodshort",
+      "name": "GoodShort",
+      "kind": "feed",
+      "description": "GoodShort 官方目录与公开短剧接口（overseas_bridge）；搜索/推荐/详情/免登录可播剧集；遇 403/验证可稍后重试或切换网络。",
+      "path": "sources/feed/kf_goodshort.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_netshort",
+      "name": "NetShort",
+      "kind": "feed",
+      "description": "NetShort 官方目录与公开短剧接口（overseas_bridge）；搜索/推荐/详情/免登录可播剧集；遇 403/验证可稍后重试或切换网络。",
+      "path": "sources/feed/kf_netshort.json",
       "enabled": true
     }
   ]

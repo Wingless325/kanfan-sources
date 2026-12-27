@@ -1,0 +1,30 @@
+{
+  "schema": "kanfan.novel.nuxt.v1",
+  "id": "kf_ln_lightnovel",
+  "name": "轻之国度 LightNovel.fun",
+  "kind": "novel",
+  "enabled": true,
+  "description": "轻之国度（LightNovel.fun）公开网页书源：搜索、目录、正文与插图直接解析，无需账号；完整目录从 Nuxt 公开页面数据读取。只收录页面标记为公开/已解锁的章节，登录或付费受限章节不采集。站点内容为社区翻译与原创，版权归原作者与译者，请遵守站点条款；站点结构或可用性变化时源可能需要更新。",
+  "baseUrl": "https://www.lightnovel.fun/",
+  "search": {
+    "url": "https://www.lightnovel.fun/search?keyword={keyword}",
+    "list": "article.search-book-row",
+    "title": "h2",
+    "href": "a.search-book-link@href",
+    "author": ".search-book-meta span",
+    "intro": ".search-book-desc",
+    "cover": ""
+  },
+  "detail": {
+    "title": ".detail-info h1",
+    "author": ".detail-info-line strong",
+    "intro": ".detail-info p",
+    "toc": ".chapter-box .chapter-grid a.chapter",
+    "chapterTitle": "",
+    "chapterHref": ""
+  },
+  "chapter": {
+    "title": "",
+    "content": ".reader-body .reader-text"
+  }
+}
