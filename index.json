@@ -3,9 +3,9 @@
   "name": "看番源仓库",
   "repo": "Wingless325/kanfan-sources",
   "branch": "main",
-  "version": "2026.12.29.1",
-  "updatedAt": "2026-12-27T20:31:57Z",
-  "description": "看番（KanFan）源索引：正版平台入口按动画 / 影视剧集·电影 / 小说 / 漫画分类，收录自研声明式规则源：视频源（网页 XPath、JSON 接口与直链）、小说源（公版/自由许可文本、Novvera 中继轻小说与轻之国度插图网页源）、漫画源（MangaPill）与短剧源（红果短剧、DramaBox、GoodShort、NetShort）。",
+  "version": "2026.12.29.2",
+  "updatedAt": "2026-12-27T21:08:00Z",
+  "description": "看番（KanFan）源索引：正版平台入口按动画 / 影视剧集·电影 / 小说 / 漫画分类，收录自研声明式规则源：视频源（网页 XPath、JSON 接口与直链）、小说源（公版/自由许可文本、Novvera 中继轻小说与轻之国度插图网页源）、漫画源（中文包子漫画与英文 MangaPill）与短剧源（红果短剧、DramaBox、GoodShort、NetShort）。",
   "homepage": "https://github.com/Wingless325/kanfan-sources",
   "license": "MIT",
   "official": [
@@ -571,6 +571,14 @@
       "kind": "manga",
       "description": "公开网页漫画源：搜索、章节列表与高清页面图片；HTML 规则解析，图片由源站 CDN 提供。",
       "path": "sources/manga/kf_mangapill.json",
+      "enabled": true
+    },
+    {
+      "id": "kf_baozimh",
+      "name": "包子漫画",
+      "kind": "manga",
+      "description": "中文第三方漫画源（twmanga.com，繁体中文界面）：支持简体/繁体中文搜索、完整章节目录与章节图片直连；纯静态 HTML 规则解析，仅用于阅读可公开访问的页面，版权归原作者与出版方。",
+      "path": "sources/manga/kf_baozimh.json",
       "enabled": true
     },
     {

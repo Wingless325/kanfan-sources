@@ -1,5 +1,20 @@
 # 候选源与实测记录
 
+## 第四轮扩展（2026-12-28，已加入 v2026.12.29.2）：中文第三方漫画源
+
+用户反馈漫画板块只有英文 MangaPill、中文搜索困难。本轮新增包子漫画（`kf_baozimh`，中文站），规则源 26 → **27 个**（15 视频 + 6 小说 + 2 漫画 + 4 短剧）。
+
+| id | 类型 | 地址 / 方式 | 实测证据 | 备注 |
+| --- | --- | --- | --- | --- |
+| `kf_baozimh` | 漫画 | 包子漫画备用入口 `https://www.twmanga.com/`（繁体中文界面）；`kanfan.manga.v1`：搜索 `div.comics-card`、详情 `.comics-detail__title`、目录 `#chapter-items a.comics-chapters__item, #chapters_other_list a.comics-chapters__item`、图片 `amp-img.comic-contain__item` | `curl` 搜索接口 HTTP 200：简体「进击的巨人」8 条（含《進擊的巨人》）、「鬼灭之刃」10 条、「间谍过家家」3 条、「斗罗大陆」9 条、「名侦探柯南」26 条。`flutter test` 联调：搜索「进击的巨人」→ 详情《進擊的巨人》作者 諌山創、状态 連載中、186 话、封面可解析；首章「C81同人彩圖」12 页、末章「第34卷」50 页；首图 `s1.bzcdn.net` 直连 200 `image/webp`（无需 Referer）。 | 页面目录静态包含 `#chapter-items` 24 条 + 隐藏 `#chapters_other_list` 1180 条，无需浏览器 JS；章节链接 `/user/page_direct?...` 302 到 `www.twbzmg.com` 章节页，图片在 `amp-img.comic-contain__item` 的 `src`/`data-src`。应用内置同一规则兜底，老用户未同步源也可直接用，同步后以远端规则为准。图片 CDN 直连、站点无需登录；仅解析公开页面，版权归原作者与出版方。 |
+
+探测记录（2026-12-28）：
+
+- `cn.baozimh.com` / `www.baozimh.com` 返回 HTTP 403，`app.baozimh.com` 仅 Nginx 默认页；`baozimh.org` 虽可访问，但章节图依赖前端脚本且广告较重。包子备用入口 `twmanga.com` 为服务端渲染静态页面（AMP 图片标签），不需要执行 JS，已优先收录。
+- `mangacopy.com` 副本漫画 API v3 搜索可用（需带 `version`/`platform` 请求头与站点 Referer），但站点混有 18 禁同人内容，未收录。
+- `colamanga.com` 返回 HTTP 521；漫画柜 `manhuagui.com` 章节图片需解包混淆 JS 并计算签名，维护成本高，本轮未收录。
+- MangaDex 等仍被 Cloudflare/地区限制拦截；MangaPill 继续保留作为英文源。
+
 ## 第三轮扩展（2026-12-28，已加入 v2026.12.29.1）：小说插图源、漫画、海外短剧与分类官方入口
 
 用户要求补上小说源、短剧源、带插图的轻小说和漫画板块，并把正版小说/漫画入口一并加入、分类展示。本轮仓库从 21 个规则源（15 视频 + 5 小说 + 1 短剧）扩到 **26 个规则源**（15 视频 + 6 小说 + 1 漫画 + 4 短剧），官方入口从 31 个扩到 **42 个**（7 动画 + 22 影视 + 7 小说 + 6 漫画）。
@@ -22,7 +37,7 @@
 
 ### 本轮未收录的候选
 
-- MangaDex API 返回 Cloudflare 浏览器验证页（200 text/html，需 JS/Cookie）；Copymanga、DMZJ 等 TLS 握手失败/超时；Bato 已关站；MangaPlus 官方接口需 OAuth 或版权区域限制。包子漫画 / 漫画柜虽可访问，但目录与图片需逆向混淆 JS，解析稳定性与反爬风险高，本轮暂未收录。
+- MangaDex API 返回 Cloudflare 浏览器验证页（200 text/html，需 JS/Cookie）；Copymanga、DMZJ 等 TLS 握手失败/超时；Bato 已关站；MangaPlus 官方接口需 OAuth 或版权区域限制。当时探测的 `baozimh.org` 主站与漫画柜需逆向混淆 JS，暂未收录；后续发现包子备用入口 `twmanga.com` 为静态 AMP 页面，已在第四轮收录为 `kf_baozimh`。
 - DramaWave / ReelShort 触发风控或需要浏览器验证，未收录；`wwzy.tv` 短剧接口返回的是影视资源 HTML 而非 JSON，未收录。
 
 ## 第二轮扩展（2026-12-28 03:55–04:10，已加入 v2026.12.28.13）

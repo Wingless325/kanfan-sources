@@ -1,0 +1,32 @@
+{
+  "schema": "kanfan.manga.v1",
+  "id": "kf_baozimh",
+  "name": "包子漫画",
+  "kind": "manga",
+  "enabled": true,
+  "description": "包子漫画公开网页源（繁体中文站点，支持简体/繁体中文关键词搜索）：搜索、完整章节目录与章节图片均按静态 HTML 规则解析，图片由站点 CDN 直接提供。仅用于个人阅读可公开访问的页面；漫画版权归原作者与出版方，请遵守站点条款并支持正版。备用入口或站点结构变化时源可能需要更新。",
+  "baseUrl": "https://www.twmanga.com/",
+  "search": {
+    "url": "https://www.twmanga.com/search?q={keyword}",
+    "list": "div.comics-card",
+    "title": ".comics-card__title h3",
+    "href": "a@href",
+    "cover": "amp-img@src",
+    "status": "small.tags"
+  },
+  "detail": {
+    "title": ".comics-detail__title",
+    "cover": "meta[property=\"og:image\"]@content",
+    "coverImg": "",
+    "intro": ".comics-detail__desc",
+    "author": ".comics-detail__author",
+    "status": ".tag-list span.tag",
+    "chapters": "#chapter-items a.comics-chapters__item, #chapters_other_list a.comics-chapters__item",
+    "chapterTitle": "span",
+    "chapterHref": "",
+    "order": ""
+  },
+  "chapter": {
+    "images": "amp-img.comic-contain__item"
+  }
+}
