@@ -1,5 +1,29 @@
 # 候选源与实测记录
 
+## 第六轮：全量健康复检与源整理（2026-12-31，v2026.12.31.2）
+
+用户要求“更新和检查一下 GitHub 上的源，然后整合、分类一下”。本轮不盲目扩充数量，先对活动索引的 29 个 `enabled` 源做实测，并修复/归位失效项。
+
+### 复检结果
+
+- 远端一致性：GitHub Raw、jsDelivr、GitHub Contents API 均返回 v2026.12.31.1 索引（29 源 / 42 正版入口），本地 29 个活动 JSON 与远端逐一一致。
+- 视频源：15 个中 14 个搜索/页面通过（魔都、红牛、金鹰、虎牙、DZ、百度、非凡、U酷、厂长、360、淘片、AK 动漫、饭团、girigiri）；`kf_ruyi` 失败（`cj.rycjapi.com` 直连超时 20s / `UND_ERR_CONNECT_TIMEOUT`）。
+  - 按如意资源官网帮助中心（<https://www.ryzy.tv/help/>）说明，主采集域名不可用时使用备用 1 `https://cj.rytvapi.com/api.php/provide/vod/`（备用 2 `https://bycj.rytvapi.com/api.php/provide/vod/`）。
+  - 2026-12-31 实测备用 1：HTTP 200（约 0.6s），`ac=videolist&wd=西游记&pg=1` 返回 20 条、`vod_play_from=rym3u8$$$ruyi`；备用 2 也 HTTP 200（约 0.9s，20 条）。
+  - 已将 `sources/video/kf_ruyi.json` 三处 URL 与 `index.json` 描述改为 `cj.rytvapi.com`（`baseUrl`、搜索、选集），保留 `rym3u8` 线路与 `m3u8` 过滤不变；本轮为 API 层实测，未逐个播放。
+- 小说源：6/6 通过（Gutenberg、Standard Ebooks、轻之国度公开 Nuxt、Novvera 中继 wenku8 / linovelib / huanmeng）。
+- 漫画源：`kf_copymanga` 搜索 10 条 + 详情/首卷 209 页、`kf_comizy` 20 条 + 详情/章节图、`kf_mangapill` HTML 页面通过；`kf_baozimh` 不再可用。
+  - `twmanga.com` 现 302 到 `cn.dzmanga.com` 并返回 HTTP 403 JSON `{"challenge_url":"/__gatekeeper_challenge/start?...","error":"challenge_required"}`；`cn.bzmanga.com` 超时，`tw.baozimh.com` 403，`www.baozimh.com` 302→`cn.bzmgcn.com` 403，`cn.dzmanga.com` 403。需要执行 JS gatekeeper，声明式规则源与普通 HTTP 客户端无法通过；不加入绕过验证码/风控的逻辑。
+  - 处置：`git mv sources/manga/kf_baozimh.json optional/kf_baozimh.json`；从 `index.json` 活动清单删除 `kf_baozimh`（漫画源 4→3、规则源 29→28）；App 同步清理 `kf_baozimh` 并移除内置注册。
+- 短片源：4 个保留。红果首页 200 且此前已做 App 内目录/播放；DramaBox/GoodShort/NetShort 首页为 403 只是首页反爬，应用经 `overseas_bridge.py` 的公开接口读取目录/搜索/播放，本轮未将其判失效；已在说明中保留“遇 403/验证稍后重试或换网络”提示。
+
+### 分类与整合
+
+- 索引与 README 均按「视频源（接口 / 网页）/ 小说源 / 漫画源 / 短片源」归组；`index.json` 版本升至 `2026.12.31.2`、`updatedAt` 为 `2026-12-31T11:00:26Z`。
+- 28 个活动源：15 视频 + 6 小说 + 3 漫画 + 4 短剧；42 正版平台入口不变（7 动画 / 22 影视 / 7 小说 / 6 漫画）。
+- KanFan App：源管理维持「全部 / 视频源 / 小说源 / 漫画源 / 短片源」分类筛选与统计；取消把 `kf_ruyi` 当退役源强删，新增 `kf_baozimh` 清理；`_builtinBaozimh` 移除，内置漫画入口为拷贝漫画（中文）、Comizy（英文）、MangaPill（英文）。
+- 复检脚本与报告为临时文件（`_health_check.mjs`、`_health_report.txt`、`_baozimh_body.html`、`_bztest.html`），不入库。
+
 ## 第五轮扩展（2026-12-31，已加入 v2026.12.31.1）：免代理漫画 API 源
 
 用户希望给 KanFan 多加几个无需 VPN 的漫画源。本轮新增两个应用内置适配器源，规则源 27 → **29 个**（15 视频 + 6 小说 + 4 漫画 + 4 短剧），无需浏览器 Cookie 或代理，仅使用公开接口与一般向公开作品。

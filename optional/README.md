@@ -9,10 +9,13 @@
 | `kf_neosek.json` | NeoSekai | 旧域名 `neosek.ai` 已跳转/被劫持；新域名 `neosekai.net` 当前 403 | 失效留档 |
 | `kf_moonci.json` | 月之祠 | 本轮本机 DNS 解析失败；公共 DNS 显示站点可访问 | 网络依赖 |
 | `wikisource_zh.json` | 中文维基文库 | 本轮直连 16s 超时（此前可用） | 网络依赖 |
+| `kf_baozimh.json` | 包子漫画（`kf_baozimh`） | 2026-12-31 健康复检：`twmanga.com` 302 到 `cn.dzmanga.com` 后返回 403 `challenge_required`（需 JS gatekeeper）；`cn.bzmanga.com` 超时，`tw.baozimh.com`、`www.baozimh.com`、`cn.dzmanga.com` 等入口 403/302→403。规则源无浏览器会话无法通过验证 | 站点风控期间留档；恢复后可复测移回 |
 
 复测记录（2026-12-26 15:17–15:36，看番 `VideoEngine` / `RuleEngine` 真实搜索、选集、解析；小说逐章抓取）：
 
 - `kf_ruyi` 如意资源已于 2026-12-28 直连复测通过（搜索、选集、master m3u8 与首分片 206），已移回 `sources/video/kf_ruyi.json` 并在 `index.json` v2026.12.28.13 恢复。
+- 2026-12-31：`kf_ruyi` 主采集域名 `cj.rycjapi.com` 直连超时；按如意官方帮助中心改用备用 1 `https://cj.rytvapi.com/api.php/provide/vod/`（备用 2 `https://bycj.rytvapi.com/api.php/provide/vod/`），已在 `sources/video/kf_ruyi.json` 和 `index.json` v2026.12.31.2 更新。
+- 2026-12-31：`kf_baozimh`（包子漫画）移入 `optional/kf_baozimh.json`：`twmanga.com` 现 302 → `cn.dzmanga.com` 403 `challenge_required`，无法用纯规则源通过 JS 风控。`kf_ruyi` 与 `kf_baozimh` 是两种不同处置（前者改官方备用域名恢复，后者因验证码暂离活动索引）。
 - `kf_moonci` / `wikisource_zh` 不是被判定永久失效，而是**在本机直连网络下不可用**；如你的网络可访问，可以自行导入并实测后再提 PR 放回索引。
 - 恢复某个源前，请确认搜索关键字、选集、首条线路媒体可达（HTTP 200/206 或可播放 mp4），再改 `index.json` 并跑 `python scripts/validate.py`。
 

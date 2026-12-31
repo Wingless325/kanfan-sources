@@ -4,12 +4,12 @@
   "name": "如意资源",
   "kind": "video",
   "enabled": true,
-  "description": "公开 MacCMS 采集接口，默认只保留 m3u8 播放线路。",
-  "baseUrl": "https://cj.rycjapi.com/api.php/provide/vod/",
+  "description": "公开 MacCMS 采集接口，默认只保留 m3u8 播放线路。主域名 cj.rycjapi.com 不可用时改用官方备用域名 cj.rytvapi.com（备用二 bycj.rytvapi.com）。",
+  "baseUrl": "https://cj.rytvapi.com/api.php/provide/vod/",
   "api": {
     "search": {
       "request": {
-        "url": "https://cj.rycjapi.com/api.php/provide/vod/",
+        "url": "https://cj.rytvapi.com/api.php/provide/vod/",
         "query": {
           "ac": "videolist",
           "wd": "{keyword}",
@@ -22,7 +22,7 @@
     },
     "episodes": {
       "request": {
-        "url": "https://cj.rycjapi.com/api.php/provide/vod/",
+        "url": "https://cj.rytvapi.com/api.php/provide/vod/",
         "query": {
           "ac": "videolist",
           "ids": "{source}",

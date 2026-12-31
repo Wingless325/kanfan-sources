@@ -4,7 +4,7 @@
 
 仓库地址：<https://github.com/Wingless325/kanfan-sources>
 
-当前索引版本：**2026.12.31.1**。收录：**29 个规则源**（15 视频 + 6 小说 + 4 漫画 + 4 短剧）以及 **42 个正版平台入口**（7 动画 / 22 影视 / 7 小说 / 6 漫画）。
+当前索引版本：**2026.12.31.2**。收录：**28 个规则源**（15 视频 + 6 小说 + 3 漫画 + 4 短剧）以及 **42 个正版平台入口**（7 动画 / 22 影视 / 7 小说 / 6 漫画）。2026-12-31 健康复检后，包子漫画因站点启用 JS 风控移入 `optional/`（见下文）。
 
 ## 一键接入
 
@@ -25,7 +25,6 @@ sources/
   novel/kf_ln_*.json          # 4 个轻小说源：3 个 Novvera 中继（kanfan.novel.v1）+ 轻之国度网页 Nuxt 源（kanfan.novel.nuxt.v1）
   novel/gutenberg.json        # Project Gutenberg（公版/授权作品）
   novel/standardebooks.json   # Standard Ebooks（精校公版英文书）
-  manga/kf_baozimh.json       # 包子漫画（中文）：简体/繁体搜索/完整目录/章节图片（kanfan.manga.v1）
   manga/kf_mangapill.json     # MangaPill（英文）：搜索/目录/章节图片（kanfan.manga.v1）
   manga/kf_copymanga.json     # 拷贝漫画（中文）：公开 API 适配器源（engine: copymanga）
   manga/kf_comizy.json        # Comizy（英文）：公开 API 适配器源（engine: comizy）
@@ -33,7 +32,7 @@ sources/
   feed/kf_dramabox.json       # DramaBox 海外短剧（overseas_bridge）
   feed/kf_goodshort.json      # GoodShort 海外短剧（overseas_bridge）
   feed/kf_netshort.json       # NetShort 海外短剧（overseas_bridge）
-optional/                     # 暂不进入索引的可选配置（网络可达时可手动导入）
+optional/                     # 暂不进入索引的可选配置（网络可达/站点恢复时可手动导入），含 kf_baozimh.json
 feeds/compose_reels.json      # 历史示例数据（仅保留署名，不再作为源暴露）
 schema/                       # JSON Schema
 scripts/validate.py           # 本地/CI 校验脚本
@@ -49,7 +48,7 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 
 这些条目仅保存官网地址和搜索 URL 模板，看番在系统浏览器里打开对应站内搜索，不抓取付费/登录内容。部分海外站对未登录地区/网络会 404 或跳登录页，需对应网络与账号；模板与备注以 `index.json` 的 `official` 为准。
 
-## 活动源清单（29 个）
+## 活动源清单（28 个）
 
 ### 视频接口源（12 个，JSON API → m3u8 直链）
 
@@ -63,7 +62,7 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 | `kf_baidu` | 百度资源 | `https://api.apibdzy.com/api.php/provide/vod/`（App 内实测播放《名侦探柯南》第1160集成功并自动续播到第1161集） |
 | `kf_feifan` | 非凡资源 | `https://api.ffzyapi.com/api.php/provide/vod/`（App 内实测播放成功；媒体 CDN 有地区/IP 限制，部分地区或代理节点返回 403） |
 | `kf_uku` | U酷影视 | `https://api.ukuapi88.com/api.php/provide/vod/`（App 内实测《名侦探柯南》第001集播放成功；媒体 CDN 有地区/IP 限制） |
-| `kf_ruyi` | 如意资源 | `https://cj.rycjapi.com/api.php/provide/vod/`（2026-12-28 直连复测通过，自 `optional/` 恢复） |
+| `kf_ruyi` | 如意资源 | `https://cj.rytvapi.com/api.php/provide/vod/`（2026-12-31 健康复检：主域名 `cj.rycjapi.com` 直连超时，按官网帮助改用备用 1 域名；备用 2：`bycj.rytvapi.com`；实测搜索 20 条） |
 | `kf_changzhang` | 厂长资源 | `https://api.changzhang.tv/api.php/provide/vod/`（2026-12-28 新增，5 个关键词均命中相关条目） |
 | `kf_360` | 360资源 | `https://360zy.com/api.php/provide/vod/`（2026-12-28 新增，线路名 `360zy`，用 `roadFilter: 360zy`；部分条目 HTTP 504） |
 | `kf_taopian` | 淘片采集 | `https://taopianapi.com/cjapi/mc/vod/json.html`（2026-12-28 新增，`tpm3u8` 直链；部分旧条目 HTTP 404） |
@@ -91,14 +90,15 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 
 未收录现代中文网文（如《三体》《雪中悍刀行》等仍需付费/授权的内容）。公版书以单书版权为准；轻小说中继为第三方服务，可用性受网络影响。
 
-### 漫画源（4 个）
+### 漫画源（3 个）
 
 | id | 名称 | 说明 |
 | --- | --- | --- |
-| `kf_baozimh` | 包子漫画（中文） | 中文第三方漫画源（`kanfan.manga.v1`），使用包子漫画备用入口 `twmanga.com`（繁体中文界面，支持简体/繁体中文关键词搜索）。搜索、目录与图片均为静态 HTML/AMP 规则：搜索 `div.comics-card`、标题 `.comics-card__title h3`、详情 `.comics-detail__title`、目录 `#chapter-items a.comics-chapters__item, #chapters_other_list a.comics-chapters__item`、图片 `amp-img.comic-contain__item`。实测搜索「进击的巨人」返回 8 条；《進擊的巨人》解析 186 话（首章 12 页、末章 50 页），首图 CDN 直连 200 `image/webp`。仅解析公开章节页面；站点可能调整域名或结构，如失效可在「源管理」停用或等待规则更新。漫画版权归原作者与出版方，请支持正版。 |
 | `kf_mangapill` | MangaPill | 公开网页漫画源（`kanfan.manga.v1`），英文站；搜索结果、作品目录、章节页图片均为静态 HTML：搜索 `a[href^="/manga/"]`，目录 `a[href^="/chapters/"]`，章节图片 `img.js-page`。实测《One Piece》目录 1219 话，章节页 57 张图片，CDN 直连 200 image/jpeg。漫画版权归原作者与出版方，请在有权阅读的地区/条件下使用。 |
 | `kf_copymanga` | 拷贝漫画（中文） | 应用内置适配器漫画源（`kanfan.manga.v1`, `engine: copymanga`），通过公开 JSON 接口读取搜索、作品目录与章节图片；支持简体/繁体关键词搜索，过滤限制级标题。实测搜索「海贼王」返回 20 条；《海贼王》解析 407 话，首话「1卷」209 页，封面与首图 CDN 带 `User-Agent` 直连 200 `image/jpeg`。仅展示一般向公开作品，版权归原作者与出版方。 |
 | `kf_comizy` | Comizy（英文） | 应用内置适配器漫画源（`kanfan.manga.v1`, `engine: comizy`），使用 `comizy.io` 的公开 JSON 接口与 SSR 章节页；过滤成人内容。实测搜索「One Piece」返回 16 条；《One Piece》解析 1318 话（从 Chapter 0 到 Chapter 1203）；第 1203 话 3 页，图片 CDN 带 `User-Agent` 与 `Referer` 直连 200 `image/webp`。版权归原作者与出版方，请在有权阅读的地区/条件下使用。 |
+
+> 2026-12-31 健康复检：`kf_baozimh` 的 `twmanga.com` 现会 302 到 `cn.dzmanga.com` 并返回 HTTP 403（`challenge_required`，需 JS 验证）；`cn.bzmanga.com` 超时，`tw.baozimh.com` 403，`www.baozimh.com` 302 到 `cn.bzmgcn.com` 后 403，`cn.dzmanga.com` 403。规则源无法在无浏览器会话下通过，故移至 `optional/kf_baozimh.json` 留档，并从活动索引和 App 内置漫画源中移除；旧版已安装用户同步时会被清理。中文漫画推荐「拷贝漫画」，英文推荐「Comizy / MangaPill」。
 
 ### 短片源（4 个）
 
@@ -147,6 +147,7 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 | `kf_neosek` NeoSekai | 旧域名 `neosek.ai` 被跳转/劫持；新域名 `neosekai.net` 当前 403 | `optional/kf_neosek.json`（失效留档） |
 | `kf_moonci` 月之祠 | 本轮本机 DNS 解析失败；公共 DNS 可见站点 200，属网络依赖 | `optional/kf_moonci.json`（网络可达时可试） |
 | `wikisource_zh` 中文维基文库 | 本轮直连 16s 超时（此前可用），属网络/站点可达性问题 | `optional/wikisource_zh.json`（网络可达时可试） |
+| `kf_baozimh` 包子漫画 | 2026-12-31 复检：`twmanga.com` 302 → `cn.dzmanga.com` 返回 403 `challenge_required`（JS gatekeeper）；多个镜像同为 403/超时 | `optional/kf_baozimh.json`（站点风控期间留档；恢复后复测可移回） |
 
 > 说明：`kf_ruyi` 如意资源曾于 2026-12-26 因直连超时移入 `optional/`，已于 2026-12-28 复测通过并恢复到活动索引（见上）。`optional/` 中的配置不在 `index.json`，App 不会自动同步；有需要时可在网络可达的环境自行导入/测试。另有更早移除的 `kf_bdzy`、`kf_mxdm`、`kf_dmbus`、`kf_xfdmnext`、`kf_iqiyi`（第三方采集源，非官方爱奇艺）与 `kf_hongguo_*` 重复源等，不再提供。
 
