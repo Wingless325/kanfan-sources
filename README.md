@@ -4,7 +4,7 @@
 
 仓库地址：<https://github.com/Wingless325/kanfan-sources>
 
-当前索引版本：**2026.12.29.2**。收录：**27 个规则源**（15 视频 + 6 小说 + 2 漫画 + 4 短剧）以及 **42 个正版平台入口**（7 动画 / 22 影视 / 7 小说 / 6 漫画）。
+当前索引版本：**2026.12.31.1**。收录：**29 个规则源**（15 视频 + 6 小说 + 4 漫画 + 4 短剧）以及 **42 个正版平台入口**（7 动画 / 22 影视 / 7 小说 / 6 漫画）。
 
 ## 一键接入
 
@@ -27,6 +27,8 @@ sources/
   novel/standardebooks.json   # Standard Ebooks（精校公版英文书）
   manga/kf_baozimh.json       # 包子漫画（中文）：简体/繁体搜索/完整目录/章节图片（kanfan.manga.v1）
   manga/kf_mangapill.json     # MangaPill（英文）：搜索/目录/章节图片（kanfan.manga.v1）
+  manga/kf_copymanga.json     # 拷贝漫画（中文）：公开 API 适配器源（engine: copymanga）
+  manga/kf_comizy.json        # Comizy（英文）：公开 API 适配器源（engine: comizy）
   feed/kf_hongguo.json        # 红果短剧：推荐/真人/漫剧/AI/榜单/搜索整合为一个源
   feed/kf_dramabox.json       # DramaBox 海外短剧（overseas_bridge）
   feed/kf_goodshort.json      # GoodShort 海外短剧（overseas_bridge）
@@ -47,7 +49,7 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 
 这些条目仅保存官网地址和搜索 URL 模板，看番在系统浏览器里打开对应站内搜索，不抓取付费/登录内容。部分海外站对未登录地区/网络会 404 或跳登录页，需对应网络与账号；模板与备注以 `index.json` 的 `official` 为准。
 
-## 活动源清单（26 个）
+## 活动源清单（29 个）
 
 ### 视频接口源（12 个，JSON API → m3u8 直链）
 
@@ -89,12 +91,14 @@ CANDIDATES.md                 # 候选源的实测与加入/回退记录
 
 未收录现代中文网文（如《三体》《雪中悍刀行》等仍需付费/授权的内容）。公版书以单书版权为准；轻小说中继为第三方服务，可用性受网络影响。
 
-### 漫画源（2 个）
+### 漫画源（4 个）
 
 | id | 名称 | 说明 |
 | --- | --- | --- |
 | `kf_baozimh` | 包子漫画（中文） | 中文第三方漫画源（`kanfan.manga.v1`），使用包子漫画备用入口 `twmanga.com`（繁体中文界面，支持简体/繁体中文关键词搜索）。搜索、目录与图片均为静态 HTML/AMP 规则：搜索 `div.comics-card`、标题 `.comics-card__title h3`、详情 `.comics-detail__title`、目录 `#chapter-items a.comics-chapters__item, #chapters_other_list a.comics-chapters__item`、图片 `amp-img.comic-contain__item`。实测搜索「进击的巨人」返回 8 条；《進擊的巨人》解析 186 话（首章 12 页、末章 50 页），首图 CDN 直连 200 `image/webp`。仅解析公开章节页面；站点可能调整域名或结构，如失效可在「源管理」停用或等待规则更新。漫画版权归原作者与出版方，请支持正版。 |
 | `kf_mangapill` | MangaPill | 公开网页漫画源（`kanfan.manga.v1`），英文站；搜索结果、作品目录、章节页图片均为静态 HTML：搜索 `a[href^="/manga/"]`，目录 `a[href^="/chapters/"]`，章节图片 `img.js-page`。实测《One Piece》目录 1219 话，章节页 57 张图片，CDN 直连 200 image/jpeg。漫画版权归原作者与出版方，请在有权阅读的地区/条件下使用。 |
+| `kf_copymanga` | 拷贝漫画（中文） | 应用内置适配器漫画源（`kanfan.manga.v1`, `engine: copymanga`），通过公开 JSON 接口读取搜索、作品目录与章节图片；支持简体/繁体关键词搜索，过滤限制级标题。实测搜索「海贼王」返回 20 条；《海贼王》解析 407 话，首话「1卷」209 页，封面与首图 CDN 带 `User-Agent` 直连 200 `image/jpeg`。仅展示一般向公开作品，版权归原作者与出版方。 |
+| `kf_comizy` | Comizy（英文） | 应用内置适配器漫画源（`kanfan.manga.v1`, `engine: comizy`），使用 `comizy.io` 的公开 JSON 接口与 SSR 章节页；过滤成人内容。实测搜索「One Piece」返回 16 条；《One Piece》解析 1318 话（从 Chapter 0 到 Chapter 1203）；第 1203 话 3 页，图片 CDN 带 `User-Agent` 与 `Referer` 直连 200 `image/webp`。版权归原作者与出版方，请在有权阅读的地区/条件下使用。 |
 
 ### 短片源（4 个）
 

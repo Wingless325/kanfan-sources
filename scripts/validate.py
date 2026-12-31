@@ -153,17 +153,21 @@ def check_source(rel: str, entry: dict, index: dict) -> None:
     elif kind == "manga":
         if src.get("schema") != "kanfan.manga.v1":
             fail(f"{rel}: 漫画源 schema 必须是 kanfan.manga.v1")
-        search, detail, chapter = src.get("search") or {}, src.get("detail") or {}, src.get("chapter") or {}
-        if not all(isinstance(search.get(k), str) and search.get(k) for k in ("url", "list", "title")):
-            fail(f"{rel}: manga search 需要 url/list/title")
-        if "{keyword}" not in (search.get("url") or ""):
-            fail(f"{rel}: manga search.url 必须含 {{keyword}}")
-        if not isinstance(detail.get("title"), str) or not detail.get("title"):
-            fail(f"{rel}: manga detail.title 不能为空")
-        if not isinstance(detail.get("chapters"), str) or not detail.get("chapters"):
-            fail(f"{rel}: manga detail.chapters 不能为空")
-        if not isinstance(chapter.get("images"), str) or not chapter.get("images"):
-            fail(f"{rel}: manga chapter.images 不能为空")
+        engine = src.get("engine")
+        if engine in ("copymanga", "comizy"):
+            https_url(src.get("baseUrl"), f"{rel}.baseUrl")
+        else:
+            search, detail, chapter = src.get("search") or {}, src.get("detail") or {}, src.get("chapter") or {}
+            if not all(isinstance(search.get(k), str) and search.get(k) for k in ("url", "list", "title")):
+                fail(f"{rel}: manga search 需要 url/list/title")
+            if "{keyword}" not in (search.get("url") or ""):
+                fail(f"{rel}: manga search.url 必须含 {{keyword}}")
+            if not isinstance(detail.get("title"), str) or not detail.get("title"):
+                fail(f"{rel}: manga detail.title 不能为空")
+            if not isinstance(detail.get("chapters"), str) or not detail.get("chapters"):
+                fail(f"{rel}: manga detail.chapters 不能为空")
+            if not isinstance(chapter.get("images"), str) or not chapter.get("images"):
+                fail(f"{rel}: manga chapter.images 不能为空")
     elif kind == "feed":
         if src.get("schema") == "kanfan.feed.hongguo.v1":
             feed = src.get("feed") or {}

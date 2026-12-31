@@ -1,0 +1,11 @@
+{
+  "schema": "kanfan.manga.v1",
+  "engine": "copymanga",
+  "id": "kf_copymanga",
+  "name": "拷贝漫画",
+  "kind": "manga",
+  "language": "zh",
+  "enabled": true,
+  "description": "拷贝漫画公开接口源（中文，支持简体/繁体关键词搜索）：应用内置适配器读取公开的搜索、作品目录与章节图片接口；仅展示一般向作品并过滤明确限制级内容。漫画版权归原作者与出版方，请支持正版。",
+  "baseUrl": "https://www.mangacopy.com/"
+}

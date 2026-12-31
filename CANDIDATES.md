@@ -1,5 +1,20 @@
 # 候选源与实测记录
 
+## 第五轮扩展（2026-12-31，已加入 v2026.12.31.1）：免代理漫画 API 源
+
+用户希望给 KanFan 多加几个无需 VPN 的漫画源。本轮新增两个应用内置适配器源，规则源 27 → **29 个**（15 视频 + 6 小说 + 4 漫画 + 4 短剧），无需浏览器 Cookie 或代理，仅使用公开接口与一般向公开作品。
+
+| id | 类型 | 地址 / 方式 | 实测证据 | 备注 |
+| --- | --- | --- | --- | --- |
+| `kf_copymanga` | 漫画 | 拷贝漫画 `https://www.mangacopy.com/`，`engine: copymanga`，API `https://api.2024manga.com/api/v3`；请求头 `version: 2024.4.28`、`platform: 3`、站点 Referer | `flutter test test/manga_api_sources_test.dart`：搜索「海贼王」20 条；《海贼王》目录 407 话；首话「1卷」209 页；封面与首图 CDN 直连 200 `image/jpeg` | 中文，支持简繁搜索；应用内置 `MangaEngine` 解析；按标题关键词与 `theme` 过滤明确限制级/成人向作品，仅展示一般向公开内容。之前因站点混有 18 禁同人内容未收录，本轮增加过滤后收录。 |
+| `kf_comizy` | 漫画 | Comizy `https://comizy.io/`，`engine: comizy`，API `https://api.comizy.io`，章节页 SSR `img[data-reader-page]` | 搜索「One Piece」16 条；《One Piece》目录 1318 话（Chapter 0–1203）；Chapter 1203 共 3 页；封面与首图 CDN 带 `User-Agent` + `Referer` 直连 200 `image/webp` | 英文，原 MangaBuddy 系新域名；过滤 `is_adult` 与成人/限制级标签；图片 CDN 必须带 Referer，应用阅读器已按章节 URL 自动携带。 |
+
+探测记录（2026-12-31）：
+
+- CopyManga 章节接口为 `/api/v3/comic/{path_word}/chapter/{uuid}?platform=3`（`chapter2` 路径 404），`chapter.contents` 为 `{url: ...}` 对象数组；`/comic2/{path_word}` 作品目录 + `/comic/{path_word}/group/default/chapters?limit=500&offset=...` 分页返回卷/话，按 `index` 排序。
+- Comizy 搜索 `GET https://api.comizy.io/titles/search?q=...` → `data.items`，详情 `/titles/{title_id}`，目录 `/titles/{title_id}/chapters?limit=100&page=1`（最新在前，适配器翻转为旧→新）。章节页图片 `data-reader-page` 属性取地址。
+- DM5（dm5.com）实测被安全拦截（“此漫画部份章节含有暴力、血腥、色情或不当语言等内容，我们已对此漫画进行屏蔽”），未收录；漫画柜需 JS 解包/签名，MangaDex 等被地区或 Cloudflare 限制，未加入；仅收录无需代理的 CopyManga 与 Comizy。
+
 ## 第四轮扩展（2026-12-28，已加入 v2026.12.29.2）：中文第三方漫画源
 
 用户反馈漫画板块只有英文 MangaPill、中文搜索困难。本轮新增包子漫画（`kf_baozimh`，中文站），规则源 26 → **27 个**（15 视频 + 6 小说 + 2 漫画 + 4 短剧）。

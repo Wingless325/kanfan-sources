@@ -1,0 +1,11 @@
+{
+  "schema": "kanfan.manga.v1",
+  "engine": "comizy",
+  "id": "kf_comizy",
+  "name": "Comizy",
+  "kind": "manga",
+  "language": "en",
+  "enabled": true,
+  "description": "Comizy 公开接口源（英文）：应用内置适配器读取公开的搜索、作品目录与章节图片；仅展示一般向作品并过滤成人内容。漫画版权归原作者与出版方，请支持正版。",
+  "baseUrl": "https://comizy.io/"
+}
